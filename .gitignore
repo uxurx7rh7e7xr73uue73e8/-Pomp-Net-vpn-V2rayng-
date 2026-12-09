@@ -1,0 +1,53 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+*/build/
+app/build/
+.build-outputs/
+captures/
+
+# IDE & OS
+*.iml
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+Thumbs.db
+
+# Native / C++
+.externalNativeBuild/
+.cxx/
+
+# Local Secrets & Signing Keys (NEVER commit to GitHub)
+local.properties
+/local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.idsig
+debug.keystore
+debug.keystore.base64
+
+# Large Binaries & Release Artifacts
+# (app/libs/libv2ray.aar is auto-downloaded during Gradle preBuild,
+#  and APKs are automatically built & published via GitHub Actions Releases)
+app/libs/*.aar
+*.apk
+*.apks
+*.aab
+*.zip
+
+# Node.js / Web Distribution Runtime Files
+node_modules/
+public/.cdn-mirrors.json
+public/assets/aistudio/
+web-landing/
+
+# AI Studio Workspace State
+.aistudio/

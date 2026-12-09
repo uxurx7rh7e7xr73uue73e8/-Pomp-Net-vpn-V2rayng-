@@ -1,0 +1,23 @@
+name: ✨ پیشنهاد قابلیت جدید (Feature Request)
+description: ثبت ایده یا قابلیت جدید برای POMP NET MOHAMMAD
+title: "[Feature]: "
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: توضیح قابلیت پیشنهادی
+      description: دقیق توضیح دهید چه قابلیتی اضافه شود و چه مشکلی را حل می‌کند.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: حوزه قابلیت
+      options:
+        - هسته شبکه / پروتکل‌ها / تست پینگ
+        - رابط کاربری و تم‌ها (UI / UX)
+        - امنیت و قفل برنامه
+        - سرور دانلود وب
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+{
+  "name": "pompnet-web",
+  "version": "1.0.0",
+  "description": "PompNet Official Web Landing & Distribution Server",
+  "main": "serve.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP.git"
+  },
+  "author": "Agha Mohammad (@NovaTunneli)",
+  "license": "GPL-3.0",
+  "scripts": {
+    "dev": "node serve.js",
+    "start": "node serve.js"
+  }
+}

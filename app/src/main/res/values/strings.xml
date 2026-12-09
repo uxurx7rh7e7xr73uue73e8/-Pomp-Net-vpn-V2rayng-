@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MoeinVenom &amp; PompNet</string>
+    <string name="brand_name">MoeinVenom &amp; PompNet</string>
+    <string name="connect">اتصال</string>
+    <string name="disconnect">قطع اتصال</string>
+    <string name="connected">متصل</string>
+    <string name="disconnected">قطع شده</string>
+    <string name="connecting">در حال اتصال…</string>
+    <string name="author_original">سازنده اصلی: @NovaTunneli</string>
+    <string name="built_by">ساخته شده توسط: تیم PompNet</string>
+    <string name="telegram_channel">📨 @NovaTunneli</string>
+</resources>

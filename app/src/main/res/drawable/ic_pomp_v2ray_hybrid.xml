@@ -1,0 +1,96 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Cyber Shield Hexagon -->
+    <path
+        android:pathData="M54,12 L90,30 L90,74 L54,92 L18,74 L18,30 Z"
+        android:strokeWidth="1.5">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:angle="270"
+                android:endColor="#0B051D"
+                android:startColor="#1E123F"
+                android:type="linear" />
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="90"
+                android:endY="92"
+                android:startX="18"
+                android:startY="12"
+                android:type="linear">
+                <item android:color="#00E5FF" android:offset="0" />
+                <item android:color="#7C4DFF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- v2rayNG Iconic Origami Paper Airplane V Left Wing -->
+    <path
+        android:pathData="M54,24 L24,78 L44,58 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="24"
+                android:endY="78"
+                android:startX="54"
+                android:startY="24"
+                android:type="linear">
+                <item android:color="#00E5FF" android:offset="0" />
+                <item android:color="#0077B6" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- v2rayNG Iconic Origami Paper Airplane V Right Wing -->
+    <path
+        android:pathData="M54,24 L84,78 L64,58 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="84"
+                android:endY="78"
+                android:startX="54"
+                android:startY="24"
+                android:type="linear">
+                <item android:color="#9D4EDD" android:offset="0" />
+                <item android:color="#5A189A" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Center Fold Facet -->
+    <path
+        android:pathData="M54,24 L44,58 L54,68 L64,58 Z"
+        android:fillColor="#240046" />
+
+    <!-- Wing Crisp White Contours -->
+    <path
+        android:pathData="M54,24 L24,78 L44,58 Z"
+        android:strokeWidth="1"
+        android:strokeColor="#AAFFFFFF" />
+    <path
+        android:pathData="M54,24 L84,78 L64,58 Z"
+        android:strokeWidth="1"
+        android:strokeColor="#AAFFFFFF" />
+
+    <!-- PompNet Signature Glowing Lightning Energy Core -->
+    <path
+        android:pathData="M54,32 L47,50 L55,50 L48,72 L60,52 L52,52 Z"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1" />
+
+    <!-- Wing Tips Energy Nodes -->
+    <path
+        android:pathData="M24,78 m -3,0 a 3,3 0 1,0 6,0 a 3,3 0 1,0 -6,0"
+        android:fillColor="#00E5FF" />
+    <path
+        android:pathData="M84,78 m -3,0 a 3,3 0 1,0 6,0 a 3,3 0 1,0 -6,0"
+        android:fillColor="#9D4EDD" />
+    <path
+        android:pathData="M54,24 m -2.5,0 a 2.5,2.5 0 1,0 5,0 a 2.5,2.5 0 1,0 -5,0"
+        android:fillColor="#FFFFFF" />
+</vector>

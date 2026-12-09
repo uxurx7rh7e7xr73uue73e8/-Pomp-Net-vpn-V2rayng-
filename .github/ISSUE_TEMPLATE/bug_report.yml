@@ -1,0 +1,48 @@
+name: 🐛 گزارش باگ (Bug Report)
+description: گزارش مشکل در اپلیکیشن اندروید یا پنل وب POMP NET MOHAMMAD
+title: "[Bug]: "
+labels: [ "bug" ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ممنون که به بهبود **POMP NET MOHAMMAD** کمک می‌کنید. لطفاً اطلاعات زیر را دقیق تکمیل کنید تا سریع‌تر بررسی شود.
+  - type: dropdown
+    id: component
+    attributes:
+      label: بخش مرتبط (Component)
+      options:
+        - Android App (Kotlin / Jetpack Compose)
+        - Xray Core / TUN Tunnel / Real Delay
+        - Web Distribution Server (serve.js / public)
+        - Build / GitHub Actions
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: مدل گوشی و نسخه اندروید / ABI
+      placeholder: "مثلاً Samsung A54 • Android 14 • arm64-v8a"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: شرح مشکل (What happened?)
+      description: توضیح دهید چه اتفاقی افتاد و انتظار داشتید چه چیزی رخ دهد.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل بازتولید خطا (Steps to reproduce)
+      placeholder: |
+        1. وارد صفحه ... شدم
+        2. روی دکمه ... زدم
+        3. خطای ... نمایش داده شد
+  - type: textarea
+    id: logs
+    attributes:
+      label: لاگ هسته یا پیام خطا (Logs - بدون توکن یا UUID شخصی)
+      description: لطفاً قبل از ارسال، آی‌پی سرور شخصی و UUID خود را حذف کنید.
+      render: text

@@ -1,0 +1,150 @@
+name: Build, Test & Release POMP NET MOHAMMAD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-build:
+    name: Test & Build Android APKs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Accept Android SDK Licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+
+      - name: Ensure debug keystore exists for CI build
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Download genuine Xray-core libv2ray.aar (2dust/AndroidLibXrayLite)
+        run: |
+          mkdir -p app/libs
+          curl -fsSL -o app/libs/libv2ray.aar "https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.11.9/libv2ray.aar"
+
+      - name: Run Unit & Robolectric Tests
+        run: gradle :app:testDebugUnitTest --no-daemon
+
+      - name: Build Universal Debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Package & Sign Universal + ABI-Split APKs
+        run: |
+          mkdir -p release-assets
+          RAW_APK="app/build/outputs/apk/debug/app-debug.apk"
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          ZIPALIGN="$BUILD_TOOLS/zipalign"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+
+          # 1. Universal & All-Phones Compatibility APK (zipaligned + v1/v2/v3 signed for Android 7-16, 32-bit & 64-bit)
+          "$ZIPALIGN" -f -p 4 "$RAW_APK" release-assets/aligned-universal.apk
+          "$APKSIGNER" sign \
+            --ks debug.keystore \
+            --ks-pass pass:android \
+            --ks-key-alias androiddebugkey \
+            --key-pass pass:android \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out release-assets/Mohammad-V2RayNG.apk \
+            release-assets/aligned-universal.apk
+          "$APKSIGNER" verify release-assets/Mohammad-V2RayNG.apk
+          cp release-assets/Mohammad-V2RayNG.apk release-assets/Mohammad-V2RayNG-All-Android.apk
+          rm -f release-assets/aligned-universal.apk
+
+          # Helper to build clean ABI-specific signed APKs
+          build_abi_apk() {
+            local ABI="$1"
+            local OUT_NAME="$2"
+            local TMP_APK="release-assets/tmp-${ABI}.apk"
+            local ALIGNED_APK="release-assets/aligned-${ABI}.apk"
+            cp "$RAW_APK" "$TMP_APK"
+            local TO_DELETE
+            TO_DELETE=$(zipinfo -1 "$TMP_APK" | grep '^lib/' | grep -v "^lib/${ABI}/" || true)
+            if [ -n "$TO_DELETE" ]; then
+              echo "$TO_DELETE" | xargs zip -q -d "$TMP_APK"
+            fi
+            "$ZIPALIGN" -f -p 4 "$TMP_APK" "$ALIGNED_APK"
+            "$APKSIGNER" sign \
+              --ks debug.keystore \
+              --ks-pass pass:android \
+              --ks-key-alias androiddebugkey \
+              --key-pass pass:android \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              --out "release-assets/${OUT_NAME}" \
+              "$ALIGNED_APK"
+            "$APKSIGNER" verify "release-assets/${OUT_NAME}"
+            rm -f "$TMP_APK" "$ALIGNED_APK"
+          }
+
+          # 2. ARM64 (Modern phones) & ARMv7 (32-bit / older phones)
+          build_abi_apk "arm64-v8a" "Mohammad-V2RayNG-arm64.apk"
+          build_abi_apk "armeabi-v7a" "Mohammad-V2RayNG-armv7.apk"
+
+          # 3. Generate SHA-256 Checksums
+          cd release-assets
+          sha256sum Mohammad-V2RayNG.apk Mohammad-V2RayNG-All-Android.apk Mohammad-V2RayNG-arm64.apk Mohammad-V2RayNG-armv7.apk > SHA256SUMS.txt
+          ls -lh
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pomp-net-mohammad-apks
+          path: release-assets/
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-github-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: "POMP NET MOHAMMAD v2.0.${{ github.run_number }}"
+          body: |
+            ### 🚀 Official Automated Release — POMP NET MOHAMMAD (`v2.0.${{ github.run_number }}`)
+            کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد • **MoeinVenom**
+
+            - **`Mohammad-V2RayNG-All-Android.apk`** — همه‌کاره تمام گوشی‌ها (`armeabi-v7a` + `arm64-v8a` + `x86` + `x86_64`، امضای سه‌گانه v1+v2+v3 برای اندروید ۷ تا ۱۶)
+            - **`Mohammad-V2RayNG.apk`** — Universal (همه گوشی‌های اندروید)
+            - **`Mohammad-V2RayNG-arm64.apk`** — ARM64-v8a (سبک و بهینه برای گوشی‌های جدید)
+            - **`Mohammad-V2RayNG-armv7.apk`** — ARMv7 (مخصوص گوشی‌های قدیمی‌تر ۳۲ بیتی)
+            - **`SHA256SUMS.txt`** — هش رسمی برای تایید اصالت فایل‌ها
+
+            Built with genuine **Xray-core (`AndroidLibXrayLite` v26.11.9)** and **`libhev-socks5-tunnel.so`**.
+          files: |
+            release-assets/Mohammad-V2RayNG.apk
+            release-assets/Mohammad-V2RayNG-All-Android.apk
+            release-assets/Mohammad-V2RayNG-arm64.apk
+            release-assets/Mohammad-V2RayNG-armv7.apk
+            release-assets/SHA256SUMS.txt
