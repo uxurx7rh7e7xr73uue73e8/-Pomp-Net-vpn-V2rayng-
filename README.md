@@ -1,141 +1,185 @@
 <div align="center">
 
-<img src="public/banner-web.jpg" alt="POMP NET MOHAMMAD Banner" width="100%" style="border-radius: 16px;" />
+<img src="public/banner-web.jpg" alt="MoeinVenom & PompNet Banner" width="100%" style="border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.95); border: 2px solid rgba(168,85,247,0.4);" />
+
+<br /><br />
+
+<img src="public/logo-web.jpg" alt="MoeinVenom & PompNet Crest" width="130" style="border-radius: 32px; box-shadow: 0 0 45px rgba(34,211,238,0.7), 0 0 20px rgba(244,114,182,0.6);" />
+
+# 👑 MoeinVenom & PompNet v3.0.0 👑
+### 🚀 کلاینت فوق‌پیشرفته و تانل اختصاصی ضد فیلتر اندروید مبتنی بر هسته بومی Xray-core v26
+#### 💎 کدنویسی اختصاصی تیم پمپ‌نت • طراحی، توسعه و معماری: آقا محمد (`@NovaTunneli`) • MoeinVenom 💎
 
 <br />
 
-<img src="public/logo-web.jpg" alt="POMP NET MOHAMMAD Logo" width="110" style="border-radius: 24px;" />
+<!-- 🌈 دکمه‌های شیشه‌ای رنگارنگ، نئونی و اختصاصی با ایموجی‌های پریمیوم 🌈 -->
+<table align="center" style="border-collapse: separate; border-spacing: 12px; margin: 20px auto; background: transparent;">
+  <tr>
+    <td align="center" style="background: linear-gradient(135deg, rgba(0,245,255,0.25), rgba(0,255,135,0.18)); border: 2px solid #00F5FF; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(0,245,255,0.35);">
+      <a href="https://gofile.io/d/bGzLkVAr" target="_blank" style="text-decoration: none;">
+        <img src="https://img.shields.io/badge/⚡_دانلود_توربو_و_مستقیم_نسخه_۳.۰.۰-GoFile_بدون_فیلتر-00F5FF?style=for-the-badge&logo=cloud&logoColor=05030B" alt="GoFile Turbo Download" />
+      </a>
+    </td>
+    <td align="center" style="background: linear-gradient(135deg, rgba(255,0,127,0.30), rgba(121,40,202,0.28)); border: 2px solid #FF007F; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(255,0,127,0.45);">
+      <a href="https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/" target="_blank" style="text-decoration: none;">
+        <img src="https://img.shields.io/badge/🪐_وب‌سایت_رسمی_و_شیشه‌ای_پمپ‌نت_روی_گیت‌هاب-MoeinVenom_Live_Pages-FF007F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Official GitHub Pages Live Site" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" style="background: linear-gradient(135deg, rgba(255,184,0,0.25), rgba(255,94,0,0.20)); border: 2px solid #FFB800; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(255,184,0,0.35);">
+      <a href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk" target="_blank" style="text-decoration: none;">
+        <img src="https://img.shields.io/badge/👑_دانلود_مستقیم_APK_از_گیت‌هاب-All--Android_تاییدشده-FFB800?style=for-the-badge&logo=android&logoColor=05030B" alt="GitHub Direct APK Download" />
+      </a>
+    </td>
+    <td align="center" style="background: linear-gradient(135deg, rgba(139,92,246,0.25), rgba(236,72,153,0.22)); border: 2px solid #8B5CF6; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(139,92,246,0.35);">
+      <a href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest" target="_blank" style="text-decoration: none;">
+        <img src="https://img.shields.io/badge/📦_صفحه_انتشارهای_رسمی_Releases-تمامی_معماری‌ها-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Releases Page" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" style="background: linear-gradient(135deg, rgba(244,63,94,0.25), rgba(168,85,247,0.22)); border: 2px solid #F43F5E; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(244,63,94,0.35);">
+      <a href="https://t.me/NovaTunneli" target="_blank" style="text-decoration: none;">
+        <img src="https://img.shields.io/badge/💬_سفارشات_و_پشتیبانی_اختصاصی-آقا_محمد_NovaTunneli@-F43F5E?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Support" />
+      </a>
+    </td>
+    <td align="center" style="background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(6,182,212,0.20)); border: 2px solid #10B981; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(16,185,129,0.35);">
+      <a href="https://t.me/pompnet" target="_blank" style="text-decoration: none;">
+        <img src="https://img.shields.io/badge/📢_کانال_رسمی_اطلاع‌رسانی-پمپ‌نت_pompnet@-10B981?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel" />
+      </a>
+    </td>
+  </tr>
+</table>
 
-# POMP NET MOHAMMAD
+> ### 🪐 وب‌سایت رسمی و پرتال آنلاین اختصاصی MoeinVenom & PompNet در GitHub Pages
+> **🔗 آدرس زنده و بدون فیلتر بر روی سرورهای گیت‌هاب:**  
+> **👉 [https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/)**  
+> *طراحی اختصاصی شیشه‌ای دارک (Apple Liquid Glass UI)، سیستم دانلود مستقیم و پرسرعت تمامی معماری‌ها، بدون فیلتر و بدون نیاز به ورود.*
 
-**کلاینت حرفه‌ای اندروید مبتنی بر هسته واقعی Xray-core و تانل بومی TUN با رابط کاربری Jetpack Compose و پنل توزیع وب**
+<br />
 
-[![Build & Release APK](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/actions/workflows/build-apk.yml/badge.svg)](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/actions/workflows/build-apk.yml)
-[![Latest Release](https://img.shields.io/github/v/release/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-?label=Download%20APK&color=7B2CFF&style=for-the-badge)](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest)
+<!-- 🔮 نشان‌های فنی و تخصصی (Tech Badges) -->
 [![Android MinSDK](https://img.shields.io/badge/Android-7.0%2B%20(API%2024--36)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](app/build.gradle.kts)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](gradle/libs.versions.toml)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](app/src/main/java/com/example/ui)
-[![Xray-core](https://img.shields.io/badge/Xray--core-v26.11.9-7B2CFF?style=for-the-badge)](app/build.gradle.kts)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](LICENSE)
-
-[🌐 سایت رسمی دانلود از GitHub Pages](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/) • [📥 دانلود مستقیم APK همه‌کاره](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk) • [📦 تمام فایل‌های Release](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest)
+[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Liquid%20Glass%20M3-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](app/src/main/java/com/example/ui)
+[![Xray-core](https://img.shields.io/badge/Xray--core-v26.11.9%20Native-7B2CFF?style=for-the-badge)](app/build.gradle.kts)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-00DFD8.svg?style=for-the-badge)](LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Website-10B981?style=for-the-badge&logo=githubpages&logoColor=white)](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/)
 
 </div>
 
 ---
 
-## معرفی پروژه (Overview)
+## 📸 گالری نماها و محیط داخل برنامه (Visual App Tour)
 
-**POMP NET MOHAMMAD** (`com.pompnet.mrv2rayng`) یک کلاینت کامل و مهندسی‌شده V2Ray / Xray برای اندروید است که با **Kotlin** و **Jetpack Compose** پیاده‌سازی شده و از هسته واقعی **`AndroidLibXrayLite` (`libgojni.so`)** به همراه **`libhev-socks5-tunnel.so`** برای تانل کردن واقعی ترافیک دستگاه استفاده می‌کند.
+<div align="center">
 
-این مخزن شامل **دو بخش یکپارچه** است:
-1. **اپلیکیشن اندروید (`app/`)**: هسته Xray-core، تست پینگ واقعی (Real Delay)، تلمتری لحظه‌ای ۱ تا ۳۰ ثانیه‌ای، مدیریت اشتراک، وارپ کلودفلر، قفل امنیتی و ۱۱۸ تم گرافیکی.
-2. **سرور توزیع وب (`serve.js` + `public/`)**: صفحه دانلود رسمی RTL با تشخیص خودکار معماری گوشی، محاسبه و نمایش هش `SHA-256` فایل‌های APK/ZIP، و پشتیبانی از میرورهای دانلود مستقیم.
+| ⚡ نمای کوکپیت اصلی (Cockpit Home) | 🛡️ اتصال فعال و مانیتورینگ زنده (Connected) |
+| :---: | :---: |
+| <img src="docs/screenshots/screen_main_cockpit.jpg" alt="Main Cockpit Home" width="340" style="border-radius: 18px; border: 1.5px solid rgba(0,245,255,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> | <img src="docs/screenshots/screen_cockpit_connect.jpg" alt="Connected Cockpit" width="340" style="border-radius: 18px; border: 1.5px solid rgba(168,85,247,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> |
+| *دکمه کریستالی M، مانیتورینگ سرعت و پینگ زنده نئونی* | *اتصال پایدار، وضعیت آنلاین سرور و آمار دقیق ترافیک* |
 
----
+<br />
 
-## قابلیت‌های کلیدی (Key Features)
+| 🌐 لیست هوشمند سرورها و پرچم کشورها | 🔒 مرکز اشتراک‌های سه‌گانه محافظت‌شده |
+| :---: | :---: |
+| <img src="docs/screenshots/screen_servers_list.jpg" alt="Servers List & Flags" width="340" style="border-radius: 18px; border: 1.5px solid rgba(52,211,153,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> | <img src="docs/screenshots/screen_subscriptions.jpg" alt="Protected Subscriptions" width="340" style="border-radius: 18px; border: 1.5px solid rgba(244,114,182,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> |
+| *تفکیک سرورها به لینک ۱، ۲ و ۳ با پرچم واقعی GeoIP* | *اشتراک‌های ضد فیلتر و ضد حذف با محافظت کامل از دامنه* |
 
-| بخش | امکانات واقعی پیاده‌سازی‌شده |
-| :--- | :--- |
-| **هسته شبکه و تانل** | اجرای بومی `libv2ray.aar` (`v26.11.9`) + `libhev-socks5-tunnel.so` برای معماری‌های `arm64-v8a`، `armeabi-v7a`، `x86_64` و `x86` |
-| **پروتکل‌ها و ابزارها** | پشتیبانی از **VLESS** (XTLS-Vision / Reality)، **VMess**، **Trojan**، **Shadowsocks**، **WireGuard**، **Cloudflare WARP / Warp-in-Warp** و Fragment |
-| **تست پینگ واقعی (Real Delay)** | اندازه‌گیری واقعی تأخیر HTTP از مسیر هسته Xray با پشتیبانی از **DoH + TCP DNS** (`1.1.1.1` / `8.8.8.8`) و حفظ تنظیمات Fragment حتی در شرایط محدودیت UDP-53 |
-| **تلمتری زنده و کیفیت اتصال** | پایش پیوسته ۱ تا ۳۰ ثانیه، محاسبه **Min / Max / Avg** و **Jitter (RFC 3550)** به همراه نمودار زنده سرعت آپلود و دانلود |
-| **مرتب‌سازی و اشتراک** | به‌روزرسانی خودکار اشتراک‌ها، مرتب‌سازی هوشمند ۳۰ دقیقه‌ای ICMP/TCP، اسکنر و سازنده QR کد (`CameraX` + `ZXing`) |
-| **رابط کاربری و تم‌ها** | **۱۱۸ تم اختصاصی Material 3** (نئون، OLED تیره، روشن و پاستلی)، فونت فارسی `Vazirmatn` و پشتیبانی کامل از RTL / LTR |
-| **امنیت و حریم خصوصی** | قفل برنامه با پین‌کد رمزنگاری‌شده (`SHA-256` + `SecureRandom` Salt) و بیومتریک سیستم‌عامل + مخفی‌سازی آدرس سرورها |
-| **دستیار هوشمند (`PompNetAiService`)** | عیب‌یابی پروتکل‌ها و کانفیگ‌ها با پاک‌سازی خودکار `UUID`، پسورد و آی‌پی پیش از ارسال، همراه با دانش آفلاین کامل |
+</div>
 
 ---
 
-## ساختار مخزن (Repository Structure)
+## 🪐 صفر تا صد امکانات و قابلیت‌های فنی (Full Technical Blueprint)
 
-```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/         # قالب‌های ثبت باگ و پیشنهاد قابلیت
-│   ├── workflows/build-apk.yml # CI/CD: تست، ساخت، Split-ABI و انتشار خودکار Release
-│   └── pull_request_template.md
-├── app/
-│   ├── build.gradle.kts        # تنظیمات بیلد + دانلود خودکار libv2ray.aar (preBuild)
-│   └── src/
-│       ├── main/
-│       │   ├── java/com/example/
-│       │   │   ├── ai/         # PompNetAiService (دستیار هوشمند با پاک‌سازی حریم خصوصی)
-│       │   │   ├── core/       # تولید کانفیگ Xray، پارسر، امنیت، لاگ، مرتب‌سازی و WARP
-│       │   │   ├── data/       # Room DB، مدل‌ها و Repositoryها
-│       │   │   ├── qr/         # اسکن و تولید QR با CameraX و ZXing
-│       │   │   ├── ui/         # صفحات Jetpack Compose، ۱۱۸ تم، نمودارها و i18n
-│       │   │   └── vpn/        # سرویس‌های VPN، تست پینگ واقعی و تست کیفیت اتصال
-│       │   ├── java/com/v2ray/ang/service/ # پل بومی TProxy / TUN
-│       │   ├── jniLibs/        # باینری‌های بومی libhev-socks5-tunnel.so
-│       │   └── res/            # منابع، فونت Vazirmatn، آیکون تطبیقی و رشته‌ها
-│       └── test/               # تست‌های واحد و Robolectric
-├── gradle/                     # Version Catalog (libs.versions.toml) و Wrapper
-├── public/                     # فرانت‌اند صفحه دانلود رسمی و دارایی‌های گرافیکی وب
-├── serve.js                    # سرور توزیع Node.js با API بررسی سلامت و هش SHA-256
-├── package.json
-├── .env.example                # الگوی متغیرهای محیطی (بدون کلید واقعی)
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── LICENSE                     # GNU General Public License v3.0
-```
+### ۱. هسته قدرتمند و بومی Xray-core v26
+* **موتور کامپایل‌شده C/Go**: برنامه مستقیماً از باینری نیتیو `libgojni.so` (نسخه v26.11.9) به همراه آداپتور لایه‌پایین شبکه `libhev-socks5-tunnel.so` استفاده می‌کند.
+* **پل داخلی Loopback Bridge**: برای اولین بار در نسخه ۳.۰.۰، معماری Loopback Bridge (`dokodemo-door` روی پورت‌های داخلی ۱۲۷.۰.۰.۱) پیاده‌سازی شده تا تمامی کانفیگ‌های مستقیم VLESS حتی بدون TLS یا Reality بدون هیچ‌گونه باگ، لگ یا خطای عمومی هسته با حداکثر سرعت متصل شوند.
+* **سازگاری با تمام پردازنده‌ها**: بسته‌های اجرایی برنامه شامل تمام کدهای ماشین برای `arm64-v8a` (گوشی‌های مدرن ۶۴ بیتی)، `armeabi-v7a` (گوشی‌های ۳۲ بیتی)، `x86_64` و `x86` (شبیه‌سازها و تبلت‌ها) است.
+
+### ۲. پشتیبانی از پیشرفته‌ترین پروتکل‌های ضد فیلتر دنیا
+* **VLESS Reality & XTLS-Vision**: جدیدترین فناوری فریب سیستم‌های فیلترینگ عمیق (DPI) با شبیه‌سازی کامل رفتار ترافیک وب‌سایت‌های بین‌المللی و گواهی‌های TLS معتبر.
+* **WebSocket + TLS & gRPC**: پایدارترین حالت برای اتصال با اینترنت‌های ضعیف، همراه با هدرهای تصادفی و پروتکل‌های چندکاناله.
+* **Hysteria2 & Trojan & VMess**: تونل‌های پرسرعت بر پایه پروتکل UDP و TCP برای عبور پرسرعت از سد فیلترینگ همراه با کلیدهای امنیتی اختصاصی.
+* **Cloudflare WARP & Warp-in-Warp**: اتصال به شبکه انحصاری کلودفلر و عبور دادن کانفیگ از داخل تانل امن کلودفلر جهت حفظ پایداری دائمی.
+* **تکنیک Fragment پیشرفته**: خرد کردن پکت‌های TLS و SNI در لایه انتقال به‌منظور جلوگیری از شناسایی و مسدودسازی توسط سیستم فیلترینگ.
+
+### ۳. سیستم اندازه‌گیری پینگ واقعی درون تونل (Real Delay Test)
+* برخلاف برنامه‌های معمولی که فقط پینگ ساختگی و ظاهری نشان می‌دهند، **MoeinVenom & PompNet** زمان رفت و برگشت پکت‌ها (RTT) را **مستقیماً از داخل تانل فعال شبکه** و از طریق پروتکل‌های امن DoH (`1.1.1.1` و `8.8.8.8`) محاسبه می‌کند.
+* کادر صورتی بالای کوکپیت اصلی وضعیت زنده تاخیر (Ping) را با رنگ‌های پویا (سبز: زیر ۱۵۰ میلی‌ثانیه، زرد: متوسط، بنفش: اتصال معمولی) نمایش می‌دهد.
+
+### ۴. سیستم تشخیص خودکار کشور و پرچم سرورها (Real GeoIP)
+* به محض وارد شدن یا به‌روزرسانی کانفیگ‌ها، سیستم اختصاصی GeoIP موقعیت جغرافیایی و آی‌پی خروجی سرور را شناسایی کرده و پرچم رسمی کشور (🇩🇪 آلمان، 🇫🇷 فرانسه، 🇵🇱 لهستان، 🇫🇮 فنلاند، 🇺🇸 آمریکا، 🇳🇱 هلند، 🇬🇧 انگلستان و...) را به همراه نام فارسی نمایش می‌دهد.
+* برای جلوگیری از هرگونه هنگ یا کندی رابط کاربری، نتایج در کش امن محلی برنامه ذخیره می‌شوند.
+
+### ۵. اشتراک‌های سه‌گانه اختصاصی پمپ‌نت (Protected Exclusive Links)
+برنامه به‌صورت پیش‌فرض مجهز به ۳ پکیج اشتراک فوق‌العاده قوی و بدون قطعی است که در رابط کاربری به‌صورت کاملاً متمایز نام‌گذاری شده‌اند:
+* **لینک اشتراک ۱ (پکیج اصلی • مستقیم و Reality)**: سرورهای پرسرعت با پروتکل‌های VLESS Reality و Shadowsocks برای بیشترین سرعت دانلود و پینگ گیمینگ.
+* **لینک اشتراک ۲ (پکیج کلودفلر خام • Raw)**: سرورهای مقاوم در برابر اختلالات اینترنت بین‌الملل.
+* **لینک اشتراک ۳ (پکیج فرگمنت پیشرفته • Anti-DPI)**: کانفیگ‌های خردکننده پکت با فرمت اختصاصی JSON برای گذر از سخت‌ترین محدودیت‌ها.
+* **حفاظت کامل از دامنه‌ها**: جهت امنیت و پایداری سرورها، آدرس دامنه‌ها و لینک‌های اصلی مخفی و قفل شده‌اند تا توسط افراد ناشناس شناسایی یا مسدود نشوند.
+
+### ۶. امنیت، قفل برنامه و حریم خصوصی ۱۰۰٪ محلی
+* **پایگاه داده داخلی Room**: تمام کانفیگ‌ها، لاگ‌ها و سوابق شما صرفاً روی حافظه خصوصی خود گوشی ذخیره می‌شوند و هیچ دیتایی به هیچ سرور خارجی فرستاده نمی‌شود.
+* **سیستم قفل بیومتریک و پین‌کد**: مجهز به قفل رمزنگاری‌شده (`SHA-256` با کلید تصادفی Salt) به همراه پشتیبانی از سنسور اثرانگشت و اسکن چهره گوشی.
+* **پاک‌سازی دامنه‌ها و آی‌پی‌ها**: در تمام بخش‌های نمایشی، آدرس‌های حساس سرور به صورت ماسک‌شده (`***.domain.ir`) نشان داده می‌شوند.
+
+### ۷. رابط کاربری شیشه‌ای Apple Liquid Glass با ۱۱۸ تم
+* طراحی مدرن Material Design 3 با پس‌زمینه کریستالی، دکمه مرکزی نئونی درخشان با قابلیت تنظیم اندازه (0.85x تا 1.24x).
+* مجهز به **۱۱۸ تم رنگی اختصاصی** (دارک متالیک، بلک OLED، نئون سایبرپانک، زمردی، یاقوتی، آمتیست و تم‌های گرادینت خاص).
+* فونت زیبای **وزیرمتن (Vazirmatn)** و چیدمان استاندارد و چشم‌نواز راست‌به‌چپ (RTL).
+* تلمتری و اکولایزر لحظه‌ای سرعت دانلود، سرعت آپلود و حجم ترافیک مصرفی.
+
+### ۸. پروکسی تفکیک برنامه (Per-App Proxy) و اشتراک در شبکه محلی (LAN)
+* **پروکسی برنامه‌های انتخابی**: می‌توانید مشخص کنید چه برنامه‌هایی (مثلاً تلگرام، یوتیوب، اینستاگرام) از فیلترشکن عبور کنند و چه برنامه‌هایی (مانند همراه‌بانک‌ها یا سایت‌های اداری) مستقیماً بدون فیلترشکن باز شوند.
+* **اشتراک‌گذاری اینترنت (LAN Hotspot)**: امکان فعال‌سازی پورت‌های داخلی HTTP و SOCKS5 برای اشتراک تونل امن فیلترشکن با کامپیوتر، لپ‌تاپ، پلی‌استیشن و تلویزیون هوشمند.
 
 ---
 
-## راهنمای ساخت و اجرا (Build & Run)
+## 📥 راهنمای دانلود نسخه‌های رسمی (Downloads)
 
-### پیش‌نیازها
-- **JDK 17 / 21** (محیط CI از Temurin JDK 21 استفاده می‌کند)
-- **Android SDK** (`compileSdk 36`, `minSdk 24`)
-- **Gradle 9.3+** (یا استفاده از ابزار `gradle` سیستم)
-- **Node.js 18+** (فقط برای اجرای سرور توزیع وب `serve.js`)
+| نوع بسته نصبی | مشخصات و معماری پردازنده | لینک دریافت مستقیم |
+| :--- | :--- | :---: |
+| 🌍 **نسخه همه‌کاره (All-Android)** | دارای هر ۴ پردازنده (`32-bit + 64-bit`) • اندروید ۷ تا ۱۶ • بدون لگ | [📥 دانلود مستقیم از GoFile](https://gofile.io/d/bGzLkVAr) |
+| ⚡ **نسخه سبک (arm64-v8a)** | مخصوص گوشی‌های مدرن ۶۴ بیتی • سبک‌تر و فوق‌سریع | [📥 دانلود مستقیم از گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-arm64.apk) |
+| 📱 **نسخه ۳۲ بیتی (armeabi-v7a)** | مخصوص گوشی‌های قدیمی‌تر اندروید با رم کمتر | [📥 دانلود از گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-armv7.apk) |
+| 🌐 **سایت رسمی گیت‌هاب** | پرتال وب اختصاصی با استایل دارک شیشه‌ای | [🪐 ورود به GitHub Pages](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/) |
 
-### ۱. دریافت سورس و ساخت اپلیکیشن اندروید
-هسته `libv2ray.aar` در اولین بیلد به‌صورت خودکار توسط تسک `ensureLibV2rayAar` در `app/build.gradle.kts` دریافت می‌شود:
+---
+
+## 🛠️ راهنمای ساخت از سورس برای توسعه‌دهندگان (Build Guide)
 
 ```bash
+# دریافت مخزن رسمی
 git clone https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-.git
 cd -Pomp-Net-vpn-V2rayng-
 
-# اجرای تست‌های اصلی پروژه
+# بررسی و اجرای تست‌های اصلی پروژه
 ./gradlew :app:testDebugUnitTest --tests "com.example.ProductionFixesAndFeaturesTest" --no-daemon
 
-# ساخت فایل APK کامل (Universal)
+# بیلد فایل نهایی نصبی APK
 ./gradlew :app:assembleDebug --no-daemon
 ```
-
-> فایل خروجی در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود.
-
-### ۲. تنظیم متغیرهای محیطی (اختیاری)
-در صورت نیاز به فعال‌سازی حالت آنلاین دستیار هوش مصنوعی:
-1. فایل `.env.example` را به `.env` کپی کنید.
-2. مقدار `GEMINI_API_KEY` را داخل `.env` (یا در بخش **Secrets** محیط اجرا) وارد کنید.
-3. فایل `.env` در `.gitignore` مسدود شده است و هرگز وارد مخزن گیت نمی‌شود.
-
-### ۳. اجرای سرور توزیع وب
-```bash
-node serve.js
-```
-سپس صفحه دانلود در آدرس `http://localhost:3000` در دسترس خواهد بود.
+> فایل نصبی نهایی در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود.
 
 ---
 
-## انتشار خودکار APK در GitHub Actions
+## 🌐 نحوه فعال‌سازی پرتال وب روی GitHub Pages
 
-با هر Push به شاخه `main` یا `master` (یا اجرای دستی از تب **Actions**)، ورک‌فلو [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) مراحل زیر را خودکار انجام می‌دهد:
-
-1. اجرای تست‌های `ProductionFixesAndFeaturesTest`
-2. دانلود نسخه رسمی `libv2ray.aar` (`2dust/AndroidLibXrayLite`)
-3. ساخت و امضای خودکار ۴ نسخه APK (`All-Android`، `Universal`، `arm64-v8a`، `armeabi-v7a`) و `SHA256SUMS.txt`
-4. انتشار خودکار در **GitHub Releases** و استقرار سایت دانلود روی **GitHub Pages**:
-   `https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/`
+پوشه **`/docs/`** و فایل‌های ریشه مخزن حاوی پرتال وب اختصاصی هستند. برای فعال‌سازی در مخزن گیت‌هاب خود:
+1. در بالای صفحه برنامه روی **Push to GitHub** کلیک کنید.
+2. وارد بخش تنظیمات مخزن شوید: **Settings ➔ Pages**.
+3. در قسمت **Build and deployment**، گزینه **Source** را روی **Deploy from a branch** بگذارید.
+4. شاخه **`main`** و پوشه **`/docs`** را انتخاب کرده و روی **Save** کلیک کنید.
+5. وب‌سایت اختصاصی شما بلافاصله بدون خطای ۴۰۴ در آدرس زیر به صورت عمومی برای تمام کاربران باز می‌شود:  
+   👉 **`https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/`**
 
 ---
 
-## مجوز و ارتباط با ما (License & Credits)
+## 👑 ارتباط مستقیم با سازنده و راه‌های پشتیبانی
 
-- منتشرشده تحت مجوز [**GNU General Public License v3.0 (GPL-3.0)**](LICENSE).
-- طراحی و مهندسی توسط **آقا محمد (`@NovaTunneli`)** و **تیم پمپ‌نت**.
-- کانال‌های رسمی: [`@pompnet`](https://t.me/pompnet) • [`@pompnett`](https://t.me/pompnett) • [`@NovaTunneli`](https://t.me/NovaTunneli)
+* 💬 **پشتیبانی مستقیم و سفارش کانفیگ اختصاصی:** [آقا محمد (@NovaTunneli)](https://t.me/NovaTunneli)
+* 📢 **کانال اطلاع‌رسانی پمپ‌نت:** [@pompnet](https://t.me/pompnet)
+* 📢 **کانال دوم:** [@pompnett](https://t.me/pompnett)
+* 📜 **مجوز انتشار:** این پروژه تحت مجوز آزاد [**GNU General Public License v3.0**](LICENSE) منتشر شده است.

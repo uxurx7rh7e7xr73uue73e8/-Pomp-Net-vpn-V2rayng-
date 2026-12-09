@@ -59,13 +59,14 @@ jobs:
       - name: Run Core Production Unit Tests
         run: ./gradlew :app:testDebugUnitTest --tests "com.example.ProductionFixesAndFeaturesTest" --no-daemon
 
-      - name: Build Universal Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Build Universal Debug APK & Play Store AAB Bundle
+        run: ./gradlew :app:assembleDebug :app:bundleDebug --no-daemon
 
-      - name: Package & Sign Universal + ABI-Split APKs
+      - name: Package & Sign Universal + ABI-Split APKs and AAB Bundle
         run: |
           mkdir -p release-assets
           RAW_APK="app/build/outputs/apk/debug/app-debug.apk"
+          RAW_AAB="app/build/outputs/bundle/debug/app-debug.aab"
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           ZIPALIGN="$BUILD_TOOLS/zipalign"
           APKSIGNER="$BUILD_TOOLS/apksigner"
@@ -85,6 +86,11 @@ jobs:
           "$APKSIGNER" verify release-assets/Mohammad-V2RayNG.apk
           cp release-assets/Mohammad-V2RayNG.apk release-assets/Mohammad-V2RayNG-All-Android.apk
           rm -f release-assets/aligned-universal.apk
+
+          # Copy Play Store App Bundle (AAB)
+          if [ -f "$RAW_AAB" ]; then
+            cp "$RAW_AAB" release-assets/Mohammad-V2RayNG.aab
+          fi
 
           # Helper to build clean ABI-specific signed APKs
           build_abi_apk() {
@@ -119,7 +125,7 @@ jobs:
 
           # 3. Generate SHA-256 Checksums
           cd release-assets
-          sha256sum Mohammad-V2RayNG-All-Android.apk Mohammad-V2RayNG.apk Mohammad-V2RayNG-arm64.apk Mohammad-V2RayNG-armv7.apk > SHA256SUMS.txt
+          sha256sum Mohammad-V2RayNG-All-Android.apk Mohammad-V2RayNG.apk Mohammad-V2RayNG-arm64.apk Mohammad-V2RayNG-armv7.apk $([ -f Mohammad-V2RayNG.aab ] && echo Mohammad-V2RayNG.aab) > SHA256SUMS.txt
           ls -lh
 
       - name: Upload Build Artifacts
@@ -143,10 +149,15 @@ jobs:
           - **`Mohammad-V2RayNG-arm64.apk`** — ARM64-v8a (سبک و بهینه برای گوشی‌های جدید)
           - **`Mohammad-V2RayNG-armv7.apk`** — ARMv7 (مخصوص گوشی‌های ۳۲ بیتی)
           - **`Mohammad-V2RayNG.apk`** — Universal
+          - **`Mohammad-V2RayNG.aab`** — بسته رسمی Google Play App Bundle برای انتشار و آزمایش داخلی Play Console
           - **`SHA256SUMS.txt`** — هش رسمی برای تایید اصالت فایل‌ها
           EOF
           )
           gh release delete "$TAG" --yes >/dev/null 2>&1 || true
+          AAB_ARG=""
+          if [ -f release-assets/Mohammad-V2RayNG.aab ]; then
+            AAB_ARG="release-assets/Mohammad-V2RayNG.aab"
+          fi
           gh release create "$TAG" \
             --title "MoeinVenom & PompNet $TAG" \
             --notes "$NOTES" \
@@ -155,27 +166,17 @@ jobs:
             release-assets/Mohammad-V2RayNG.apk \
             release-assets/Mohammad-V2RayNG-arm64.apk \
             release-assets/Mohammad-V2RayNG-armv7.apk \
+            $AAB_ARG \
             release-assets/SHA256SUMS.txt
 
   deploy-pages:
     name: Deploy Download Website to GitHub Pages
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Enable GitHub Pages (workflow mode) if not active
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh api -X POST "/repos/${{ github.repository }}/pages" -f build_type=workflow >/dev/null 2>&1 || \
-          gh api -X PUT "/repos/${{ github.repository }}/pages" -f build_type=workflow >/dev/null 2>&1 || true
 
       - name: Prepare static site bundle
         run: |
@@ -185,14 +186,33 @@ jobs:
           touch pages-dist/.nojekyll
           ls -lh pages-dist/
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Deploy to gh-pages branch via Git
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/gh-site
+          cp -r pages-dist/* /tmp/gh-site/
+          git checkout --orphan gh-pages-tmp
+          git rm -rf . 2>/dev/null || true
+          cp -r /tmp/gh-site/* .
+          touch .nojekyll
+          git add -A
+          git commit -m "Deploy MoeinVenom & PompNet website to GitHub Pages [skip ci]" || true
+          git branch -M gh-pages
+          git push -u origin gh-pages --force
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: pages-dist
+      - name: Auto-enable GitHub Pages on gh-pages branch via GitHub API
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "/repos/${{ github.repository }}/pages" \
+            -F "source[branch]=gh-pages" \
+            -F "source[path]=/" >/dev/null 2>&1 || \
+          gh api -X PUT "/repos/${{ github.repository }}/pages" \
+            -F "source[branch]=gh-pages" \
+            -F "source[path]=/" >/dev/null 2>&1 || true
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+
