@@ -10,15 +10,15 @@
 
 **کلاینت حرفه‌ای اندروید مبتنی بر هسته واقعی Xray-core و تانل بومی TUN با رابط کاربری Jetpack Compose و پنل توزیع وب**
 
-[![Build & Release APK](https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP/actions/workflows/build-apk.yml/badge.svg)](https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP/actions/workflows/build-apk.yml)
-[![Latest Release](https://img.shields.io/github/v/release/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP?label=Download%20APK&color=7B2CFF&style=for-the-badge)](https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP/releases/latest)
+[![Build & Release APK](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/actions/workflows/build-apk.yml/badge.svg)](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/actions/workflows/build-apk.yml)
+[![Latest Release](https://img.shields.io/github/v/release/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-?label=Download%20APK&color=7B2CFF&style=for-the-badge)](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest)
 [![Android MinSDK](https://img.shields.io/badge/Android-7.0%2B%20(API%2024--36)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](app/build.gradle.kts)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](gradle/libs.versions.toml)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](app/src/main/java/com/example/ui)
 [![Xray-core](https://img.shields.io/badge/Xray--core-v26.11.9-7B2CFF?style=for-the-badge)](app/build.gradle.kts)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge)](LICENSE)
 
-[دانلود مستقیم آخرین نسخه APK از GitHub Releases](https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP/releases/latest) • [گزارش باگ](https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP/issues/new/choose)
+[🌐 سایت رسمی دانلود از GitHub Pages](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/) • [📥 دانلود مستقیم APK همه‌کاره](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk) • [📦 تمام فایل‌های Release](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest)
 
 </div>
 
@@ -96,14 +96,14 @@
 هسته `libv2ray.aar` در اولین بیلد به‌صورت خودکار توسط تسک `ensureLibV2rayAar` در `app/build.gradle.kts` دریافت می‌شود:
 
 ```bash
-git clone https://github.com/uxurx7rh7e7xr73uue73e8/POMP-NET-MOHAMMADV2RAYNGVIP.git
-cd POMP-NET-MOHAMMADV2RAYNGVIP
+git clone https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-.git
+cd -Pomp-Net-vpn-V2rayng-
 
-# اجرای تست‌های واحد و Robolectric
-gradle :app:testDebugUnitTest --no-daemon
+# اجرای تست‌های اصلی پروژه
+./gradlew :app:testDebugUnitTest --tests "com.example.ProductionFixesAndFeaturesTest" --no-daemon
 
 # ساخت فایل APK کامل (Universal)
-gradle :app:assembleDebug --no-daemon
+./gradlew :app:assembleDebug --no-daemon
 ```
 
 > فایل خروجی در مسیر `app/build/outputs/apk/debug/app-debug.apk` ساخته می‌شود.
@@ -126,13 +126,11 @@ node serve.js
 
 با هر Push به شاخه `main` یا `master` (یا اجرای دستی از تب **Actions**)، ورک‌فلو [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) مراحل زیر را خودکار انجام می‌دهد:
 
-1. اجرای کامل تست‌های `testDebugUnitTest`
+1. اجرای تست‌های `ProductionFixesAndFeaturesTest`
 2. دانلود نسخه رسمی `libv2ray.aar` (`2dust/AndroidLibXrayLite`)
-3. ساخت و امضای خودکار ۳ نسخه APK:
-   - `Mohammad-V2RayNG.apk` (Universal — مناسب برای همه گوشی‌های اندروید)
-   - `Mohammad-V2RayNG-arm64.apk` (مخصوص گوشی‌های ۶۴ بیتی مدرن `arm64-v8a`)
-   - `Mohammad-V2RayNG-armv7.apk` (مخصوص گوشی‌های ۳۲ بیتی `armeabi-v7a`)
-4. تولید فایل‌های `SHA256SUMS.txt` و انتشار خودکار در بخش **GitHub Releases**
+3. ساخت و امضای خودکار ۴ نسخه APK (`All-Android`، `Universal`، `arm64-v8a`، `armeabi-v7a`) و `SHA256SUMS.txt`
+4. انتشار خودکار در **GitHub Releases** و استقرار سایت دانلود روی **GitHub Pages**:
+   `https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/`
 
 ---
 

@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MoeinVenom & PompNet v3.0.0 | دانلود رسمی نسخه سوم (هسته واقعی Xray + Free Config)</title>
-  <link rel="icon" type="image/png" href="/pomp-app-icon.png">
+  <link rel="icon" type="image/png" href="./pomp-app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="/logo-web.jpg">
+  <link rel="preload" as="image" href="./logo-web.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
   <style>
@@ -41,7 +41,7 @@
         radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.18) 0%, transparent 46%),
         radial-gradient(circle at 50% 92%, rgba(244, 114, 182, 0.14) 0%, transparent 45%),
         linear-gradient(180deg, rgba(5, 3, 11, 0.84) 0%, rgba(9, 6, 24, 0.72) 50%, rgba(5, 3, 11, 0.94) 100%),
-        url('/backdrop-web.jpg') center/cover fixed no-repeat #05030B;
+        url('./backdrop-web.jpg') center/cover fixed no-repeat #05030B;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -115,7 +115,7 @@
       gap: 12px;
       background:
         linear-gradient(125deg, rgba(18, 12, 44, 0.88) 0%, rgba(10, 7, 26, 0.82) 55%, rgba(28, 12, 58, 0.78) 100%),
-        url('/banner-web.jpg') center/cover no-repeat;
+        url('./banner-web.jpg') center/cover no-repeat;
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1.4px solid rgba(255, 255, 255, 0.22);
@@ -760,7 +760,7 @@
       </div>
       <div class="logo-box">
         <div class="logo-ring"></div>
-        <img src="/logo-web.jpg" alt="MoeinVenom & PompNet Custom Crest" class="logo-img" fetchpriority="high" decoding="async" />
+        <img src="./logo-web.jpg" alt="MoeinVenom & PompNet Custom Crest" class="logo-img" fetchpriority="high" decoding="async" />
       </div>
       <h1>MoeinVenom & PompNet</h1>
       <div class="subtitle">
@@ -864,12 +864,12 @@
           <a id="gofile-all-btn" href="https://gofile.io/d/f6IMKSs3" target="_blank" rel="noopener" onclick="return openGofileMirror('all', this, event)" class="sub-btn" style="flex:1; min-width:130px; border-color:rgba(244,114,182,0.55); color:#FBCFE8;">
             <span>🌐 GoFile همه‌کاره</span>
           </a>
-          <a href="/Mohammad-V2RayNG-All-Android.apk" download="Mohammad-V2RayNG-All-Android.apk" class="sub-btn" style="flex:1; min-width:130px; border-color:rgba(34,211,238,0.50); color:#67E8F9;">
+          <a id="direct-all-link" href="/Mohammad-V2RayNG-All-Android.apk" download="Mohammad-V2RayNG-All-Android.apk" class="sub-btn" style="flex:1; min-width:130px; border-color:rgba(34,211,238,0.50); color:#67E8F9;">
             <span>📥 لینک مستقیم APK همه‌کاره</span>
           </a>
-          <button type="button" onclick="downloadChunkedBinary('/Mohammad-V2RayNG-All-Android.zip', 'Mohammad-V2RayNG-All-Android.zip', 'application/zip')" class="sub-btn" style="flex:1; min-width:130px; border-color:rgba(168,85,247,0.50); color:#E9D5FF;">
-            <span>🗜️ فایل ZIP همه‌کاره</span>
-          </button>
+          <a id="github-all-btn" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk" target="_blank" rel="noopener" onclick="return openOwnerGithubApk('all', this, event)" class="sub-btn" style="flex:1; min-width:130px; border-color:rgba(52,211,153,0.55); color:#6EE7B7;">
+            <span>🐙 دانلود مستقیم از گیت‌هاب شما</span>
+          </a>
         </div>
       </div>
 
@@ -886,12 +886,18 @@
       </a>
 
       <!-- Method 3: 10-Channel Turbo In-Browser Download -->
-      <button type="button" id="main-apk-btn" onclick="downloadChunkedBinary('/Mohammad-V2RayNG-arm64.apk', 'Mohammad-V2RayNG-arm64.apk', 'application/vnd.android.package-archive')" class="download-btn">
+      <button type="button" id="main-apk-btn" onclick="handleDirectOrTurbo('arm64', '/Mohammad-V2RayNG-arm64.apk', 'Mohammad-V2RayNG-arm64.apk')" class="download-btn">
         <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
         <span id="download-btn-text">⚡ دانلود توربو ۱۰ کاناله داخل مرورگر (arm64 v3.0.0)</span>
       </button>
 
-      <!-- Official GoFile Direct Package Banner (v3.0.0 All 4 APKs Folder) -->
+      <!-- Official GitHub Direct Release Banner -->
+      <a id="owner-gh-banner" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest" target="_blank" rel="noopener" class="sub-btn" style="width:100%; margin-bottom:8px; background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(6,182,212,0.12)); border-color:rgba(52,211,153,0.55); color:#D1FAE5; justify-content:space-between; padding:11px 14px;">
+        <span>🐙 صفحه Releases گیت‌هاب شما (دانلود مستقیم APK)</span>
+        <span style="direction:ltr; font-family:monospace; font-size:10.5px; color:#6EE7B7;">github.com/.../releases ↗</span>
+      </a>
+
+      <!-- Official GoFile Direct Package Banner -->
       <a href="https://gofile.io/d/f6IMKSs3" target="_blank" rel="noopener" class="sub-btn" style="width:100%; margin-bottom:10px; background:linear-gradient(135deg, rgba(168,85,247,0.18), rgba(34,211,238,0.12)); border-color:rgba(168,85,247,0.55); color:#F3E8FF; justify-content:space-between; padding:11px 14px;">
         <span>🗂️ پوشه رسمی GoFile نسخه ۳.۰.۰ (هر ۴ فایل APK)</span>
         <span style="direction:ltr; font-family:monospace; font-size:11px; color:#67E8F9;">gofile.io/d/f6IMKSs3 ↗</span>
@@ -905,7 +911,7 @@
         <a id="direct-universal-link" href="/Mohammad-V2RayNG.apk" download="Mohammad-V2RayNG.apk" class="sub-btn" style="flex:1; min-width:120px; background:rgba(34,211,238,0.12); border-color:rgba(34,211,238,0.48); color:#67E8F9;">
           <span>🌍 لینک یونیورسال</span>
         </a>
-        <button type="button" id="zip-apk-btn" onclick="downloadChunkedBinary('/Mohammad-V2RayNG-arm64.zip', 'Mohammad-V2RayNG-arm64.zip', 'application/zip')" class="sub-btn" style="flex:1; min-width:120px; background:rgba(217,70,239,0.14); border-color:rgba(217,70,239,0.50); color:#F5D0FE;">
+        <button type="button" id="zip-apk-btn" onclick="handleZipDownload()" class="sub-btn" style="flex:1; min-width:120px; background:rgba(217,70,239,0.14); border-color:rgba(217,70,239,0.50); color:#F5D0FE;">
           <span id="zip-btn-text">🗜️ بسته ZIP توربو</span>
         </button>
       </div>
@@ -934,21 +940,15 @@
         <a id="gofile-armv7-btn" href="https://gofile.io/d/f6IMKSs3" target="_blank" rel="noopener" onclick="return openGofileMirror('armv7', this, event)" class="sub-btn" style="border-color:rgba(52,211,153,0.45); color:#6EE7B7;">
           <span>🌐 GoFile نسخه ۳۲ بیتی</span>
         </a>
-        <button type="button" onclick="downloadChunkedBinary('/Mohammad-V2RayNG.zip', 'Mohammad-V2RayNG.zip', 'application/zip')" class="sub-btn">
-          <span>🗜️ ZIP یونیورسال کامل</span>
-        </button>
-        <button type="button" onclick="downloadStreamAuthenticated('/Mohammad-V2RayNG-arm64.apk', 'Mohammad-V2RayNG-arm64.apk', 'application/vnd.android.package-archive')" class="sub-btn">
-          <span>⚡ استریم مستقیم داخل مرورگر</span>
-        </button>
-        <button type="button" onclick="copyDirectCdnLink('arm64')" class="sub-btn">
-          <span>📋 کپی لینک CDN برای ADM / 1DM</span>
-        </button>
-        <a href="/Mohammad-V2RayNG-armv7.apk" download="Mohammad-V2RayNG-armv7.apk" class="sub-btn">
+        <a id="direct-armv7-link" href="/Mohammad-V2RayNG-armv7.apk" download="Mohammad-V2RayNG-armv7.apk" class="sub-btn">
           <span>📥 لینک مستقیم ۳۲ بیتی</span>
         </a>
-        <a href="/" onclick="return openInChromeBrowser(event)" class="sub-btn">
+        <a href="./" onclick="return openInChromeBrowser(event)" class="sub-btn">
           <span>🌐 باز کردن در Chrome گوشی</span>
         </a>
+        <button type="button" onclick="copyDirectCdnLink('all')" class="sub-btn">
+          <span>📋 کپی لینک مستقیم (ADM / 1DM)</span>
+        </button>
         <button type="button" onclick="shareOrCopySite()" class="sub-btn">
           <span>📤 اشتراک‌گذاری با دوستان</span>
         </button>
@@ -1054,26 +1054,29 @@
       </div>
     </div>
 
-    <!-- 9. Upstream GitHub Reference -->
-    <div class="glass-card" style="border-color: rgba(52, 211, 153, 0.42);">
+    <!-- 9. Owner GitHub Repository Direct Releases -->
+    <div class="glass-card" style="border-color: rgba(52, 211, 153, 0.48);">
       <div class="card-head">
-        <span class="card-title" style="font-size:12.5px; color:#6EE7B7;">🛡️ هسته مرجع GitHub API (2dust/v2rayNG)</span>
+        <span class="card-title" style="font-size:12.5px; color:#6EE7B7;">🐙 دانلود مستقیم از گیت‌هاب رسمی شما (PompNet GitHub Releases)</span>
         <span id="gh-version-badge" class="card-badge" style="background:rgba(52,211,153,0.16); color:#6EE7B7; border-color:rgba(52,211,153,0.45);">در حال بررسی...</span>
       </div>
       <div style="margin-bottom:8px;">
         <select id="gh-abi-select" onchange="updateGithubApkLink()" style="width:100%; background:#080518; color:#fff; border:1px solid rgba(34,211,238,0.42); border-radius:11px; padding:9px 10px; font-size:12px; font-weight:700;">
-          <option value="arm64-v8a">arm64-v8a (گوشی‌های مدرن اندروید)</option>
-          <option value="universal">universal (همه معماری‌ها)</option>
-          <option value="armeabi-v7a">armeabi-v7a (گوشی‌های ۳۲ بیتی)</option>
-          <option value="x86_64">x86_64</option>
+          <option value="all">All-Android (همه‌کاره تمام گوشی‌ها — Android 7 تا 16)</option>
+          <option value="arm64">arm64-v8a (سبک و سریع برای گوشی‌های مدرن)</option>
+          <option value="universal">universal (فول پکیج یونیورسال)</option>
+          <option value="armv7">armeabi-v7a (گوشی‌های قدیمی‌تر ۳۲ بیتی)</option>
         </select>
       </div>
       <div id="gh-sha-info" style="font-size:10px; color:#94A3B8; direction:ltr; text-align:left; margin-bottom:10px; word-break:break-all;">
-        SHA-256: verifying via api.github.com/repos/2dust/v2rayNG/releases/latest
+        Repo: uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng- (GitHub Releases Direct APK)
       </div>
-      <a id="gh-direct-apk-link" href="/v2rayng/latest.apk?abi=arm64-v8a" target="_blank" rel="noopener" class="download-btn" style="margin-bottom:0; background:linear-gradient(135deg,#10B981 0%,#06B6D4 100%);">
+      <a id="gh-direct-apk-link" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk" target="_blank" rel="noopener" onclick="return openOwnerGithubApk(document.getElementById('gh-abi-select').value, this, event)" class="download-btn" style="margin-bottom:8px; background:linear-gradient(135deg,#10B981 0%,#06B6D4 100%);">
         <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
-        <span id="gh-btn-label">دانلود نسخه مرجع از GitHub</span>
+        <span id="gh-btn-label">دانلود مستقیم APK از GitHub شما</span>
+      </a>
+      <a href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-" target="_blank" rel="noopener" class="sub-btn" style="width:100%; border-color:rgba(168,85,247,0.45); color:#E9D5FF;">
+        <span>🔗 مشاهده سورس‌کد و Releases در گیت‌هاب شما</span>
       </a>
     </div>
 
@@ -1270,8 +1273,61 @@
       });
     }
 
-    let ghReleaseData = null;
+    const OWNER_GH_REPO = 'uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-';
+    const GOFILE_FALLBACK_URL = 'https://gofile.io/d/f6IMKSs3';
+    const IS_STATIC_GH_SITE = /github\.io$/i.test(window.location.hostname || '');
+    const OWNER_GH_FILE_MAP = {
+      all: 'Mohammad-V2RayNG-All-Android.apk',
+      arm64: 'Mohammad-V2RayNG-arm64.apk',
+      universal: 'Mohammad-V2RayNG.apk',
+      armv7: 'Mohammad-V2RayNG-armv7.apk'
+    };
+
+    let ownerGhRelease = null;
+    let ownerGhAssets = {};
+    let ownerGhReady = false;
     let localApkMeta = null;
+
+    function buildOwnerGhFallbackUrl(variant = 'all') {
+      const file = OWNER_GH_FILE_MAP[variant] || OWNER_GH_FILE_MAP.all;
+      return `https://github.com/${OWNER_GH_REPO}/releases/latest/download/${file}`;
+    }
+
+    function openOwnerGithubApk(variant = 'all', anchorEl = null, ev = null) {
+      if (ownerGhReady && ownerGhAssets[variant] && ownerGhAssets[variant].url) {
+        const directUrl = ownerGhAssets[variant].url;
+        if (anchorEl) anchorEl.href = directUrl;
+        showToast('شروع دانلود مستقیم APK از گیت‌هاب شما...');
+        return true;
+      }
+      if (ev) ev.preventDefault();
+      if (ownerGhReady) {
+        window.open(buildOwnerGhFallbackUrl(variant), '_blank', 'noopener');
+        return false;
+      }
+      showToast('هنوز Release گیت‌هاب ساخته نشده؛ انتقال به فایل مستقیم GoFile...');
+      window.open(GOFILE_FALLBACK_URL, '_blank', 'noopener');
+      return false;
+    }
+
+    function applyOwnerGithubLinksToStaticSite() {
+      const ghUrlFor = (v) => (ownerGhAssets[v] && ownerGhAssets[v].url) || (ownerGhReady ? buildOwnerGhFallbackUrl(v) : GOFILE_FALLBACK_URL);
+      const mapAnchors = [
+        ['direct-all-link', 'all'],
+        ['github-all-btn', 'all'],
+        ['direct-apk-link', 'arm64'],
+        ['direct-universal-link', 'universal'],
+        ['direct-armv7-link', 'armv7']
+      ];
+      mapAnchors.forEach(([id, variant]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.href = ghUrlFor(variant);
+          el.target = '_blank';
+          el.rel = 'noopener';
+        }
+      });
+    }
 
     function updateGithubApkLink() {
       const sel = document.getElementById('gh-abi-select');
@@ -1280,17 +1336,35 @@
       const btnLabel = document.getElementById('gh-btn-label');
       if (!sel || !link) return;
 
-      const abi = sel.value || 'arm64-v8a';
-      if (ghReleaseData && Array.isArray(ghReleaseData.apks)) {
-        const asset = ghReleaseData.apks.find(a => a.abi === abi) || ghReleaseData.preferredApk;
-        if (asset) {
-          link.href = asset.downloadUrl;
-          btnLabel.innerText = `دانلود مرجع v${ghReleaseData.versionTag} (${asset.abi} • ${asset.megabytes} MB)`;
-          shaEl.innerText = asset.sha256 ? `SHA-256: ${asset.sha256}` : `File: ${asset.name}`;
-          return;
-        }
+      const variant = sel.value || 'all';
+      const asset = ownerGhAssets[variant];
+      if (ownerGhReady && asset && asset.url) {
+        link.href = asset.url;
+        const mb = asset.size ? (asset.size / (1024 * 1024)).toFixed(1) + ' MB' : 'APK';
+        btnLabel.innerText = `دانلود مستقیم ${ownerGhRelease.tag_name || 'v3.0.0'} از GitHub (${mb})`;
+        shaEl.innerText = `Direct Asset: ${OWNER_GH_REPO} • ${asset.name} (${mb})`;
+        return;
       }
-      link.href = `/v2rayng/latest.apk?abi=${encodeURIComponent(abi)}`;
+      link.href = ownerGhReady ? buildOwnerGhFallbackUrl(variant) : GOFILE_FALLBACK_URL;
+      btnLabel.innerText = ownerGhReady
+        ? 'دانلود مستقیم APK از GitHub شما'
+        : 'دانلود مستقیم نسخه ۳.۰.۰ (در انتظار اولین Build گیت‌هاب • لینک GoFile فعال)';
+    }
+
+    function handleDirectOrTurbo(variant, localPath, localName) {
+      if (IS_STATIC_GH_SITE || !localApkMeta) {
+        downloadInstantCdn(variant);
+      } else {
+        downloadChunkedBinary(localPath, localName, 'application/vnd.android.package-archive');
+      }
+    }
+
+    function handleZipDownload() {
+      if (IS_STATIC_GH_SITE || !localApkMeta) {
+        downloadInstantCdn('all');
+      } else {
+        downloadChunkedBinary('/Mohammad-V2RayNG-arm64.zip', 'Mohammad-V2RayNG-arm64.zip', 'application/zip');
+      }
     }
 
     (function initApkStatus() {
@@ -1302,70 +1376,102 @@
         document.getElementById('iframe-warning').style.display = 'block';
       }
 
-      fetch('/api/apk-status?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && data.available) {
-            localApkMeta = data;
-            const verLabel = data.version || '3.0.0';
-            const arm64 = data.variants && data.variants.arm64;
-            const allAndroid = data.variants && data.variants.all;
-            const armv7 = data.variants && data.variants.armv7;
-            const univ = data.variants && data.variants.universal;
-            const arm64Mb = arm64 ? arm64.megabytes : data.megabytes;
-            const allMb = allAndroid ? allAndroid.megabytes : (univ ? univ.megabytes : data.megabytes);
-            const univMb = univ ? univ.megabytes : data.megabytes;
+      if (!IS_STATIC_GH_SITE) {
+        fetch('/api/apk-status?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
+          .then(r => {
+            const ct = (r.headers.get('content-type') || '').toLowerCase();
+            return (r.ok && ct.includes('application/json')) ? r.json() : null;
+          })
+          .then(data => {
+            if (data && data.available) {
+              localApkMeta = data;
+              const verLabel = data.version || '3.0.0';
+              const arm64 = data.variants && data.variants.arm64;
+              const allAndroid = data.variants && data.variants.all;
+              const armv7 = data.variants && data.variants.armv7;
+              const univ = data.variants && data.variants.universal;
+              const arm64Mb = arm64 ? arm64.megabytes : data.megabytes;
+              const allMb = allAndroid ? allAndroid.megabytes : (univ ? univ.megabytes : data.megabytes);
 
-            document.getElementById('apk-size-value').innerText =
-              `v${verLabel} • همه‌کاره (همه گوشی‌ها): ${allMb} MB • سبک arm64: ${arm64Mb} MB`;
-            const allBtnText = document.getElementById('all-android-btn-text');
-            if (allBtnText) {
-              allBtnText.innerText = `🌍 دانلود نسخه همه‌کاره تمام گوشی‌ها (${allMb} MB • اندروید ۷ تا ۱۶)`;
+              document.getElementById('apk-size-value').innerText =
+                `v${verLabel} • همه‌کاره (همه گوشی‌ها): ${allMb} MB • سبک arm64: ${arm64Mb} MB`;
+              const allBtnText = document.getElementById('all-android-btn-text');
+              if (allBtnText) {
+                allBtnText.innerText = `🌍 دانلود نسخه همه‌کاره تمام گوشی‌ها (${allMb} MB • اندروید ۷ تا ۱۶)`;
+              }
+              document.getElementById('instant-btn-text').innerText =
+                `🚀 دانلود فوری نسخه ${verLabel} (CDN مستقیم • ${arm64Mb} MB)`;
+              document.getElementById('download-btn-text').innerText =
+                `⚡ دانلود توربو ۱۰ کاناله v${verLabel} (${arm64Mb} MB)`;
+              document.getElementById('zip-btn-text').innerText =
+                `🗜️ بسته ZIP توربو (${arm64Mb} MB)`;
+              if (armv7) {
+                document.getElementById('armv7-btn').innerHTML = `<span>📱 نسخه ۳۲ بیتی v${verLabel} (${armv7.megabytes} MB)</span>`;
+              }
+              if (univ) {
+                document.getElementById('universal-btn').innerHTML = `<span>🌍 نسخه یونیورسال v${verLabel} (${univ.megabytes} MB)</span>`;
+              }
+              document.getElementById('local-sha-box').innerText =
+                `v${verLabel} SHA-256 (All-Phones ${allMb} MB): ${(allAndroid && allAndroid.sha256) || (arm64 && arm64.sha256) || data.sha256 || 'ready'} • بروزرسانی: ${new Date(data.updatedAt).toLocaleString('fa-IR')}`;
+              if (data.directUrls) {
+                window.preloadedCdnUrls = data.directUrls;
+              }
+              if (data.gofileUrls) {
+                window.preloadedGofileUrls = data.gofileUrls;
+                const gfArm64 = document.getElementById('gofile-arm64-btn');
+                const gfAll = document.getElementById('gofile-all-btn');
+                const gfUniv = document.getElementById('gofile-universal-btn');
+                const gfArmv7 = document.getElementById('gofile-armv7-btn');
+                if (gfArm64 && data.gofileUrls.arm64) { gfArm64.href = data.gofileUrls.arm64; gfArm64.target = '_blank'; }
+                if (gfAll && data.gofileUrls.all) { gfAll.href = data.gofileUrls.all; gfAll.target = '_blank'; }
+                if (gfUniv && data.gofileUrls.universal) { gfUniv.href = data.gofileUrls.universal; gfUniv.target = '_blank'; }
+                if (gfArmv7 && data.gofileUrls.armv7) { gfArmv7.href = data.gofileUrls.armv7; gfArmv7.target = '_blank'; }
+              }
+              const badge = document.getElementById('apk-ready-badge');
+              badge.innerText = data.cdnReady ? `⚡ v${verLabel} • CDN + GoFile آماده` : `⚡ v${verLabel} آماده دریافت`;
             }
-            document.getElementById('instant-btn-text').innerText =
-              `🚀 دانلود فوری نسخه ${verLabel} (CDN مستقیم • ${arm64Mb} MB)`;
-            document.getElementById('download-btn-text').innerText =
-              `⚡ دانلود توربو ۱۰ کاناله v${verLabel} (${arm64Mb} MB)`;
-            document.getElementById('zip-btn-text').innerText =
-              `🗜️ بسته ZIP توربو (${arm64Mb} MB)`;
-            if (armv7) {
-              document.getElementById('armv7-btn').innerHTML = `<span>📱 نسخه ۳۲ بیتی v${verLabel} (${armv7.megabytes} MB)</span>`;
-            }
-            if (univ) {
-              document.getElementById('universal-btn').innerHTML = `<span>🌍 نسخه یونیورسال v${verLabel} (${univ.megabytes} MB)</span>`;
-            }
-            document.getElementById('local-sha-box').innerText =
-              `v${verLabel} SHA-256 (All-Phones ${allMb} MB): ${(allAndroid && allAndroid.sha256) || (arm64 && arm64.sha256) || data.sha256 || 'ready'} • بروزرسانی: ${new Date(data.updatedAt).toLocaleString('fa-IR')}`;
-            if (data.directUrls) {
-              window.preloadedCdnUrls = data.directUrls;
-            }
-            if (data.gofileUrls) {
-              window.preloadedGofileUrls = data.gofileUrls;
-              const gfArm64 = document.getElementById('gofile-arm64-btn');
-              const gfAll = document.getElementById('gofile-all-btn');
-              const gfUniv = document.getElementById('gofile-universal-btn');
-              const gfArmv7 = document.getElementById('gofile-armv7-btn');
-              if (gfArm64 && data.gofileUrls.arm64) { gfArm64.href = data.gofileUrls.arm64; gfArm64.target = '_blank'; }
-              if (gfAll && data.gofileUrls.all) { gfAll.href = data.gofileUrls.all; gfAll.target = '_blank'; }
-              if (gfUniv && data.gofileUrls.universal) { gfUniv.href = data.gofileUrls.universal; gfUniv.target = '_blank'; }
-              if (gfArmv7 && data.gofileUrls.armv7) { gfArmv7.href = data.gofileUrls.armv7; gfArmv7.target = '_blank'; }
-            }
-            const badge = document.getElementById('apk-ready-badge');
-            badge.innerText = data.cdnReady ? `⚡ v${verLabel} • CDN + GoFile آماده` : `⚡ v${verLabel} آماده دریافت`;
-          }
-        })
-        .catch(() => {});
+          })
+          .catch(() => {});
+      } else {
+        document.getElementById('apk-ready-badge').innerText = '🐙 میزبانی روی GitHub Pages';
+        document.getElementById('apk-size-value').innerText = 'v3.0.0 • همه‌کاره و سبک از GitHub Releases شما';
+        document.getElementById('local-sha-box').innerText = `GitHub Host: ${OWNER_GH_REPO} • Direct Release APK + GoFile Mirror Ready`;
+        applyOwnerGithubLinksToStaticSite();
+      }
 
-      fetch('/api/v2rayng-latest', { credentials: 'include', cache: 'no-store' })
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && data.versionTag) {
-            ghReleaseData = data;
-            document.getElementById('gh-version-badge').innerText = `نسخه v${data.versionTag} • دائمی`;
+      fetch(`https://api.github.com/repos/${OWNER_GH_REPO}/releases/latest`, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : fetch(`https://api.github.com/repos/${OWNER_GH_REPO}/releases?per_page=1`, { cache: 'no-store' }).then(r2 => r2.ok ? r2.json().then(arr => Array.isArray(arr) ? arr[0] : null) : null))
+        .then(rel => {
+          if (rel && Array.isArray(rel.assets) && rel.assets.length > 0) {
+            ownerGhRelease = rel;
+            ownerGhReady = true;
+            rel.assets.forEach(a => {
+              const name = (a.name || '').toLowerCase();
+              const info = { name: a.name, url: a.browser_download_url, size: a.size };
+              if (name.includes('all-android')) ownerGhAssets.all = info;
+              else if (name.includes('arm64')) ownerGhAssets.arm64 = info;
+              else if (name.includes('armv7')) ownerGhAssets.armv7 = info;
+              else if (name.endsWith('.apk')) ownerGhAssets.universal = info;
+            });
+            document.getElementById('gh-version-badge').innerText = `نسخه ${rel.tag_name || 'v3.0.0'} • مستقیم گیت‌هاب`;
+            if (IS_STATIC_GH_SITE) {
+              const allInfo = ownerGhAssets.all || ownerGhAssets.universal;
+              if (allInfo && allInfo.size) {
+                const mb = (allInfo.size / (1024 * 1024)).toFixed(1);
+                document.getElementById('apk-size-value').innerText = `${rel.tag_name} • همه‌کاره مستقیم گیت‌هاب: ${mb} MB`;
+              }
+              applyOwnerGithubLinksToStaticSite();
+            }
+            updateGithubApkLink();
+          } else {
+            document.getElementById('gh-version-badge').innerText = 'آماده انتشار اولیه • GoFile فعال';
             updateGithubApkLink();
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          document.getElementById('gh-version-badge').innerText = 'GoFile + GitHub آماده';
+          updateGithubApkLink();
+        });
     })();
 
     function openSharedInChrome() {
@@ -1587,11 +1693,17 @@
 
     async function copyDirectCdnLink(variant = 'arm64') {
       const fallbackMap = {
-        all: window.location.origin + '/Mohammad-V2RayNG-All-Android.apk',
-        arm64: window.location.origin + '/Mohammad-V2RayNG-arm64.apk',
-        universal: window.location.origin + '/Mohammad-V2RayNG.apk',
-        armv7: window.location.origin + '/Mohammad-V2RayNG-armv7.apk'
+        all: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('all') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG-All-Android.apk'),
+        arm64: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('arm64') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG-arm64.apk'),
+        universal: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('universal') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG.apk'),
+        armv7: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('armv7') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG-armv7.apk')
       };
+      if (IS_STATIC_GH_SITE) {
+        const direct = (ownerGhAssets[variant] && ownerGhAssets[variant].url) || fallbackMap[variant] || GOFILE_FALLBACK_URL;
+        navigator.clipboard.writeText(direct).catch(() => {});
+        showToast('لینک مستقیم دانلود از گیت‌هاب شما کپی شد ✓');
+        return;
+      }
       try {
         showToast('در حال دریافت لینک مستقیم CDN...');
         const info = await fetchDirectCdnInfo(variant);
@@ -1658,6 +1770,13 @@
       wrap.style.display = 'block';
       authBox.style.display = 'none';
       if (fallbackLink) fallbackLink.style.display = 'none';
+
+      if (IS_STATIC_GH_SITE) {
+        const ghAsset = ownerGhAssets[variant];
+        const targetUrl = (ghAsset && ghAsset.url) || (ownerGhReady ? buildOwnerGhFallbackUrl(variant) : GOFILE_FALLBACK_URL);
+        triggerDirectUrl(targetUrl, (ghAsset && ghAsset.name) || localName);
+        return;
+      }
 
       const prewarmed = window.preloadedCdnUrls && window.preloadedCdnUrls[variant];
       if (prewarmed) {

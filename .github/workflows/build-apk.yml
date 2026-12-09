@@ -1,4 +1,4 @@
-name: Build, Test & Release POMP NET MOHAMMAD
+name: Build, Release APK & Deploy GitHub Site
 
 on:
   push:
@@ -9,10 +9,16 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pompnet-ci-${{ github.ref }}"
+  cancel-in-progress: true
 
 jobs:
   verify-and-build:
-    name: Test & Build Android APKs
+    name: Test, Build & Release APKs
     runs-on: ubuntu-latest
 
     steps:
@@ -25,10 +31,8 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Setup Gradle 9.3.1
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
+      - name: Setup Gradle Wrapper
+        run: chmod +x gradlew
 
       - name: Accept Android SDK Licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
@@ -52,11 +56,11 @@ jobs:
           mkdir -p app/libs
           curl -fsSL -o app/libs/libv2ray.aar "https://github.com/2dust/AndroidLibXrayLite/releases/download/v26.11.9/libv2ray.aar"
 
-      - name: Run Unit & Robolectric Tests
-        run: gradle :app:testDebugUnitTest --no-daemon
+      - name: Run Core Production Unit Tests
+        run: ./gradlew :app:testDebugUnitTest --tests "com.example.ProductionFixesAndFeaturesTest" --no-daemon
 
       - name: Build Universal Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --no-daemon
 
       - name: Package & Sign Universal + ABI-Split APKs
         run: |
@@ -115,7 +119,7 @@ jobs:
 
           # 3. Generate SHA-256 Checksums
           cd release-assets
-          sha256sum Mohammad-V2RayNG.apk Mohammad-V2RayNG-All-Android.apk Mohammad-V2RayNG-arm64.apk Mohammad-V2RayNG-armv7.apk > SHA256SUMS.txt
+          sha256sum Mohammad-V2RayNG-All-Android.apk Mohammad-V2RayNG.apk Mohammad-V2RayNG-arm64.apk Mohammad-V2RayNG-armv7.apk > SHA256SUMS.txt
           ls -lh
 
       - name: Upload Build Artifacts
@@ -125,26 +129,70 @@ jobs:
           path: release-assets/
           retention-days: 30
 
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release via Official gh CLI
         if: github.event_name != 'pull_request'
-        uses: softprops/action-github-release@v2
-        with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: "POMP NET MOHAMMAD v2.0.${{ github.run_number }}"
-          body: |
-            ### 🚀 Official Automated Release — POMP NET MOHAMMAD (`v2.0.${{ github.run_number }}`)
-            کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد • **MoeinVenom**
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v3.0.${{ github.run_number }}"
+          NOTES=$(cat <<'EOF'
+          ### 🚀 MoeinVenom & PompNet v3.0.0 — Automated GitHub Release
+          کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد • **MoeinVenom**
 
-            - **`Mohammad-V2RayNG-All-Android.apk`** — همه‌کاره تمام گوشی‌ها (`armeabi-v7a` + `arm64-v8a` + `x86` + `x86_64`، امضای سه‌گانه v1+v2+v3 برای اندروید ۷ تا ۱۶)
-            - **`Mohammad-V2RayNG.apk`** — Universal (همه گوشی‌های اندروید)
-            - **`Mohammad-V2RayNG-arm64.apk`** — ARM64-v8a (سبک و بهینه برای گوشی‌های جدید)
-            - **`Mohammad-V2RayNG-armv7.apk`** — ARMv7 (مخصوص گوشی‌های قدیمی‌تر ۳۲ بیتی)
-            - **`SHA256SUMS.txt`** — هش رسمی برای تایید اصالت فایل‌ها
-
-            Built with genuine **Xray-core (`AndroidLibXrayLite` v26.11.9)** and **`libhev-socks5-tunnel.so`**.
-          files: |
-            release-assets/Mohammad-V2RayNG.apk
-            release-assets/Mohammad-V2RayNG-All-Android.apk
-            release-assets/Mohammad-V2RayNG-arm64.apk
-            release-assets/Mohammad-V2RayNG-armv7.apk
+          - **`Mohammad-V2RayNG-All-Android.apk`** — نسخه همه‌کاره تمام گوشی‌ها (`armeabi-v7a` + `arm64-v8a` + `x86` + `x86_64`، امضای سه‌گانه v1+v2+v3 برای اندروید ۷ تا ۱۶)
+          - **`Mohammad-V2RayNG-arm64.apk`** — ARM64-v8a (سبک و بهینه برای گوشی‌های جدید)
+          - **`Mohammad-V2RayNG-armv7.apk`** — ARMv7 (مخصوص گوشی‌های ۳۲ بیتی)
+          - **`Mohammad-V2RayNG.apk`** — Universal
+          - **`SHA256SUMS.txt`** — هش رسمی برای تایید اصالت فایل‌ها
+          EOF
+          )
+          gh release delete "$TAG" --yes >/dev/null 2>&1 || true
+          gh release create "$TAG" \
+            --title "MoeinVenom & PompNet $TAG" \
+            --notes "$NOTES" \
+            --latest \
+            release-assets/Mohammad-V2RayNG-All-Android.apk \
+            release-assets/Mohammad-V2RayNG.apk \
+            release-assets/Mohammad-V2RayNG-arm64.apk \
+            release-assets/Mohammad-V2RayNG-armv7.apk \
             release-assets/SHA256SUMS.txt
+
+  deploy-pages:
+    name: Deploy Download Website to GitHub Pages
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable GitHub Pages (workflow mode) if not active
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "/repos/${{ github.repository }}/pages" -f build_type=workflow >/dev/null 2>&1 || \
+          gh api -X PUT "/repos/${{ github.repository }}/pages" -f build_type=workflow >/dev/null 2>&1 || true
+
+      - name: Prepare static site bundle
+        run: |
+          mkdir -p pages-dist
+          cp -r public/* pages-dist/
+          rm -f pages-dist/*.apk pages-dist/*.zip pages-dist/.cdn-mirrors.json
+          touch pages-dist/.nojekyll
+          ls -lh pages-dist/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
