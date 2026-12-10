@@ -722,6 +722,28 @@
         text-align: center;
       }
     }
+
+    /* Readable Persian controls + distinct download actions */
+    .download-btn, .sub-btn, .social-btn, .support-btn, .copy-card-btn {
+      color:#FFFFFF !important; font-size:14px !important; font-weight:900 !important;
+      line-height:1.9 !important; letter-spacing:0 !important; text-shadow:0 1px 2px rgba(0,0,0,.65);
+      min-height:50px; padding:12px 14px; text-align:center; overflow-wrap:anywhere;
+      -webkit-text-fill-color:#FFFFFF;
+    }
+    .download-btn { min-height:58px; font-size:15px !important; }
+    .sub-btn { background:linear-gradient(135deg,#4C1D95,#6D28D9) !important; border:1px solid #C4B5FD !important; }
+    .sub-download-grid .sub-btn:nth-child(4n+1) { background:linear-gradient(135deg,#065F46,#059669) !important; border-color:#6EE7B7 !important; }
+    .sub-download-grid .sub-btn:nth-child(4n+2) { background:linear-gradient(135deg,#1E40AF,#2563EB) !important; border-color:#93C5FD !important; }
+    .sub-download-grid .sub-btn:nth-child(4n+3) { background:linear-gradient(135deg,#9A3412,#EA580C) !important; border-color:#FDBA74 !important; }
+    .sub-download-grid .sub-btn:nth-child(4n) { background:linear-gradient(135deg,#701A75,#C026D3) !important; border-color:#F0ABFC !important; }
+    .features-grid { gap:10px; font-size:13px; line-height:1.95; }
+    .feature-cell { padding:12px; color:#FFFFFF; border-color:rgba(196,181,253,.28); }
+    .feature-gallery { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+    .feature-shot { display:block; padding:7px; border-radius:16px; background:rgba(255,255,255,.06); border:1px solid rgba(196,181,253,.38); text-decoration:none; }
+    .feature-shot img { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:11px; background:#080512; }
+    .feature-shot span { display:block; color:#FFFFFF; font-size:13px; font-weight:900; line-height:1.8; padding:7px 3px 2px; }
+    @media(max-width:460px) { .feature-gallery { grid-template-columns:1fr 1fr; } .download-btn,.sub-btn { font-size:14px !important; } }
+
   </style>
 </head>
 <body>
@@ -980,6 +1002,12 @@
         <div class="feature-cell">✅ <strong>مدیریت دسترسی‌های اندروید</strong> (اعلان، باتری، دوربین QR و لوکیشن)</div>
         <div class="feature-cell">✅ <strong>حالت تاریک / روشن + ۱۱۸ تم</strong> و رنگ‌بندی شیشه‌ای اختصاصی</div>
         <div class="feature-cell">✅ <strong>صفحه راهنمای کامل + اشتراک اپ + بازی آفلاین</strong> کم‌حجم بومی</div>
+      </div>
+      <div class="feature-gallery" aria-label="تصاویر واقعی محیط اپلیکیشن Pomp Net">
+        <a class="feature-shot" href="./screenshots/screen_main_cockpit.jpg" target="_blank" rel="noopener"><img src="./screenshots/screen_main_cockpit.jpg" alt="نمای اصلی واقعی اپلیکیشن Pomp Net" loading="lazy"><span>🏠 صفحه اصلی اپلیکیشن</span></a>
+        <a class="feature-shot" href="./screenshots/screen_cockpit_connect.jpg" target="_blank" rel="noopener"><img src="./screenshots/screen_cockpit_connect.jpg" alt="نمای اتصال VPN در اپلیکیشن" loading="lazy"><span>🔐 اتصال VPN</span></a>
+        <a class="feature-shot" href="./screenshots/screen_servers_list.jpg" target="_blank" rel="noopener"><img src="./screenshots/screen_servers_list.jpg" alt="فهرست سرورهای اپلیکیشن" loading="lazy"><span>🌐 فهرست سرورها</span></a>
+        <a class="feature-shot" href="./screenshots/screen_subscriptions.jpg" target="_blank" rel="noopener"><img src="./screenshots/screen_subscriptions.jpg" alt="مدیریت اشتراک در اپلیکیشن" loading="lazy"><span>📡 مدیریت اشتراک‌ها</span></a>
       </div>
     </div>
 
