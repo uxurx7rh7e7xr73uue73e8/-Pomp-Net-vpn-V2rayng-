@@ -73,29 +73,29 @@
 
 ## ✦ گالری اختصاصی اپلیکیشن POMP NET MOHAMMAD
 
-> **APP SHOWCASE / نسخه اندروید** — تصاویر ثبت‌شده از خود اپلیکیشن؛ بدون ماکاپ یا تصویر مرورگر.
+> **APP SHOWCASE / نسخه اندروید** — تصاویر واقعی و بدون خطا ثبت‌شده مستقیم از محیط اپلیکیشن اندروید (بدون ماکاپ یا مرورگر).
 
 <div align="center">
 
-### 🏠 داشبورد اصلی
+### 🏠 داشبورد اصلی و اتصال فعال
 
-<sub>نمای اصلی برنامه و دسترسی سریع به کنترل اتصال و بخش‌های مهم.</sub><br>
-<a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg" alt="🏠 داشبورد اصلی" width="340"></a>
+<sub>صفحه اصلی برنامه با دکمه اتصال مرکزی M، سنجش پینگ واقعی درون تونل و نمودار زنده سرعت دانلود و آپلود.</sub><br><br>
+<a href="docs/screenshots/showcase_cockpit.jpg"><img src="docs/screenshots/showcase_cockpit.jpg" alt="🏠 داشبورد اصلی و اتصال فعال" width="340"></a>
 
 </div>
 
 <table>
 <tr>
-<td align="center" width="50%"><strong>🔐 وضعیت اتصال</strong><br><sub>نمای کنترل اتصال VPN و وضعیت سرویس.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg" alt="🔐 وضعیت اتصال" width="230"></a></td>
-<td align="center" width="50%"><strong>🌐 فهرست سرورها</strong><br><sub>مرور سرورها و ابزارهای جست‌وجو و فیلتر.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg" alt="🌐 فهرست سرورها" width="230"></a></td>
+<td align="center" width="50%"><strong>🌐 لیست سرورها و فیلتر کشورها</strong><br><sub>مرور سرورها، بخش کانفیگ رایگان، فیلتر پروتکل و پرچم واقعی کشورها با پینگ لحظه‌ای.</sub><br><br><a href="docs/screenshots/showcase_servers.jpg"><img src="docs/screenshots/showcase_servers.jpg" alt="🌐 لیست سرورها و فیلتر کشورها" width="230"></a></td>
+<td align="center" width="50%"><strong>🔒 اشتراک‌های سه‌گانه محافظت‌شده</strong><br><sub>مدیریت ۳ پکیج اشتراک اختصاصی پمپ‌نت با نمایش حجم مصرفی، تاریخ انقضا و به‌روزرسانی خودکار.</sub><br><br><a href="docs/screenshots/showcase_subscriptions.jpg"><img src="docs/screenshots/showcase_subscriptions.jpg" alt="🔒 اشتراک‌های سه‌گانه محافظت‌شده" width="230"></a></td>
 </tr>
 <tr>
-<td align="center"><strong>📡 جزئیات کانفیگ</strong><br><sub>نمای جزئیات و مدیریت کانفیگ.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg" alt="📡 جزئیات کانفیگ" width="230"></a></td>
-<td align="center"><strong>⚙️ تنظیمات برنامه</strong><br><sub>تنظیمات و گزینه‌های شخصی‌سازی اپ.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg" alt="⚙️ تنظیمات برنامه" width="230"></a></td>
+<td align="center"><strong>📊 آمار زنده، نمودار سرعت و پینگ</strong><br><sub>پایش لحظه‌ای تونل Xray، نوسان‌نگار زنده سرعت دانلود/آپلود و نمودار نوسان تاخیر (Latency).</sub><br><br><a href="docs/screenshots/showcase_stats.jpg"><img src="docs/screenshots/showcase_stats.jpg" alt="📊 آمار زنده، نمودار سرعت و پینگ" width="230"></a></td>
+<td align="center"><strong>🛡️ ابزارهای ضد فیلتر و پروتکل‌ها</strong><br><sub>پشتیبانی کامل از Cloudflare WARP، تونل دولایه WARP-in-WARP، پل Tor و Psiphon و هسته v26.</sub><br><br><a href="docs/screenshots/showcase_protocols.jpg"><img src="docs/screenshots/showcase_protocols.jpg" alt="🛡️ ابزارهای ضد فیلتر و پروتکل‌ها" width="230"></a></td>
 </tr>
 <tr>
-<td align="center"><strong>🧰 ابزارهای شبکه</strong><br><sub>ابزارها و قابلیت‌های تکمیلی برنامه.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg" alt="🧰 ابزارهای شبکه" width="230"></a></td>
-<td align="center"><strong>✨ امکانات بیشتر</strong><br><sub>نمای تکمیلی از محیط واقعی اپلیکیشن.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg" alt="✨ امکانات بیشتر" width="230"></a></td>
+<td align="center"><strong>🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی</strong><br><sub>شخصی‌سازی ظاهر شیشه‌ای، تغییر زبان فارسی/انگلیسی، اندازه دکمه اتصال و انتخاب از ۱۱۸ تم رنگی.</sub><br><br><a href="docs/screenshots/showcase_settings.jpg"><img src="docs/screenshots/showcase_settings.jpg" alt="🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی" width="230"></a></td>
+<td align="center"><strong>💎 بخش کانفیگ‌های اختصاصی VIP</strong><br><sub>بخش اختصاصی سفارش کانفیگ تک‌کاربره پرسرعت مخصوص گیمینگ، ترید و استریم بدون قطعی.</sub><br><br><a href="docs/screenshots/showcase_vip.jpg"><img src="docs/screenshots/showcase_vip.jpg" alt="💎 بخش کانفیگ‌های اختصاصی VIP" width="230"></a></td>
 </tr>
 </table>
 

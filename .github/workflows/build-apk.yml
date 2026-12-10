@@ -182,6 +182,7 @@ jobs:
         run: |
           mkdir -p pages-dist
           cp -r public/* pages-dist/
+          rm -rf pages-dist/assets pages-dist/screenshots/screen_*.jpg
           rm -f pages-dist/*.apk pages-dist/*.zip pages-dist/.cdn-mirrors.json
           touch pages-dist/.nojekyll
           ls -lh pages-dist/
