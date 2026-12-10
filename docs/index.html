@@ -744,6 +744,14 @@
     .feature-shot span { display:block; color:#FFFFFF; font-size:13px; font-weight:900; line-height:1.8; padding:7px 3px 2px; }
     @media(max-width:460px) { .feature-gallery { grid-template-columns:1fr 1fr; } .download-btn,.sub-btn { font-size:14px !important; } }
 
+
+    /* Per-destination colors for download links outside the compact grid */
+    .glass-card#sec-download a[id*="gofile"], .glass-card#sec-download a[href*="gofile.io"] { background:linear-gradient(135deg,#7C2D12,#EA580C) !important; border-color:#FDBA74 !important; }
+    .glass-card#sec-download a[id*="github"], .glass-card#sec-download a[href*="github.com"] { background:linear-gradient(135deg,#14532D,#15803D) !important; border-color:#86EFAC !important; }
+    .glass-card#sec-download a[id*="direct"], .glass-card#sec-download a[id*="universal"] { background:linear-gradient(135deg,#1E3A8A,#2563EB) !important; border-color:#93C5FD !important; }
+    .glass-card#sec-download a#owner-gh-banner { background:linear-gradient(135deg,#064E3B,#059669) !important; }
+    .glass-card#sec-download a.sub-btn:not([id*="gofile"]):not([id*="github"]):not([id*="direct"]):not([id*="universal"]) { background:linear-gradient(135deg,#581C87,#9333EA) !important; border-color:#D8B4FE !important; }
+
   </style>
 </head>
 <body>
