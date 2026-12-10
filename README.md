@@ -71,21 +71,21 @@
 
 ---
 
-## 📸 گالری نماها و محیط داخل برنامه (Visual App Tour)
+## 📱 تصاویر واقعی از نسخه اندروید Pomp Net
+
+> تصاویر زیر از فایل‌های تصویری ذخیره‌شده در مخزن با نام بستهٔ برنامهٔ `com.pompnet.mrv2rayng` بارگذاری می‌شوند؛ تصاویر ماکاپ/طرح نمایشی قبلی دیگر در گالری اصلی استفاده نمی‌شوند.
 
 <div align="center">
 
-| ⚡ نمای کوکپیت اصلی (Cockpit Home) | 🛡️ اتصال فعال و مانیتورینگ زنده (Connected) |
-| :---: | :---: |
-| <img src="docs/screenshots/screen_main_cockpit.jpg" alt="Main Cockpit Home" width="340" style="border-radius: 18px; border: 1.5px solid rgba(0,245,255,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> | <img src="docs/screenshots/screen_cockpit_connect.jpg" alt="Connected Cockpit" width="340" style="border-radius: 18px; border: 1.5px solid rgba(168,85,247,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> |
-| *دکمه کریستالی M، مانیتورینگ سرعت و پینگ زنده نئونی* | *اتصال پایدار، وضعیت آنلاین سرور و آمار دقیق ترافیک* |
+| 🏠 نمای واقعی برنامه | 🔐 صفحه اتصال و کانفیگ |
+|:---:|:---:|
+| <img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg" alt="🏠 نمای واقعی برنامه" width="300" /> | <img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg" alt="🔐 صفحه اتصال و کانفیگ" width="300" /> |
+| 🌐 بخش سرورها | 📡 جزئیات اشتراک |
+| <img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg" alt="🌐 بخش سرورها" width="300" /> | <img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg" alt="📡 جزئیات اشتراک" width="300" /> |
+| ⚙️ تنظیمات اپلیکیشن | 🧰 ابزارهای برنامه |
+| <img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg" alt="⚙️ تنظیمات اپلیکیشن" width="300" /> | <img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg" alt="🧰 ابزارهای برنامه" width="300" /> |
 
-<br />
-
-| 🌐 لیست هوشمند سرورها و پرچم کشورها | 🔒 مرکز اشتراک‌های سه‌گانه محافظت‌شده |
-| :---: | :---: |
-| <img src="docs/screenshots/screen_servers_list.jpg" alt="Servers List & Flags" width="340" style="border-radius: 18px; border: 1.5px solid rgba(52,211,153,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> | <img src="docs/screenshots/screen_subscriptions.jpg" alt="Protected Subscriptions" width="340" style="border-radius: 18px; border: 1.5px solid rgba(244,114,182,0.45); box-shadow: 0 12px 30px rgba(0,0,0,0.8);" /> |
-| *تفکیک سرورها به لینک ۱، ۲ و ۳ با پرچم واقعی GeoIP* | *اشتراک‌های ضد فیلتر و ضد حذف با محافظت کامل از دامنه* |
+<img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg" alt="🧩 امکانات بیشتر" width="300" />
 
 </div>
 
@@ -177,9 +177,22 @@ cd -Pomp-Net-vpn-V2rayng-
 
 ---
 
-## 👑 ارتباط مستقیم با سازنده و راه‌های پشتیبانی
+## 🌐 ارتباط با POMP NET MOHAMMAD
 
-* 💬 **پشتیبانی مستقیم و سفارش کانفیگ اختصاصی:** [آقا محمد (@NovaTunneli)](https://t.me/NovaTunneli)
-* 📢 **کانال اطلاع‌رسانی پمپ‌نت:** [@pompnet](https://t.me/pompnet)
-* 📢 **کانال دوم:** [@pompnett](https://t.me/pompnett)
+<div align="center">
+
+[![گروه تلگرام ۱](https://img.shields.io/badge/💬_گروه_تلگرام_۱-پیوستن-0284C7?style=for-the-badge&logo=telegram)](https://t.me/pompnett)
+[![گروه تلگرام ۲](https://img.shields.io/badge/👥_گروه_تلگرام_۲-پیوستن-0369A1?style=for-the-badge&logo=telegram)](https://t.me/pompnet2)
+
+[![کانال رسمی](https://img.shields.io/badge/📢_کانال_رسمی-دنبال_کردن-7C3AED?style=for-the-badge&logo=telegram)](https://t.me/pompnet)
+[![کانال دوم](https://img.shields.io/badge/📰_کانال_دوم-دنبال_کردن-6D28D9?style=for-the-badge&logo=telegram)](https://t.me/polpnet)
+
+[![Instagram](https://img.shields.io/badge/📸_اینستاگرام-Pomp_Net-C026D3?style=for-the-badge&logo=instagram)](https://www.instagram.com/mohammad_panel_pomp_net/)
+[![YouTube](https://img.shields.io/badge/▶️_یوتیوب-Pomp_Net-DC2626?style=for-the-badge&logo=youtube)](https://www.youtube.com/@pompnetmohammad_m)
+[![WhatsApp](https://img.shields.io/badge/🟢_گروه_واتساپ-ورود-16A34A?style=for-the-badge&logo=whatsapp)](https://chat.whatsapp.com/Fj15hGxZPjc4mvMdE3Fkbn)
+
+[![پشتیبانی](https://img.shields.io/badge/🛡️_پشتیبانی_مستقیم-@NovaTunneli-D97706?style=for-the-badge&logo=telegram)](https://t.me/NovaTunneli)
+
+</div>
+
 * 📜 **مجوز انتشار:** این پروژه تحت مجوز آزاد [**GNU General Public License v3.0**](LICENSE) منتشر شده است.
