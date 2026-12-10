@@ -71,24 +71,32 @@
 
 ---
 
-## 📱 گالری اختصاصی اپلیکیشن POMP NET MOHAMMAD
+## ✦ گالری اختصاصی اپلیکیشن POMP NET MOHAMMAD
 
-> این گالری فقط از اسکرین‌شات‌های ثبت‌شده با شناسه بستهٔ اپلیکیشن `com.pompnet.mrv2rayng` استفاده می‌کند. تصاویر مرورگر و تصاویر نمایشی قدیمی در این بخش قرار ندارند.
+> **APP SHOWCASE / نسخه اندروید** — تصاویر ثبت‌شده از خود اپلیکیشن؛ بدون ماکاپ یا تصویر مرورگر.
+
+<div align="center">
+
+### 🏠 داشبورد اصلی
+
+<sub>نمای اصلی برنامه و دسترسی سریع به کنترل اتصال و بخش‌های مهم.</sub><br>
+<a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg" alt="🏠 داشبورد اصلی" width="340"></a>
+
+</div>
 
 <table>
 <tr>
-<td align="center" width="50%"><strong>🏠 داشبورد اصلی</strong><br><sub>نمای اصلی برنامه و دسترسی سریع به کنترل اتصال و بخش‌های مهم.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg" alt="🏠 داشبورد اصلی" width="230"></a></td>
-<td align="center" width="50%"><strong>🔐 وضعیت اتصال</strong><br><sub>نمای کنترل اتصال VPN و وضعیت فعال‌بودن سرویس.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg" alt="🔐 وضعیت اتصال" width="230"></a></td>
+<td align="center" width="50%"><strong>🔐 وضعیت اتصال</strong><br><sub>نمای کنترل اتصال VPN و وضعیت سرویس.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg" alt="🔐 وضعیت اتصال" width="230"></a></td>
+<td align="center" width="50%"><strong>🌐 فهرست سرورها</strong><br><sub>مرور سرورها و ابزارهای جست‌وجو و فیلتر.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg" alt="🌐 فهرست سرورها" width="230"></a></td>
 </tr>
 <tr>
-<td align="center"><strong>🌐 فهرست سرورها</strong><br><sub>صفحه مرور سرورها، جست‌وجو و فیلتر گزینه‌ها.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg" alt="🌐 فهرست سرورها" width="230"></a></td>
-<td align="center"><strong>📡 جزئیات کانفیگ</strong><br><sub>نمای جزئیات کانفیگ و متن قابل مشاهده برای مدیریت آن.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg" alt="📡 جزئیات کانفیگ" width="230"></a></td>
+<td align="center"><strong>📡 جزئیات کانفیگ</strong><br><sub>نمای جزئیات و مدیریت کانفیگ.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg" alt="📡 جزئیات کانفیگ" width="230"></a></td>
+<td align="center"><strong>⚙️ تنظیمات برنامه</strong><br><sub>تنظیمات و گزینه‌های شخصی‌سازی اپ.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg" alt="⚙️ تنظیمات برنامه" width="230"></a></td>
 </tr>
 <tr>
-<td align="center"><strong>⚙️ تنظیمات برنامه</strong><br><sub>بخش تنظیمات و گزینه‌های شخصی‌سازی اپلیکیشن.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg" alt="⚙️ تنظیمات برنامه" width="230"></a></td>
-<td align="center"><strong>🧰 ابزارهای شبکه</strong><br><sub>نمای ابزارها و قابلیت‌های تکمیلی برنامه.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg" alt="🧰 ابزارهای شبکه" width="230"></a></td>
+<td align="center"><strong>🧰 ابزارهای شبکه</strong><br><sub>ابزارها و قابلیت‌های تکمیلی برنامه.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg" alt="🧰 ابزارهای شبکه" width="230"></a></td>
+<td align="center"><strong>✨ امکانات بیشتر</strong><br><sub>نمای تکمیلی از محیط واقعی اپلیکیشن.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg" alt="✨ امکانات بیشتر" width="230"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong>✨ نمای تکمیلی اپلیکیشن</strong><br><sub>یک نمای دیگر از محیط و امکانات داخل برنامه.</sub><br><a href="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg"><img src="docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg" alt="✨ نمای تکمیلی اپلیکیشن" width="230"></a></td></tr>
 </table>
 
 ---
