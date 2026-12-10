@@ -722,6 +722,36 @@
         text-align: center;
       }
     }
+
+    /* Premium mobile-first gallery and readable community buttons */
+    .feature-showcase-head,.community-heading{display:flex;flex-direction:column;gap:4px;margin:18px 0 12px;text-align:right}
+    .feature-showcase-head span,.community-heading span{font-size:15px;font-weight:900;color:#fff}
+    .feature-showcase-head small,.community-heading small{font-size:11px;color:#C4B5FD;font-weight:700}
+    .feature-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:12px}
+    .feature-shot{min-width:0;display:flex;flex-direction:column;padding:8px;border-radius:18px;background:linear-gradient(145deg,rgba(168,85,247,.16),rgba(8,7,20,.94));border:1px solid rgba(192,132,252,.48);box-shadow:0 8px 22px rgba(0,0,0,.32);text-decoration:none;overflow:hidden}
+    .feature-shot img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;object-position:center top;border-radius:12px;background:#070510}
+    .feature-shot span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px 2px;color:#fff;font-size:12px;font-weight:900;line-height:1.9;text-align:center}
+    .community-panel{margin:18px 0;padding:16px;border:1px solid rgba(168,85,247,.42);border-radius:22px;background:linear-gradient(150deg,rgba(27,13,57,.92),rgba(7,7,19,.96));box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .social-section-title{font-size:12px;color:#E9D5FF;font-weight:900;margin:15px 0 8px;text-align:right}
+    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+    .social-btn,.support-btn,.download-btn,.sub-btn,.copy-card-btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 10px;border-radius:15px;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px!important;font-weight:900!important;line-height:1.9!important;letter-spacing:0!important;text-align:center;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.55);overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.28)}
+    .social-btn.telegram-group{background:linear-gradient(135deg,#075985,#0284C7)!important}
+    .social-btn.telegram-channel{background:linear-gradient(135deg,#4C1D95,#7C3AED)!important}
+    .social-btn.instagram{background:linear-gradient(135deg,#9D174D,#C026D3,#6D28D9)!important}
+    .social-btn.youtube{background:linear-gradient(135deg,#991B1B,#DC2626)!important}
+    .social-btn.whatsapp{background:linear-gradient(135deg,#14532D,#16A34A)!important}
+    .social-btn.support-social{background:linear-gradient(135deg,#713F12,#CA8A04)!important}
+    .download-btn{min-height:60px;font-size:15px!important}
+    .sub-download-grid .sub-btn:nth-child(4n+1){background:linear-gradient(135deg,#065F46,#059669)!important;border-color:#6EE7B7!important}
+    .sub-download-grid .sub-btn:nth-child(4n+2){background:linear-gradient(135deg,#1E40AF,#2563EB)!important;border-color:#93C5FD!important}
+    .sub-download-grid .sub-btn:nth-child(4n+3){background:linear-gradient(135deg,#9A3412,#EA580C)!important;border-color:#FDBA74!important}
+    .sub-download-grid .sub-btn:nth-child(4n){background:linear-gradient(135deg,#701A75,#C026D3)!important;border-color:#F0ABFC!important}
+    .glass-card#sec-download a[href*="gofile.io"]{background:linear-gradient(135deg,#7C2D12,#EA580C)!important;border-color:#FDBA74!important}
+    .glass-card#sec-download a[href*="github.com"]{background:linear-gradient(135deg,#14532D,#15803D)!important;border-color:#86EFAC!important}
+    .glass-card#sec-download a[href*="direct"],.glass-card#sec-download a[id*="universal"]{background:linear-gradient(135deg,#1E3A8A,#2563EB)!important;border-color:#93C5FD!important}
+    .social-btn:active,.sub-btn:active,.download-btn:active{transform:scale(.98)}
+    @media(max-width:520px){.feature-gallery{grid-template-columns:1fr}.feature-shot{max-width:380px;width:100%;margin-inline:auto}.social-grid{grid-template-columns:1fr 1fr}.community-panel{padding:13px}}
+
   </style>
 </head>
 <body>
@@ -981,6 +1011,15 @@
         <div class="feature-cell">✅ <strong>حالت تاریک / روشن + ۱۱۸ تم</strong> و رنگ‌بندی شیشه‌ای اختصاصی</div>
         <div class="feature-cell">✅ <strong>صفحه راهنمای کامل + اشتراک اپ + بازی آفلاین</strong> کم‌حجم بومی</div>
       </div>
+      <div class="feature-showcase-head"><span>📱 تصاویر واقعی محیط اپلیکیشن</span><small>تصاویر ثبت‌شده از خود برنامه Pomp Net</small></div>
+      <div class="feature-gallery"><a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_090f226f.jpg" alt="🏠 صفحه اصلی و داشبورد" loading="lazy"><span>🏠 صفحه اصلی و داشبورد</span></a>
+        <a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_23f3410b.jpg" alt="🔐 نمایش کانفیگ و اشتراک" loading="lazy"><span>🔐 نمایش کانفیگ و اشتراک</span></a>
+        <a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_3b61202a.jpg" alt="🌐 فهرست سرورها و فیلترها" loading="lazy"><span>🌐 فهرست سرورها و فیلترها</span></a>
+        <a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_89857922.jpg" alt="📡 جزئیات و مدیریت کانفیگ" loading="lazy"><span>📡 جزئیات و مدیریت کانفیگ</span></a>
+        <a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_9a7ffcbc.jpg" alt="⚙️ تنظیمات اپلیکیشن" loading="lazy"><span>⚙️ تنظیمات اپلیکیشن</span></a>
+        <a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_ef548a26.jpg" alt="🧰 ابزارها و امکانات شبکه" loading="lazy"><span>🧰 ابزارها و امکانات شبکه</span></a>
+        <a class="feature-shot" href="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/main/docs/assets/aistudio/Screenshot_____-__-__-__-__-__-____com.pompnet.mrv2rayng_fb137f8a.jpg" alt="🧩 نمای دیگر از امکانات اپ" loading="lazy"><span>🧩 نمای دیگر از امکانات اپ</span></a></div>
+
     </div>
 
     <!-- 7. Device Compatibility Card -->
@@ -1116,18 +1155,30 @@
       </button>
     </div>
 
-    <!-- Telegram Channels & Groups -->
-    <div class="social-section-title">گروه‌های رسمی گپ و گفتگو:</div>
-    <div class="social-grid">
-      <a href="https://t.me/pompnett" target="_blank" class="social-btn gap"><span>💬 گپ ۱: @pompnett</span></a>
-      <a href="https://t.me/pompnet2" target="_blank" class="social-btn gap"><span>💬 گپ ۲: @pompnet2</span></a>
-    </div>
-
-    <div class="social-section-title">کانال‌های رسمی اطلاع‌رسانی:</div>
-    <div class="social-grid">
-      <a href="https://t.me/pompnet" target="_blank" class="social-btn channel"><span>📢 کانال ۱: @pompnet</span></a>
-      <a href="https://t.me/polpnet" target="_blank" class="social-btn channel"><span>📢 کانال ۲: @polpnet</span></a>
-    </div>
+    <!-- Telegram, Instagram, YouTube and WhatsApp communities -->
+    <section class="community-panel" aria-label="راه‌های ارتباطی رسمی Pomp Net">
+      <div class="community-heading"><span>🌐 ارتباط با POMP NET MOHAMMAD</span><small>گروه‌ها، کانال‌ها و شبکه‌های رسمی</small></div>
+      <div class="social-section-title">💬 گروه‌های تلگرام</div>
+      <div class="social-grid">
+        <a href="https://t.me/pompnett" target="_blank" rel="noopener noreferrer" class="social-btn telegram-group"><span>💬 ورود به گروه اول تلگرام</span></a>
+        <a href="https://t.me/pompnet2" target="_blank" rel="noopener noreferrer" class="social-btn telegram-group"><span>👥 ورود به گروه دوم تلگرام</span></a>
+      </div>
+      <div class="social-section-title">📢 کانال‌های اطلاع‌رسانی</div>
+      <div class="social-grid">
+        <a href="https://t.me/pompnet" target="_blank" rel="noopener noreferrer" class="social-btn telegram-channel"><span>📣 کانال رسمی Pomp Net</span></a>
+        <a href="https://t.me/polpnet" target="_blank" rel="noopener noreferrer" class="social-btn telegram-channel"><span>📰 کانال دوم Pomp Net</span></a>
+      </div>
+      <div class="social-section-title">📸 شبکه‌های اجتماعی</div>
+      <div class="social-grid">
+        <a href="https://www.instagram.com/mohammad_panel_pomp_net/" target="_blank" rel="noopener noreferrer" class="social-btn instagram"><span>📸 اینستاگرام Pomp Net</span></a>
+        <a href="https://www.youtube.com/@pompnetmohammad_m" target="_blank" rel="noopener noreferrer" class="social-btn youtube"><span>▶️ یوتیوب Pomp Net</span></a>
+      </div>
+      <div class="social-section-title">🟢 ارتباط در واتساپ</div>
+      <div class="social-grid">
+        <a href="https://chat.whatsapp.com/Fj15hGxZPjc4mvMdE3Fkbn" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp"><span>🟢 ورود به گروه واتساپ</span></a>
+        <a href="https://t.me/NovaTunneli" target="_blank" rel="noopener noreferrer" class="social-btn support-social"><span>🛡️ پشتیبانی مستقیم</span></a>
+      </div>
+    </section>
 
     <!-- Support -->
     <a href="https://t.me/NovaTunneli" target="_blank" class="support-btn">
