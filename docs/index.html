@@ -802,7 +802,29 @@
     .feature-shot span small{font-size:11px;font-weight:600;color:#D8CCF5;line-height:1.8}
     @media(max-width:520px){.feature-gallery{grid-template-columns:1fr;gap:14px}.feature-shot{max-width:390px;width:100%;margin-inline:auto}.feature-shot img{max-height:620px}}
 
-  </style>
+  
+    /* POMP NET — premium asymmetric app showcase */
+    .feature-showcase-head{position:relative;margin:28px 0 16px;padding:17px 18px;border:1px solid rgba(168,85,247,.38);border-radius:20px;background:radial-gradient(ellipse at 8% 0%,rgba(124,58,237,.24),transparent 58%),linear-gradient(135deg,#17102a,#090711 72%);box-shadow:0 12px 30px rgba(0,0,0,.28);overflow:hidden}
+    .feature-showcase-head:after{content:"POMP NET • APP TOUR";display:block;margin-top:7px;color:#A78BFA;font-size:9px;font-weight:900;letter-spacing:2px;direction:ltr;text-align:right}
+    .feature-showcase-head span{font-size:18px!important;letter-spacing:-.3px}
+    .feature-showcase-head small{font-size:12px!important;color:#C4B5FD!important;line-height:1.9}
+    .feature-gallery{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px!important;align-items:stretch;margin:16px 0 26px!important}
+    .feature-shot{position:relative;display:flex!important;flex-direction:column!important;gap:0!important;min-width:0;padding:9px!important;border-radius:20px!important;background:linear-gradient(155deg,rgba(34,20,61,.96),rgba(7,7,17,.98) 72%)!important;border:1px solid rgba(167,139,250,.34)!important;box-shadow:0 9px 24px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.06)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+    .feature-shot:hover{transform:translateY(-4px);border-color:rgba(196,181,253,.85)!important;box-shadow:0 16px 34px rgba(91,33,182,.24)!important}
+    .feature-shot img{width:100%!important;height:auto!important;max-height:430px;aspect-ratio:9/16;object-fit:contain!important;object-position:center top;border-radius:13px!important;background:#05040b!important}
+    .feature-shot span{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;min-height:84px!important;padding:12px 8px 7px!important;text-align:right!important;line-height:1.8!important}
+    .feature-shot span strong{font-size:13px!important;font-weight:900!important;color:#fff!important}
+    .feature-shot span small{font-size:10px!important;font-weight:600!important;color:#C4B5FD!important;line-height:1.9!important}
+    .feature-shot:first-child{grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:center;gap:18px!important;padding:14px!important;border-radius:24px!important;background:radial-gradient(ellipse at 15% 50%,rgba(124,58,237,.22),transparent 58%),linear-gradient(120deg,#17102b,#080711 70%)!important;border-color:rgba(192,132,252,.58)!important}
+    .feature-shot:first-child img{max-height:590px!important;width:auto!important;max-width:100%;justify-self:center;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+    .feature-shot:first-child span{padding:24px!important;min-height:140px!important}
+    .feature-shot:first-child span strong{font-size:20px!important;color:#fff!important}
+    .feature-shot:first-child span small{font-size:13px!important;max-width:360px}
+    .feature-shot:first-child span:after{content:"تصاویر واقعی از نسخه اندروید";display:inline-flex;margin-top:10px;padding:7px 12px;border:1px solid rgba(167,139,250,.4);border-radius:99px;color:#DDD6FE;font-size:10px;font-weight:800;background:rgba(124,58,237,.14)}
+    @media(max-width:760px){.feature-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}.feature-shot{padding:7px!important;border-radius:16px!important}.feature-shot:first-child{gap:10px!important;padding:10px!important}.feature-shot:first-child span{padding:12px!important}.feature-shot:first-child span strong{font-size:17px!important}}
+    @media(max-width:480px){.feature-gallery{grid-template-columns:1fr!important;gap:13px!important}.feature-shot{max-width:390px;width:100%;margin-inline:auto}.feature-shot:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.feature-shot:first-child img{max-height:390px!important}.feature-shot:first-child span{padding:8px!important}.feature-shot:first-child span strong{font-size:15px!important}.feature-shot:first-child span small{font-size:11px!important}}
+
+</style>
 </head>
 <body>
   <div class="glow-orb-1"></div>
