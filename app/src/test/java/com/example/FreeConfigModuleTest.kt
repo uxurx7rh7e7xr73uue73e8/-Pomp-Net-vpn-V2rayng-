@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
@@ -295,8 +296,12 @@ class FreeConfigModuleTest {
         composeTestRule.onNodeWithTag("tool_speed_test_btn").performScrollTo().assertIsDisplayed()
         composeTestRule.onNodeWithTag("tool_ping_btn").performScrollTo().assertIsDisplayed()
 
-        // Switch to Protocol Compatibility sub-tab and verify TUIC is honestly shown unsupported
+        // Scroll back to subtab switcher, click Protocol Compatibility sub-tab, and verify TUIC card
+        composeTestRule.onNodeWithTag("free_configs_lazy_list")
+            .performScrollToNode(hasTestTag("free_subtab_protocols"))
         composeTestRule.onNodeWithTag("free_subtab_protocols").performClick()
+        composeTestRule.onNodeWithTag("free_configs_lazy_list")
+            .performScrollToNode(hasTestTag("proto_card_TUIC"))
         composeTestRule.onNodeWithTag("proto_card_TUIC").assertExists()
         composeTestRule.onNodeWithText("TUIC v5").assertExists()
     }

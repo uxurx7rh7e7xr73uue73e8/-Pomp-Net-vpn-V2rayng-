@@ -76,6 +76,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -100,6 +101,7 @@ import com.example.ui.screens.AiScreen
 import com.example.ui.screens.ConfigsScreen
 import com.example.ui.screens.CoreLogsDialog
 import com.example.ui.screens.MainScreen
+import com.example.ui.screens.OwnerStatsScreen
 import com.example.ui.screens.PlayStoreGuideDialog
 import com.example.ui.screens.QrScannerScreen
 import com.example.ui.screens.SettingsScreen
@@ -126,6 +128,7 @@ enum class NavTab {
     MAHSA_ENGINE,
     PROTOCOLS,
     SUBSCRIPTIONS,
+    OWNER_STATS,
     SETTINGS,
     VIP_PURCHASE,
     AI
@@ -205,6 +208,7 @@ fun PompNetApp(
     val freeConfigSources by viewModel.freeConfigSources.collectAsState()
     val freeAutomationPrefs by viewModel.freeAutomationPrefs.collectAsState()
     val localLanIps by viewModel.localLanIps.collectAsState()
+    val ownerTelemetry by viewModel.ownerTelemetry.collectAsState()
 
     val palette = PompColors.current
     val appStrings = remember(appLanguage) { stringsForLanguage(appLanguage) }
@@ -286,11 +290,13 @@ fun PompNetApp(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Column {
                                         Text(
-                                            text = "POMP NET MOHAMMAD",
+                                            text = "POMP NET MOHAMMAD & MoeinVenom",
                                             color = palette.textPrimary,
                                             fontFamily = PompFonts.displayCyber,
-                                            fontSize = 11.5.sp,
-                                            fontWeight = FontWeight.Black
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Black,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                         Text(
                                             text = appStrings.appSubtitle,
@@ -665,6 +671,17 @@ fun PompNetApp(
                                     onImportFromClipboardOrKeyboard = { text -> viewModel.importFromClipboard(text, null) },
                                     onFetchFreeConfigs = { viewModel.fetchLiveFreeConfigsAndRank(context) },
                                     onUpdateAllSubscriptions = { viewModel.updateAllSubscriptionsNow(context) }
+                                )
+                                NavTab.OWNER_STATS -> OwnerStatsScreen(
+                                    subscriptions = allSubscriptions,
+                                    usageMap = subscriptionUsageMap,
+                                    allServers = allServers,
+                                    sessionState = sessionState,
+                                    exitIpInfo = exitIpInfo,
+                                    ownerTelemetry = ownerTelemetry,
+                                    onRefreshTelemetry = { viewModel.refreshOwnerTelemetry() },
+                                    onSaveUserTelegramId = { viewModel.saveUserTelegramId(it) },
+                                    onBack = { currentTab = NavTab.DASHBOARD }
                                 )
                                 NavTab.AI -> AiScreen(
                                     messages = aiMessages,

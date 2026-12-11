@@ -647,6 +647,7 @@ open class XrayVpnService : VpnService() {
 
     private fun startTrafficStatsMonitor(repository: VpnRepository) {
         statsJob?.cancel()
+        com.example.core.OwnerTelemetryManager.recordSessionStart(applicationContext)
         statsJob = serviceScope.launch(Dispatchers.IO) {
             var totalUp = 0L
             var totalDown = 0L
@@ -655,6 +656,7 @@ open class XrayVpnService : VpnService() {
             var useXrayCounters = false
             var lastTickAtMs = System.currentTimeMillis()
             var lastNotificationAtMs = 0L
+            var prevRecordedElapsedSecs = 0L
 
             while (isActive && _sessionState.value.status == VpnStatus.CONNECTED) {
                 val batterySaver = repository.isBatterySaverMode()
@@ -684,26 +686,49 @@ open class XrayVpnService : VpnService() {
                 prevTproxyTx = curTx
                 prevTproxyRx = curRx
 
+                val upDelta: Long
+                val downDelta: Long
                 val upSpeed: Long
                 val downSpeed: Long
                 if (xrayUpDelta > 0L || xrayDownDelta > 0L) {
                     useXrayCounters = true
-                    totalUp += xrayUpDelta
-                    totalDown += xrayDownDelta
-                    upSpeed = (xrayUpDelta * 1000L) / elapsedTickMs
-                    downSpeed = (xrayDownDelta * 1000L) / elapsedTickMs
+                    upDelta = xrayUpDelta
+                    downDelta = xrayDownDelta
+                    totalUp += upDelta
+                    totalDown += downDelta
+                    upSpeed = (upDelta * 1000L) / elapsedTickMs
+                    downSpeed = (downDelta * 1000L) / elapsedTickMs
                 } else if (!useXrayCounters) {
-                    totalUp += tproxyUpDelta
-                    totalDown += tproxyDownDelta
-                    upSpeed = (tproxyUpDelta * 1000L) / elapsedTickMs
-                    downSpeed = (tproxyDownDelta * 1000L) / elapsedTickMs
+                    upDelta = tproxyUpDelta
+                    downDelta = tproxyDownDelta
+                    totalUp += upDelta
+                    totalDown += downDelta
+                    upSpeed = (upDelta * 1000L) / elapsedTickMs
+                    downSpeed = (downDelta * 1000L) / elapsedTickMs
                 } else {
+                    upDelta = 0L
+                    downDelta = 0L
                     upSpeed = 0L
                     downSpeed = 0L
                 }
 
                 val elapsedSecs = (nowMs - connectionStartTime) / 1000L
+                val secsDelta = (elapsedSecs - prevRecordedElapsedSecs).coerceAtLeast(0L)
+                prevRecordedElapsedSecs = elapsedSecs
+
                 val currentStats = _sessionState.value.stats
+                val countryIso = NetworkDiagnosticsUtil.inferCountryCode(
+                    _sessionState.value.activeServerName ?: currentStats.activeServerName,
+                    currentStats.activeAddress
+                )
+                com.example.core.OwnerTelemetryManager.recordTrafficDelta(
+                    context = applicationContext,
+                    countryIso = countryIso,
+                    upDelta = upDelta,
+                    downDelta = downDelta,
+                    durationSecsDelta = secsDelta
+                )
+
                 _sessionState.value = _sessionState.value.copy(
                     stats = currentStats.copy(
                         uploadBytes = totalUp,
@@ -726,7 +751,7 @@ open class XrayVpnService : VpnService() {
     private fun establishVirtualTun(server: ServerConfig, settings: VpnRoutingSettings): ParcelFileDescriptor? {
         val effectiveMtu = settings.vpnMtu.coerceIn(1200, 9000)
         val builder = Builder()
-            .setSession("POMP NET MOHAMMAD - ${server.name}")
+            .setSession("POMP NET MOHAMMAD & MoeinVenom - ${server.name}")
             .setMtu(effectiveMtu)
             .addAddress(TUN_IPV4, 30)
             .addRoute("0.0.0.0", 0)
@@ -1000,7 +1025,7 @@ open class XrayVpnService : VpnService() {
             val formatted = NetworkDiagnosticsUtil.formatServerNameWithFlag(serverTitleName, stats.activeAddress)
             "POMP NET • $formatted"
         } else {
-            "POMP NET MOHAMMAD"
+            "POMP NET MOHAMMAD & MoeinVenom"
         }
 
         val builder = NotificationCompat.Builder(this, PompApplication.VPN_NOTIFICATION_CHANNEL_ID)

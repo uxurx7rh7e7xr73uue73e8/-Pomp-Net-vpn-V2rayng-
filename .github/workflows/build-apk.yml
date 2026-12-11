@@ -140,11 +140,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.0.${{ github.run_number }}"
+          TAG="v4.0.${{ github.run_number }}"
           NOTES=$(cat <<'EOF'
-          ### 🚀 MoeinVenom & PompNet v3.0.0 — Automated GitHub Release
-          کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد • **MoeinVenom**
+          ### 🚀 POMP NET MOHAMMAD & MoeinVenom v4.0.0 — Automated GitHub Release
+          کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد • با تشکر از سرورهای اختصاصی **MoeinVenom**
 
+          - **ویژگی‌های نسخه ۴.۰.۰ (Build 4):** افزودن **سرور اختصاصی تانل ۱ MoeinVenom** (پین‌شده و قفل)، **پنل آمار واقعی مالک** با کد امنیتی، بخش کامل **ارتباط با ما** در VIP و برندینگ جدید **POMP NET MOHAMMAD & MoeinVenom**
           - **`Mohammad-V2RayNG-All-Android.apk`** — نسخه همه‌کاره تمام گوشی‌ها (`armeabi-v7a` + `arm64-v8a` + `x86` + `x86_64`، امضای سه‌گانه v1+v2+v3 برای اندروید ۷ تا ۱۶)
           - **`Mohammad-V2RayNG-arm64.apk`** — ARM64-v8a (سبک و بهینه برای گوشی‌های جدید)
           - **`Mohammad-V2RayNG-armv7.apk`** — ARMv7 (مخصوص گوشی‌های ۳۲ بیتی)
@@ -159,7 +160,7 @@ jobs:
             AAB_ARG="release-assets/Mohammad-V2RayNG.aab"
           fi
           gh release create "$TAG" \
-            --title "MoeinVenom & PompNet $TAG" \
+            --title "POMP NET MOHAMMAD & MoeinVenom $TAG" \
             --notes "$NOTES" \
             --latest \
             release-assets/Mohammad-V2RayNG-All-Android.apk \
@@ -200,7 +201,7 @@ jobs:
           cp -r /tmp/gh-site/* .
           touch .nojekyll
           git add -A
-          git commit -m "Deploy MoeinVenom & PompNet website to GitHub Pages [skip ci]" || true
+          git commit -m "Deploy POMP NET MOHAMMAD & MoeinVenom v4.0.0 website to GitHub Pages [skip ci]" || true
           git branch -M gh-pages
           git push -u origin gh-pages --force
 

@@ -65,11 +65,12 @@ fun AboutDialog(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "POMP NET MOHAMMAD",
+                    text = "POMP NET MOHAMMAD & MoeinVenom",
                     color = palette.textPrimary,
-                    fontSize = 20.sp,
+                    fontSize = 16.sp,
                     fontWeight = FontWeight.Black,
-                    letterSpacing = 1.sp
+                    letterSpacing = 0.6.sp,
+                    textAlign = TextAlign.Center
                 )
 
                 Text(
@@ -97,9 +98,9 @@ fun AboutDialog(onDismiss: () -> Unit) {
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = "🚀 ساخت و توسعه کامل توسط POMP NET MOHAMMAD (آقا محمد) • همکاری مشترک با برند 𝑽𝒆𝒏𝒐𝒎",
+                        text = "🚀 ساخت و توسعه توسط تیم POMP NET MOHAMMAD • با سپاس ویژه از معین ونوم (سرورهای اختصاصی اپ متعلق به MoeinVenom است 💎)",
                         color = palette.textPrimary,
-                        fontSize = 11.5.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
                     )
@@ -178,7 +179,16 @@ fun AboutDialog(onDismiss: () -> Unit) {
                     ) {
                         TelegramIcon(size = 18.dp, tint = Color.White)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("💬 گفتگوی مستقیم با ادمین (@NovaTunneli)", fontSize = 12.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                        Text("💬 پشتیبانی تیم پمپ‌نت (@NovaTunneli)", fontSize = 12.sp, color = Color.White, fontWeight = FontWeight.Bold)
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    OutlinedButton(
+                        onClick = { TelegramUtils.openChat(context, "moeinvenom") },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("👑 آیدی معین ونوم (@moeinvenom)", fontSize = 11.sp, color = Color(0xFF34D399), fontWeight = FontWeight.Bold)
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))

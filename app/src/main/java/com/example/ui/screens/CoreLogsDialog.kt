@@ -158,7 +158,7 @@ fun CoreLogsDialog(onDismiss: () -> Unit) {
                                 }
                                 val intent = Intent(Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(Intent.EXTRA_SUBJECT, "POMP NET MOHAMMAD Logs")
+                                    putExtra(Intent.EXTRA_SUBJECT, "POMP NET MOHAMMAD & MoeinVenom Logs")
                                     putExtra(Intent.EXTRA_TEXT, text.ifBlank { "No logs captured yet." })
                                 }
                                 context.startActivity(Intent.createChooser(intent, if (isEn) "Share Logs" else "اشتراک‌گذاری گزارش"))

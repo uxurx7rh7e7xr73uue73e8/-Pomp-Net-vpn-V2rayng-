@@ -349,11 +349,17 @@ fun SubscriptionScreen(
                     }
                 }
             } else {
+                val sortedSubs = remember(subscriptions) {
+                    subscriptions.sortedWith(
+                        compareBy<Subscription> { ExclusiveSubscriptions.displaySortPriority(it) }
+                            .thenBy { it.id }
+                    )
+                }
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(subscriptions, key = { it.id }) { sub ->
+                    items(sortedSubs, key = { it.id }) { sub ->
                         val isUpdating = updatingSubId == sub.id
                         val isProtectedSub = ExclusiveSubscriptions.isProtectedSubscription(sub)
                         SubscriptionCardItem(
@@ -795,6 +801,7 @@ fun SubscriptionCardItem(
         protectedSpec != null || ExclusiveSubscriptions.isProtectedSubscription(subscription)
     }
     val linkAccent = when (protectedSpec?.index) {
+        4 -> Color(0xFFF59E0B)
         1 -> palette.cyberGlow
         2 -> palette.violetAccent
         3 -> palette.accentSuccess
@@ -835,9 +842,9 @@ fun SubscriptionCardItem(
                     ) {
                         if (protectedSpec != null) {
                             Text(
-                                text = ExclusiveSubscriptions.toPersianDigits(protectedSpec.index),
+                                text = if (protectedSpec.index == 4) "T1" else ExclusiveSubscriptions.toPersianDigits(protectedSpec.index),
                                 color = linkAccent,
-                                fontSize = 16.sp,
+                                fontSize = if (protectedSpec.index == 4) 13.sp else 16.sp,
                                 fontWeight = FontWeight.Black
                             )
                         } else {

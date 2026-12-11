@@ -2,21 +2,32 @@ package com.example
 
 import android.content.Context
 import android.graphics.Color
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.example.core.ConfigParser
+import com.example.core.OwnerTelemetryState
 import com.example.core.V2rayConfigGenerator
 import com.example.core.VpnRoutingSettings
 import com.example.data.db.AppDatabase
 import com.example.data.model.ServerConfig
+import com.example.data.model.Subscription
 import com.example.data.model.VpnSessionState
+import com.example.data.model.VpnStatus
 import com.example.data.repository.VpnRepository
 import com.example.qr.QrCodeGenerator
+import com.example.ui.components.AnimatedPompNavBar
 import com.example.ui.screens.MainScreen
+import com.example.ui.screens.OwnerStatsScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.theme.PompNetTheme
 import com.example.vpn.XrayVpnService
@@ -658,7 +669,7 @@ class ProductionFixesAndFeaturesTest {
     }
 
     @Test
-    fun `repository seeds all 3 exclusive subscriptions, sanitizes names, and enforces total lockdown`() = runBlocking {
+    fun `repository seeds all 4 exclusive subscriptions with Tunnel 1 MoeinVenom pinned first and locked`() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val db = AppDatabase.getDatabase(context)
         val repo = VpnRepository(db.serverDao(), db.subscriptionDao(), context)
@@ -666,31 +677,40 @@ class ProductionFixesAndFeaturesTest {
         repo.ensureExclusiveSubscriptionsInitialized()
 
         val subs = db.subscriptionDao().getAllSubscriptions().first()
-        assertEquals(3, subs.size)
+            .sortedBy { com.example.core.ExclusiveSubscriptions.displaySortPriority(it) }
+        assertEquals(4, subs.size)
+        assertEquals("سرور اختصاصی تانل ۱ MoeinVenom", subs.first().name)
         subs.forEach { sub ->
             assertTrue(com.example.core.ExclusiveSubscriptions.isProtectedSubscription(sub))
-            assertTrue(sub.name.startsWith("اختصاصی اپ"))
-            assertFalse("Protected sub name must not contain external domain", sub.name.contains("sorcekade", true) || sub.name.contains("workers.dev", true))
+            assertTrue(sub.name.startsWith("اختصاصی اپ") || sub.name.contains("تانل ۱ MoeinVenom"))
+            assertFalse(
+                "Protected sub name must not contain external domain",
+                sub.name.contains("sorcekade", true) || sub.name.contains("workers.dev", true) || sub.name.contains("speedur", true)
+            )
         }
 
         val servers = db.serverDao().getAllServersSnapshot()
-        assertEquals("All 3 exclusive subs should seed 23 + 8 + 12 = 43 servers", 43, servers.size)
+        assertTrue("Exclusive subs should seed at least 43 fallback servers", servers.size >= 43)
         servers.forEach { srv ->
-            assertTrue(srv.name.contains("اختصاصی اپ"))
-            assertFalse("Sanitized name must not leak domains", srv.name.contains("abol", true) || srv.name.contains("workers.dev", true))
+            assertTrue(srv.name.contains("اختصاصی اپ") || srv.name.contains("تانل ۱ MoeinVenom"))
+            assertFalse(
+                "Sanitized name must not leak domains",
+                srv.name.contains("abol", true) || srv.name.contains("workers.dev", true) || srv.name.contains("speedur", true)
+            )
         }
 
-        // Verify delete, edit, duplicate are blocked on protected items
-        val firstSub = subs.first()
+        // Verify delete, edit, duplicate are blocked on protected items including Tunnel 1
+        val tunnel1Sub = subs.first()
         val firstServer = servers.first()
-        repo.deleteSubscription(firstSub, deleteServers = true)
-        assertEquals(3, db.subscriptionDao().getAllSubscriptions().first().size)
+        repo.deleteSubscription(tunnel1Sub, deleteServers = true)
+        assertEquals(4, db.subscriptionDao().getAllSubscriptions().first().size)
 
+        val beforeMutationCount = servers.size
         repo.deleteServer(firstServer)
         repo.updateServer(firstServer.copy(name = "Hacked", server = "1.2.3.4"))
         repo.duplicateServer(firstServer)
         val afterMutationAttempt = db.serverDao().getAllServersSnapshot()
-        assertEquals(43, afterMutationAttempt.size)
+        assertEquals(beforeMutationCount, afterMutationAttempt.size)
         assertFalse(afterMutationAttempt.any { it.name == "Hacked" })
     }
 
@@ -749,15 +769,119 @@ class ProductionFixesAndFeaturesTest {
         assertEquals("127.0.0.1", delayVnext.getString("address"))
         assertEquals(23456, delayVnext.getInt("port"))
 
-        // Verify sanitized names avoid BiDi numeric collision and distinguish link 1/2/3 clearly
+        // Verify sanitized names avoid BiDi numeric collision and distinguish Tunnel 1 + links 1/2/3 clearly
         val sanitized21 = com.example.core.ExclusiveSubscriptions.sanitizeProtectedServers(
             1,
             List(21) { plainVlessWs }
         )
         assertEquals("🇫🇷 اختصاصی اپ ۱ • سرور ۲۱", sanitized21[20].name)
         assertTrue(com.example.core.ExclusiveSubscriptions.isProtectedDisplayName(sanitized21[20].name, 1))
-        assertEquals("لینک اشتراک ۱", com.example.core.ExclusiveSubscriptions.SPECS[0].linkBadgeFa)
-        assertEquals("لینک اشتراک ۲", com.example.core.ExclusiveSubscriptions.SPECS[1].linkBadgeFa)
-        assertEquals("لینک اشتراک ۳", com.example.core.ExclusiveSubscriptions.SPECS[2].linkBadgeFa)
+
+        val sanitizedTunnel = com.example.core.ExclusiveSubscriptions.sanitizeProtectedServers(
+            4,
+            listOf(plainVlessWs)
+        )
+        assertEquals("🇫🇷 سرور اختصاصی تانل ۱ MoeinVenom • سرور ۱", sanitizedTunnel[0].name)
+        assertTrue(com.example.core.ExclusiveSubscriptions.isProtectedDisplayName(sanitizedTunnel[0].name, 4))
+
+        assertEquals("تانل ۱ MoeinVenom", com.example.core.ExclusiveSubscriptions.SPECS[0].linkBadgeFa)
+        assertEquals("لینک اشتراک ۱", com.example.core.ExclusiveSubscriptions.SPECS[1].linkBadgeFa)
+        assertEquals("لینک اشتراک ۲", com.example.core.ExclusiveSubscriptions.SPECS[2].linkBadgeFa)
+        assertEquals("لینک اشتراک ۳", com.example.core.ExclusiveSubscriptions.SPECS[3].linkBadgeFa)
+    }
+
+    @Test
+    fun `OwnerStatsScreen enforces PIN 787439, displays real telemetry, and saves Telegram handle`() {
+        var savedHandle = ""
+        composeRule.setContent {
+            PompNetTheme {
+                OwnerStatsScreen(
+                    subscriptions = listOf(
+                        Subscription(
+                            id = 1L,
+                            name = "سرور اختصاصی تانل ۱ MoeinVenom",
+                            url = com.example.core.ExclusiveSubscriptions.SPECS.first().url
+                        )
+                    ),
+                    allServers = listOf(
+                        ServerConfig(
+                            id = 1L,
+                            name = "🇩🇪 سرور اختصاصی تانل ۱ MoeinVenom • سرور ۱",
+                            protocol = "VLESS",
+                            server = "speed.example",
+                            port = 443,
+                            lastLatency = 88L
+                        )
+                    ),
+                    sessionState = VpnSessionState(status = VpnStatus.DISCONNECTED),
+                    ownerTelemetry = OwnerTelemetryState(),
+                    onSaveUserTelegramId = { savedHandle = it }
+                )
+            }
+        }
+
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("owner_stats_screen").assertIsDisplayed()
+        composeRule.onNodeWithTag("owner_pin_input").performTextReplacement("123456")
+        composeRule.onNodeWithTag("owner_unlock_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("owner_pin_error").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("owner_pin_input").performTextReplacement("787439")
+        composeRule.onNodeWithTag("owner_unlock_button").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("owner_unlocked_dashboard").assertIsDisplayed()
+        composeRule.onNodeWithTag("owner_unlocked_dashboard")
+            .performScrollToNode(hasTestTag("owner_saved_telegram_display"))
+        composeRule.onNodeWithTag("owner_saved_telegram_display").assertIsDisplayed()
+        composeRule.onNodeWithTag("owner_unlocked_dashboard")
+            .performScrollToNode(hasTestTag("owner_user_telegram_input"))
+        composeRule.onNodeWithTag("owner_user_telegram_input").performTextReplacement("@test_owner")
+        composeRule.onNodeWithTag("owner_save_telegram_btn").performClick()
+        composeRule.waitForIdle()
+        assertEquals("@test_owner", savedHandle)
+
+        composeRule.onNodeWithTag("owner_unlocked_dashboard")
+            .performScrollToNode(hasTestTag("owner_lock_button"))
+        composeRule.onNodeWithTag("owner_lock_button").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("owner_pin_input").assertIsDisplayed()
+    }
+
+    @Test
+    fun `AnimatedPompNavBar exposes OwnerStats next to Subscriptions and MainScreen shows MoeinVenom credit`() {
+        var activeTab = NavTab.DASHBOARD
+        composeRule.setContent {
+            PompNetTheme {
+                Scaffold(
+                    bottomBar = {
+                        AnimatedPompNavBar(
+                            currentTab = activeTab,
+                            onTabSelected = { activeTab = it }
+                        )
+                    }
+                ) { innerPadding ->
+                    androidx.compose.foundation.layout.Box(
+                        modifier = Modifier.padding(innerPadding)
+                    ) {
+                        MainScreen(
+                            sessionState = VpnSessionState(status = VpnStatus.DISCONNECTED),
+                            selectedServer = null,
+                            onConnectRequested = {},
+                            onDisconnectRequested = {},
+                            onSelectServerClicked = {}
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("moeinvenom_servers_credit_text", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("nav_tab_subscriptions").assertIsDisplayed()
+        composeRule.onNodeWithTag("nav_tab_owner_stats").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        assertEquals(NavTab.OWNER_STATS, activeTab)
     }
 }

@@ -45,9 +45,9 @@ class WarpiV2FeaturesTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun `version bumped cleanly to 3_0_0 and notification ids do not collide`() {
-        assertEquals(3, BuildConfig.VERSION_CODE)
-        assertEquals("3.0.0", BuildConfig.VERSION_NAME)
+    fun `version bumped cleanly to 4_0_0 and notification ids do not collide`() {
+        assertEquals(4, BuildConfig.VERSION_CODE)
+        assertEquals("4.0.0", BuildConfig.VERSION_NAME)
         assertNotEquals(2002, PompApplication.FREE_CONFIGS_NOTIFICATION_ID)
         assertNotEquals(PompApplication.FREE_CONFIGS_NOTIFICATION_ID, PompApplication.VPN_ALERT_NOTIFICATION_ID)
     }

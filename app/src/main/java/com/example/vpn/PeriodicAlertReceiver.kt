@@ -281,7 +281,7 @@ object PeriodicNotificationScheduler {
         intervalHours: Int,
         isTest: Boolean
     ): Triple<String, String, String> {
-        val prefix = if (isTest) "🧪 تست اعلان v3 • " else "💎 "
+        val prefix = if (isTest) "🧪 تست اعلان v4 • " else "💎 "
         val serverSummary = if (totalCount > 0) {
             "در حال حاضر $healthyCount سرور سالم از $totalCount کانفیگ آماده است."
         } else {
@@ -289,7 +289,7 @@ object PeriodicNotificationScheduler {
         }
         return when (variant % 6) {
             0 -> Triple(
-                "${prefix}POMP NET MOHAMMAD • رادار پینگ فعال",
+                "${prefix}POMP NET MOHAMMAD & MoeinVenom • رادار پینگ فعال",
                 if (bestName != null) "$bestFlag $bestName ($bestPingText) آماده اتصال است" else serverSummary,
                 "$serverSummary\nمسیر پیشنهادی الان: $bestFlag ${bestName ?: "سریع‌ترین سرور رایگان"} با تاخیر $bestPingText.\nبرای اتصال با یک لمس وارد پمپ‌نت شوید ⚡"
             )
@@ -299,7 +299,7 @@ object PeriodicNotificationScheduler {
                 "سیستم FREE CONFIGS آماده دریافت نودهای VLESS Reality و Hysteria2 جدید است.\n$serverSummary\nهر $intervalHours ساعت این یادآور هوشمند را دریافت می‌کنید."
             )
             2 -> Triple(
-                "${prefix}سپر ضدفیلترینگ پمپ‌نت v3.0.0 🛡️",
+                "${prefix}سپر ضدفیلترینگ پمپ‌نت v4.0.0 🛡️",
                 "تست پینگ واقعی Xray روی کادر صورتی حتی هنگام اتصال روشن",
                 "نکته حرفه‌ای پمپ‌نت: روی کادر صورتی زیر دکمه M بزنید تا پینگ واقعی از درون تونل سنجیده شود.\nدر صورت اختلال اپراتور، پروفایل Anti-DPI را فعال کنید."
             )
@@ -311,12 +311,12 @@ object PeriodicNotificationScheduler {
             4 -> Triple(
                 "${prefix}اشتراک‌گذاری VPN با کامپیوتر فعال است 💻",
                 "انتقال امن اینترنت از گوشی به ویندوز و مک با Allow LAN",
-                "می‌توانی اینترنت بدون فیلتر را مستقیم با لپ‌تاپ یا کنسول به اشتراک بگذاری.\nدر تنظیمات v3.0.0 بخش «اتصال کامپیوتر» را بررسی کن."
+                "می‌توانی اینترنت بدون فیلتر را مستقیم با لپ‌تاپ یا کنسول به اشتراک بگذاری.\nدر تنظیمات v4.0.0 بخش «اتصال کامپیوتر» را بررسی کن."
             )
             else -> Triple(
-                "${prefix}مرکز کنترل پمپ‌نت آقا محمد ⚡",
-                "$healthyCount سرور فعال • آماده سرعت حداکثری در نسخه ۳.۰.۰",
-                "تمام پروتکل‌های نسل جدید (Reality / Hysteria2 / WARP) در نسخه ۳.۰.۰ آماده کار هستند.\n$serverSummary"
+                "${prefix}مرکز کنترل پمپ‌نت و معین ونوم ⚡",
+                "$healthyCount سرور فعال • آماده سرعت حداکثری در نسخه ۴.۰.۰",
+                "تمام پروتکل‌های نسل جدید (Reality / Hysteria2 / WARP) در نسخه ۴.۰.۰ آماده کار هستند.\n$serverSummary"
             )
         }
     }

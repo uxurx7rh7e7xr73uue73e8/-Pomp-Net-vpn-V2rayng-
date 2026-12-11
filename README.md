@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="public/banner-web.jpg" alt="MoeinVenom & PompNet Banner" width="100%" style="border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.95); border: 2px solid rgba(168,85,247,0.4);" />
+<img src="public/banner-web.jpg" alt="POMP NET MOHAMMAD & MoeinVenom Banner" width="100%" style="border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.95); border: 2px solid rgba(168,85,247,0.4);" />
 
 <br /><br />
 
-<img src="public/logo-web.jpg" alt="MoeinVenom & PompNet Crest" width="130" style="border-radius: 32px; box-shadow: 0 0 45px rgba(34,211,238,0.7), 0 0 20px rgba(244,114,182,0.6);" />
+<img src="public/logo-web.jpg" alt="POMP NET MOHAMMAD & MoeinVenom Crest" width="130" style="border-radius: 32px; box-shadow: 0 0 45px rgba(34,211,238,0.7), 0 0 20px rgba(244,114,182,0.6);" />
 
-# 👑 MoeinVenom & PompNet v3.0.0 👑
+# 👑 POMP NET MOHAMMAD & MoeinVenom v4.0.0 👑
 ### 🚀 کلاینت فوق‌پیشرفته و تانل اختصاصی ضد فیلتر اندروید مبتنی بر هسته بومی Xray-core v26
-#### 💎 کدنویسی اختصاصی تیم پمپ‌نت • طراحی، توسعه و معماری: آقا محمد (`@NovaTunneli`) • MoeinVenom 💎
+#### 💎 کدنویسی اختصاصی تیم پمپ‌نت • طراحی و مهندسی: آقا محمد (`@NovaTunneli`) • با تشکر از سرورهای اختصاصی **MoeinVenom** (`@moeinvenom`) 💎
 
 <br />
 
@@ -17,12 +17,12 @@
   <tr>
     <td align="center" style="background: linear-gradient(135deg, rgba(0,245,255,0.25), rgba(0,255,135,0.18)); border: 2px solid #00F5FF; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(0,245,255,0.35);">
       <a href="https://gofile.io/d/bGzLkVAr" target="_blank" style="text-decoration: none;">
-        <img src="https://img.shields.io/badge/⚡_دانلود_توربو_و_مستقیم_نسخه_۳.۰.۰-GoFile_بدون_فیلتر-00F5FF?style=for-the-badge&logo=cloud&logoColor=05030B" alt="GoFile Turbo Download" />
+        <img src="https://img.shields.io/badge/⚡_دانلود_توربو_و_مستقیم_نسخه_۴.۰.۰-GoFile_بدون_فیلتر-00F5FF?style=for-the-badge&logo=cloud&logoColor=05030B" alt="GoFile Turbo Download" />
       </a>
     </td>
     <td align="center" style="background: linear-gradient(135deg, rgba(255,0,127,0.30), rgba(121,40,202,0.28)); border: 2px solid #FF007F; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(255,0,127,0.45);">
       <a href="https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/" target="_blank" style="text-decoration: none;">
-        <img src="https://img.shields.io/badge/🪐_وب‌سایت_رسمی_و_شیشه‌ای_پمپ‌نت_روی_گیت‌هاب-MoeinVenom_Live_Pages-FF007F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Official GitHub Pages Live Site" />
+        <img src="https://img.shields.io/badge/🪐_وب‌سایت_رسمی_و_شیشه‌ای_پمپ‌نت_روی_گیت‌هاب-POMP_NET_&_MoeinVenom-FF007F?style=for-the-badge&logo=githubpages&logoColor=white" alt="Official GitHub Pages Live Site" />
       </a>
     </td>
   </tr>
@@ -52,7 +52,7 @@
   </tr>
 </table>
 
-> ### 🪐 وب‌سایت رسمی و پرتال آنلاین اختصاصی MoeinVenom & PompNet در GitHub Pages
+> ### 🪐 وب‌سایت رسمی و پرتال آنلاین اختصاصی POMP NET MOHAMMAD & MoeinVenom در GitHub Pages
 > **🔗 آدرس زنده و بدون فیلتر بر روی سرورهای گیت‌هاب:**  
 > **👉 [https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/)**  
 > *طراحی اختصاصی شیشه‌ای دارک (Apple Liquid Glass UI)، سیستم دانلود مستقیم و پرسرعت تمامی معماری‌ها، بدون فیلتر و بدون نیاز به ورود.*
@@ -71,15 +71,15 @@
 
 ---
 
-## ✦ گالری اختصاصی اپلیکیشن POMP NET MOHAMMAD
+## ✦ گالری اختصاصی اپلیکیشن POMP NET MOHAMMAD & MoeinVenom
 
-> **APP SHOWCASE / نسخه اندروید** — تصاویر واقعی و بدون خطا ثبت‌شده مستقیم از محیط اپلیکیشن اندروید (بدون ماکاپ یا مرورگر).
+> **APP SHOWCASE / نسخه ۴.۰.۰ اندروید** — تصاویر واقعی و بدون خطا ثبت‌شده مستقیم از محیط اپلیکیشن اندروید (بدون ماکاپ یا مرورگر).
 
 <div align="center">
 
 ### 🏠 داشبورد اصلی و اتصال فعال
 
-<sub>صفحه اصلی برنامه با دکمه اتصال مرکزی M، سنجش پینگ واقعی درون تونل و نمودار زنده سرعت دانلود و آپلود.</sub><br><br>
+<sub>صفحه اصلی برنامه با دکمه اتصال مرکزی M، سنجش پینگ واقعی درون تونل، تقدیر از سرورهای اختصاصی MoeinVenom و نمودار زنده سرعت دانلود و آپلود.</sub><br><br>
 <a href="docs/screenshots/showcase_cockpit.jpg"><img src="docs/screenshots/showcase_cockpit.jpg" alt="🏠 داشبورد اصلی و اتصال فعال" width="340"></a>
 
 </div>
@@ -87,7 +87,7 @@
 <table>
 <tr>
 <td align="center" width="50%"><strong>🌐 لیست سرورها و فیلتر کشورها</strong><br><sub>مرور سرورها، بخش کانفیگ رایگان، فیلتر پروتکل و پرچم واقعی کشورها با پینگ لحظه‌ای.</sub><br><br><a href="docs/screenshots/showcase_servers.jpg"><img src="docs/screenshots/showcase_servers.jpg" alt="🌐 لیست سرورها و فیلتر کشورها" width="230"></a></td>
-<td align="center" width="50%"><strong>🔒 اشتراک‌های سه‌گانه محافظت‌شده</strong><br><sub>مدیریت ۳ پکیج اشتراک اختصاصی پمپ‌نت با نمایش حجم مصرفی، تاریخ انقضا و به‌روزرسانی خودکار.</sub><br><br><a href="docs/screenshots/showcase_subscriptions.jpg"><img src="docs/screenshots/showcase_subscriptions.jpg" alt="🔒 اشتراک‌های سه‌گانه محافظت‌شده" width="230"></a></td>
+<td align="center" width="50%"><strong>🔒 اشتراک‌های چهارگانه محافظت‌شده</strong><br><sub>مدیریت اشتراک پین‌شده تانل ۱ MoeinVenom + ۳ پکیج اختصاصی پمپ‌نت با نمایش حجم مصرفی و آپدیت خودکار.</sub><br><br><a href="docs/screenshots/showcase_subscriptions.jpg"><img src="docs/screenshots/showcase_subscriptions.jpg" alt="🔒 اشتراک‌های چهارگانه محافظت‌شده" width="230"></a></td>
 </tr>
 <tr>
 <td align="center"><strong>📊 آمار زنده، نمودار سرعت و پینگ</strong><br><sub>پایش لحظه‌ای تونل Xray، نوسان‌نگار زنده سرعت دانلود/آپلود و نمودار نوسان تاخیر (Latency).</sub><br><br><a href="docs/screenshots/showcase_stats.jpg"><img src="docs/screenshots/showcase_stats.jpg" alt="📊 آمار زنده، نمودار سرعت و پینگ" width="230"></a></td>
@@ -105,7 +105,7 @@
 
 ### ۱. هسته قدرتمند و بومی Xray-core v26
 * **موتور کامپایل‌شده C/Go**: برنامه مستقیماً از باینری نیتیو `libgojni.so` (نسخه v26.11.9) به همراه آداپتور لایه‌پایین شبکه `libhev-socks5-tunnel.so` استفاده می‌کند.
-* **پل داخلی Loopback Bridge**: برای اولین بار در نسخه ۳.۰.۰، معماری Loopback Bridge (`dokodemo-door` روی پورت‌های داخلی ۱۲۷.۰.۰.۱) پیاده‌سازی شده تا تمامی کانفیگ‌های مستقیم VLESS حتی بدون TLS یا Reality بدون هیچ‌گونه باگ، لگ یا خطای عمومی هسته با حداکثر سرعت متصل شوند.
+* **پل داخلی Loopback Bridge**: معماری Loopback Bridge (`dokodemo-door` روی پورت‌های داخلی ۱۲۷.۰.۰.۱) پیاده‌سازی شده تا تمامی کانفیگ‌های مستقیم VLESS حتی بدون TLS یا Reality بدون هیچ‌گونه باگ، لگ یا خطای عمومی هسته با حداکثر سرعت متصل شوند.
 * **سازگاری با تمام پردازنده‌ها**: بسته‌های اجرایی برنامه شامل تمام کدهای ماشین برای `arm64-v8a` (گوشی‌های مدرن ۶۴ بیتی)، `armeabi-v7a` (گوشی‌های ۳۲ بیتی)، `x86_64` و `x86` (شبیه‌سازها و تبلت‌ها) است.
 
 ### ۲. پشتیبانی از پیشرفته‌ترین پروتکل‌های ضد فیلتر دنیا
@@ -116,32 +116,37 @@
 * **تکنیک Fragment پیشرفته**: خرد کردن پکت‌های TLS و SNI در لایه انتقال به‌منظور جلوگیری از شناسایی و مسدودسازی توسط سیستم فیلترینگ.
 
 ### ۳. سیستم اندازه‌گیری پینگ واقعی درون تونل (Real Delay Test)
-* برخلاف برنامه‌های معمولی که فقط پینگ ساختگی و ظاهری نشان می‌دهند، **MoeinVenom & PompNet** زمان رفت و برگشت پکت‌ها (RTT) را **مستقیماً از داخل تانل فعال شبکه** و از طریق پروتکل‌های امن DoH (`1.1.1.1` و `8.8.8.8`) محاسبه می‌کند.
+* برخلاف برنامه‌های معمولی که فقط پینگ ساختگی و ظاهری نشان می‌دهند، **POMP NET MOHAMMAD & MoeinVenom** زمان رفت و برگشت پکت‌ها (RTT) را **مستقیماً از داخل تانل فعال شبکه** و از طریق پروتکل‌های امن DoH (`1.1.1.1` و `8.8.8.8`) محاسبه می‌کند.
 * کادر صورتی بالای کوکپیت اصلی وضعیت زنده تاخیر (Ping) را با رنگ‌های پویا (سبز: زیر ۱۵۰ میلی‌ثانیه، زرد: متوسط، بنفش: اتصال معمولی) نمایش می‌دهد.
 
 ### ۴. سیستم تشخیص خودکار کشور و پرچم سرورها (Real GeoIP)
 * به محض وارد شدن یا به‌روزرسانی کانفیگ‌ها، سیستم اختصاصی GeoIP موقعیت جغرافیایی و آی‌پی خروجی سرور را شناسایی کرده و پرچم رسمی کشور (🇩🇪 آلمان، 🇫🇷 فرانسه، 🇵🇱 لهستان، 🇫🇮 فنلاند، 🇺🇸 آمریکا، 🇳🇱 هلند، 🇬🇧 انگلستان و...) را به همراه نام فارسی نمایش می‌دهد.
 * برای جلوگیری از هرگونه هنگ یا کندی رابط کاربری، نتایج در کش امن محلی برنامه ذخیره می‌شوند.
 
-### ۵. اشتراک‌های سه‌گانه اختصاصی پمپ‌نت (Protected Exclusive Links)
-برنامه به‌صورت پیش‌فرض مجهز به ۳ پکیج اشتراک فوق‌العاده قوی و بدون قطعی است که در رابط کاربری به‌صورت کاملاً متمایز نام‌گذاری شده‌اند:
+### ۵. اشتراک‌های چهارگانه اختصاصی پمپ‌نت و MoeinVenom (Pinned & Locked)
+برنامه به‌صورت پیش‌فرض مجهز به ۴ پکیج اشتراک محافظت‌شده و قفل‌شده است و در صفحه کانفیگ‌ها و اشتراک‌ها با ترتیب ثابت پین شده‌اند:
+* **💎 اشتراک تانل ۱ MoeinVenom (پین اول • قفل و محافظت‌شده)**: سرورهای اختصاصی اهدایی و قدرتمند تیم **MoeinVenom** که به‌صورت پیش‌فرض پین شده، قفل است و به‌صورت زنده از سرور به‌روزرسانی می‌شود.
 * **لینک اشتراک ۱ (پکیج اصلی • مستقیم و Reality)**: سرورهای پرسرعت با پروتکل‌های VLESS Reality و Shadowsocks برای بیشترین سرعت دانلود و پینگ گیمینگ.
 * **لینک اشتراک ۲ (پکیج کلودفلر خام • Raw)**: سرورهای مقاوم در برابر اختلالات اینترنت بین‌الملل.
 * **لینک اشتراک ۳ (پکیج فرگمنت پیشرفته • Anti-DPI)**: کانفیگ‌های خردکننده پکت با فرمت اختصاصی JSON برای گذر از سخت‌ترین محدودیت‌ها.
 * **حفاظت کامل از دامنه‌ها**: جهت امنیت و پایداری سرورها، آدرس دامنه‌ها و لینک‌های اصلی مخفی و قفل شده‌اند تا توسط افراد ناشناس شناسایی یا مسدود نشوند.
 
-### ۶. امنیت، قفل برنامه و حریم خصوصی ۱۰۰٪ محلی
+### ۶. پنل واقعی آمار اختصاصی مالک (Owner Telemetry — محافظت‌شده با PIN)
+* در منوی پایین کنار تب **اشتراک‌ها**، بخش اختصاصی **آمار مالک** قرار دارد که با رمز اختصاصی مالک قفل شده است.
+* نمایش **داده‌های ۱۰۰٪ واقعی** بدون هیچ آمار ساختگی: تعداد واقعی دانلودهای هر نسخه از GitHub Releases API، تعداد ستاره‌ها و فورک‌های مخزن، ترافیک واقعی مصرفی Xray در سطح دستگاه و به تفکیک هر کشور، سهمیه پنل (`Subscription-Userinfo`)، تعداد سرورهای سالم/پینگ و آیدی تلگرام ثبت‌شده مالک/کاربر.
+
+### ۷. امنیت، قفل برنامه و حریم خصوصی ۱۰۰٪ محلی
 * **پایگاه داده داخلی Room**: تمام کانفیگ‌ها، لاگ‌ها و سوابق شما صرفاً روی حافظه خصوصی خود گوشی ذخیره می‌شوند و هیچ دیتایی به هیچ سرور خارجی فرستاده نمی‌شود.
 * **سیستم قفل بیومتریک و پین‌کد**: مجهز به قفل رمزنگاری‌شده (`SHA-256` با کلید تصادفی Salt) به همراه پشتیبانی از سنسور اثرانگشت و اسکن چهره گوشی.
 * **پاک‌سازی دامنه‌ها و آی‌پی‌ها**: در تمام بخش‌های نمایشی، آدرس‌های حساس سرور به صورت ماسک‌شده (`***.domain.ir`) نشان داده می‌شوند.
 
-### ۷. رابط کاربری شیشه‌ای Apple Liquid Glass با ۱۱۸ تم
+### ۸. رابط کاربری شیشه‌ای Apple Liquid Glass با ۱۱۸ تم
 * طراحی مدرن Material Design 3 با پس‌زمینه کریستالی، دکمه مرکزی نئونی درخشان با قابلیت تنظیم اندازه (0.85x تا 1.24x).
 * مجهز به **۱۱۸ تم رنگی اختصاصی** (دارک متالیک، بلک OLED، نئون سایبرپانک، زمردی، یاقوتی، آمتیست و تم‌های گرادینت خاص).
 * فونت زیبای **وزیرمتن (Vazirmatn)** و چیدمان استاندارد و چشم‌نواز راست‌به‌چپ (RTL).
 * تلمتری و اکولایزر لحظه‌ای سرعت دانلود، سرعت آپلود و حجم ترافیک مصرفی.
 
-### ۸. پروکسی تفکیک برنامه (Per-App Proxy) و اشتراک در شبکه محلی (LAN)
+### ۹. پروکسی تفکیک برنامه (Per-App Proxy) و اشتراک در شبکه محلی (LAN)
 * **پروکسی برنامه‌های انتخابی**: می‌توانید مشخص کنید چه برنامه‌هایی (مثلاً تلگرام، یوتیوب، اینستاگرام) از فیلترشکن عبور کنند و چه برنامه‌هایی (مانند همراه‌بانک‌ها یا سایت‌های اداری) مستقیماً بدون فیلترشکن باز شوند.
 * **اشتراک‌گذاری اینترنت (LAN Hotspot)**: امکان فعال‌سازی پورت‌های داخلی HTTP و SOCKS5 برای اشتراک تونل امن فیلترشکن با کامپیوتر، لپ‌تاپ، پلی‌استیشن و تلویزیون هوشمند.
 
@@ -187,22 +192,30 @@ cd -Pomp-Net-vpn-V2rayng-
 
 ---
 
-## 🌐 ارتباط با POMP NET MOHAMMAD
+## 🌐 ارتباط با ما (POMP NET MOHAMMAD & MoeinVenom)
 
 <div align="center">
 
-[![گروه تلگرام ۱](https://img.shields.io/badge/💬_گروه_تلگرام_۱-پیوستن-0284C7?style=for-the-badge&logo=telegram)](https://t.me/pompnett)
-[![گروه تلگرام ۲](https://img.shields.io/badge/👥_گروه_تلگرام_۲-پیوستن-0369A1?style=for-the-badge&logo=telegram)](https://t.me/pompnet2)
+| بخش | معین ونوم (MoeinVenom) | تیم پمپ‌نت محمد (PompNet) |
+| :--- | :---: | :---: |
+| **📢 چنل رسمی** | [**`@moeinvenom`**](https://t.me/moeinvenom) | [**`@pompnet`**](https://t.me/pompnet) |
+| **💬 گپ رسمی** | [**`@moeinvenomgp`**](https://t.me/moeinvenomgp) | [**`@pompnett`**](https://t.me/pompnett) |
+| **🛡️ پشتیبانی مستقیم** | [**`@moeinvenom_sup`**](https://t.me/moeinvenom_sup) | [**`@NovaTunneli`**](https://t.me/NovaTunneli) |
 
-[![کانال رسمی](https://img.shields.io/badge/📢_کانال_رسمی-دنبال_کردن-7C3AED?style=for-the-badge&logo=telegram)](https://t.me/pompnet)
-[![کانال دوم](https://img.shields.io/badge/📰_کانال_دوم-دنبال_کردن-6D28D9?style=for-the-badge&logo=telegram)](https://t.me/polpnet)
+<br />
+
+[![آیدی MoeinVenom](https://img.shields.io/badge/📢_چنل_معین_ونوم-@moeinvenom-0EA5E9?style=for-the-badge&logo=telegram)](https://t.me/moeinvenom)
+[![چنل پمپ‌نت](https://img.shields.io/badge/📢_چنل_پمپ‌نت-@pompnet-7C3AED?style=for-the-badge&logo=telegram)](https://t.me/pompnet)
+[![گپ MoeinVenom](https://img.shields.io/badge/💬_گپ_معین_ونوم-@moeinvenomgp-0284C7?style=for-the-badge&logo=telegram)](https://t.me/moeinvenomgp)
+[![گپ پمپ‌نت](https://img.shields.io/badge/💬_گپ_پمپ‌نت-@pompnett-6366F1?style=for-the-badge&logo=telegram)](https://t.me/pompnett)
+[![پشتیبانی معین ونوم](https://img.shields.io/badge/🛡️_پشتیبانی_معین_ونوم-@moeinvenom__sup-D97706?style=for-the-badge&logo=telegram)](https://t.me/moeinvenom_sup)
+[![پشتیبانی پمپ‌نت](https://img.shields.io/badge/🛡️_پشتیبانی_پمپ‌نت-@NovaTunneli-F59E0B?style=for-the-badge&logo=telegram)](https://t.me/NovaTunneli)
 
 [![Instagram](https://img.shields.io/badge/📸_اینستاگرام-Pomp_Net-C026D3?style=for-the-badge&logo=instagram)](https://www.instagram.com/mohammad_panel_pomp_net/)
 [![YouTube](https://img.shields.io/badge/▶️_یوتیوب-Pomp_Net-DC2626?style=for-the-badge&logo=youtube)](https://www.youtube.com/@pompnetmohammad_m)
 [![WhatsApp](https://img.shields.io/badge/🟢_گروه_واتساپ-ورود-16A34A?style=for-the-badge&logo=whatsapp)](https://chat.whatsapp.com/Fj15hGxZPjc4mvMdE3Fkbn)
 
-[![پشتیبانی](https://img.shields.io/badge/🛡️_پشتیبانی_مستقیم-@NovaTunneli-D97706?style=for-the-badge&logo=telegram)](https://t.me/NovaTunneli)
-
 </div>
 
+* 💎 **تقدیر ویژه:** سرورهای اختصاصی و تانل ۱ درون این اپلیکیشن متعلق به **MoeinVenom** است — با تشکر ویژه از معین ونوم بابت ارائه زیرساخت اختصاصی و پرسرعت.
 * 📜 **مجوز انتشار:** این پروژه تحت مجوز آزاد [**GNU General Public License v3.0**](LICENSE) منتشر شده است.

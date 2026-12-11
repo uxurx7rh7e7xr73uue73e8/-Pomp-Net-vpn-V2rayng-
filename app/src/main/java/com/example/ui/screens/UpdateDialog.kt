@@ -99,18 +99,19 @@ fun UpdateDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "مرکز دانلود و بروزرسانی POMP NET MOHAMMAD",
+                    text = "مرکز دانلود و بروزرسانی POMP NET MOHAMMAD & MoeinVenom",
                     color = palette.textPrimary,
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
                 )
 
                 Text(
-                    text = "کد نویسی شده توسط آقا محمد ⚡",
+                    text = "کد نویسی شده توسط تیم پمپ‌نت • سرورهای اختصاصی MoeinVenom ⚡",
                     color = palette.primaryAccent,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -418,10 +419,11 @@ fun UpdateDialog(
                         horizontalArrangement = Arrangement.End
                     ) {
                         Text(
-                            text = "امکانات نسخه ${com.example.BuildConfig.VERSION_NAME} POMP NET MOHAMMAD",
+                            text = "امکانات نسخه ${com.example.BuildConfig.VERSION_NAME} POMP NET MOHAMMAD & MoeinVenom",
                             color = palette.primaryAccent,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.End
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
@@ -432,10 +434,10 @@ fun UpdateDialog(
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
-                    Text(text = "• بخش کامل FREE CONFIGS با مدیریت منابع عمومی، حذف تکراری/خراب و آپدیت خودکار زمان‌بندی‌شده", color = palette.textPrimary, fontSize = 11.sp)
-                    Text(text = "• پینگ واقعی Xray/SOCKS5 حتی در حالت اتصال، نمایش کشور، فیلتر پروتکل و چیدمان دو ستونه سرورها", color = palette.textPrimary, fontSize = 11.sp)
-                    Text(text = "• اشتراک‌گذاری VPN با کامپیوتر (Allow LAN)، اعلان زنده ترافیک گوشی و بازی آفلاین فضایی", color = palette.textPrimary, fontSize = 11.sp)
-                    Text(text = "• هسته Xray-core v26 + طراحی Liquid Glass آیفونی بدون لگ و تنظیم اندازه دکمه اتصال M", color = palette.textPrimary, fontSize = 11.sp)
+                    Text(text = "• افزودن پکیج پین‌شده و قفل اختصاصی تانل ۱ معین ونوم (MoeinVenom Tunnel 1) و مجموع ۴ اشتراک محافظت‌شده", color = palette.textPrimary, fontSize = 11.sp)
+                    Text(text = "• پنل آمار اختصاصی مالک با آمار واقعی دانلود GitHub، مصرف ترافیک، پینگ زنده و تفکیک کشورها", color = palette.textPrimary, fontSize = 11.sp)
+                    Text(text = "• بخش ارتباط با ما زیر صفحه VIP با آیدی‌ها و کانال‌های رسمی تیم پمپ‌نت و معین ونوم", color = palette.textPrimary, fontSize = 11.sp)
+                    Text(text = "• هسته بومی Xray-core v26 + طراحی Liquid Glass آیفونی بدون لگ و آیکن اختصاصی برند", color = palette.textPrimary, fontSize = 11.sp)
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))

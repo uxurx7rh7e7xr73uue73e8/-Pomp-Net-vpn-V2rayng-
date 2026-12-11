@@ -81,24 +81,24 @@ import kotlin.random.Random
 
 fun sharePompNetApp(context: Context) {
     val shareText = buildString {
-        appendLine("🚀 POMP NET MOHAMMAD v${com.example.BuildConfig.VERSION_NAME}")
-        appendLine("کلاینت سریع و ضد فیلتر Xray-core v26 + سیستم هوشمند کانفیگ‌های رایگان")
+        appendLine("🚀 POMP NET MOHAMMAD & MoeinVenom v${com.example.BuildConfig.VERSION_NAME}")
+        appendLine("کلاینت سریع و ضد فیلتر Xray-core v26 + سرورهای اختصاصی MoeinVenom")
         appendLine("• پشتیبانی کامل از VLESS Reality، Hysteria2، VMess، Trojan، WireGuard")
         appendLine("• تست پینگ واقعی، اشتراک‌گذاری با کامپیوتر و آپدیت خودکار سرورها")
         appendLine()
-        appendLine("📦 دانلود نسخه جدید (GoFile):")
-        appendLine("https://gofile.io/d/CMvns8wE")
+        appendLine("📦 دانلود نسخه جدید از گیت‌هاب:")
+        appendLine("https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest")
         appendLine()
         appendLine("🌐 سایت رسمی دانلود:")
-        append("https://ais-pre-y5tbattlzmc5t4jeo5b5l7-591879487657.europe-west1.run.app")
+        append("https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/")
     }
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
-        putExtra(Intent.EXTRA_SUBJECT, "POMP NET MOHAMMAD VPN")
+        putExtra(Intent.EXTRA_SUBJECT, "POMP NET MOHAMMAD & MoeinVenom VPN")
         putExtra(Intent.EXTRA_TEXT, shareText)
     }
     runCatching {
-        context.startActivity(Intent.createChooser(intent, "اشتراک‌گذاری POMP NET MOHAMMAD"))
+        context.startActivity(Intent.createChooser(intent, "اشتراک‌گذاری POMP NET MOHAMMAD & MoeinVenom"))
     }
 }
 

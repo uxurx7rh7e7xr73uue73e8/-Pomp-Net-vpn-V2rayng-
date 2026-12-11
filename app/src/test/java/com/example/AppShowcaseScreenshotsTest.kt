@@ -294,10 +294,11 @@ class AppShowcaseScreenshotsTest {
                                             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                                             Column {
                                                 Text(
-                                                    text = "POMP NET MOHAMMAD",
+                                                    text = "POMP NET MOHAMMAD & MoeinVenom",
                                                     color = palette.textPrimary,
                                                     fontFamily = PompFonts.displayCyber,
-                                                    fontSize = 11.5.sp,
+                                                    fontSize = 10.sp,
+                                                    maxLines = 1,
                                                     fontWeight = FontWeight.Black
                                                 )
                                                 Text(

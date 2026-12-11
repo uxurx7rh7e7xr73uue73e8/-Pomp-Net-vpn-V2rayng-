@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -1527,7 +1528,7 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(72.dp)
+                .heightIn(min = 88.dp)
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(
@@ -1630,8 +1631,8 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
 
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 13.dp, vertical = 8.dp),
+                    .fillMaxWidth()
+                    .padding(horizontal = 13.dp, vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Orbiting Halo around PompLogo
@@ -1673,7 +1674,7 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
                             text = if (isEn) "Coded by PompNet Team" else "کدنویسی شده توسط تیم پمپ‌نت",
                             color = palette.textPrimary,
                             fontFamily = PompFonts.fantasyPersian,
-                            fontSize = 11.2.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.ExtraBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -1723,11 +1724,48 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
                             "برنامه‌نویسی شده توسط آقا محمد • واقعی و بدون لگ"
                         },
                         color = Color(0xFFA5F3FC),
-                        fontSize = 9.4.sp,
+                        fontSize = 9.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        Color(0xFF311056).copy(alpha = 0.90f),
+                                        Color(0xFF064E3B).copy(alpha = 0.78f)
+                                    )
+                                )
+                            )
+                            .border(
+                                0.85.dp,
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        Color(0xFFFDE68A).copy(alpha = 0.78f),
+                                        Color(0xFF34D399).copy(alpha = 0.85f)
+                                    )
+                                ),
+                                RoundedCornerShape(8.dp)
+                            )
+                            .padding(horizontal = 7.dp, vertical = 3.dp)
+                    ) {
+                        Text(
+                            text = if (isEn) {
+                                "💎 Special Thanks & Appreciation to MoeinVenom • Dedicated In-App Servers Owned by MoeinVenom 👑"
+                            } else {
+                                "💎 با تقدیر و تشکر ویژه از MoeinVenom • سرورهای اختصاصی که در اپلیکیشن هست متعلق به معین ونوم است 👑"
+                            },
+                            color = Color(0xFFFDE68A),
+                            fontSize = 8.5.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            lineHeight = 12.5.sp,
+                            modifier = Modifier.testTag("moeinvenom_servers_credit_text")
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.width(6.dp))
@@ -1900,6 +1938,20 @@ private fun TopFineSignatureStrip(isEn: Boolean) {
                 color = Color(0xFFA5B4FC),
                 fontSize = 8.5.sp,
                 fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = if (isEn) {
+                    "💎 Special Thanks to MoeinVenom • Dedicated In-App Servers Owned by MoeinVenom"
+                } else {
+                    "💎 با تشکر از MoeinVenom • سرورهای اختصاصی این اپ متعلق به معین ونوم است"
+                },
+                color = Color(0xFFFDE68A),
+                fontSize = 8.2.sp,
+                fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

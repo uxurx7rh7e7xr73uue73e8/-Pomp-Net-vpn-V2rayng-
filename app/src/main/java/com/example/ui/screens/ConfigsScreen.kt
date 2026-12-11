@@ -302,7 +302,18 @@ fun ConfigsScreen(
             }
         }
 
-        ServerSortUtil.sortServers(result, sortMode, customServerOrder)
+        val sorted = ServerSortUtil.sortServers(result, sortMode, customServerOrder)
+        val tunnel1Servers = sorted.filter {
+            protectedSubSpecById[it.subscriptionId]?.index == 4 ||
+                it.name.contains("تانل ۱", ignoreCase = true) ||
+                it.name.contains("Tunnel 1", ignoreCase = true)
+        }
+        val remainingServers = sorted.filterNot {
+            protectedSubSpecById[it.subscriptionId]?.index == 4 ||
+                it.name.contains("تانل ۱", ignoreCase = true) ||
+                it.name.contains("Tunnel 1", ignoreCase = true)
+        }
+        tunnel1Servers + remainingServers
     }
 
     val detectedCountries = remember(servers, geoVersion) {
@@ -903,10 +914,22 @@ fun ConfigsScreen(
 
             // Always-visible v2rayNG Segmented Subscription & Manual Tabs
             val manualCount = servers.count { it.subscriptionId == null || it.subscriptionId <= 0L }
+            val orderedSubs = remember(subscriptions) {
+                subscriptions.sortedWith(
+                    compareBy<Subscription> { ExclusiveSubscriptions.displaySortPriority(it) }
+                        .thenBy { it.id }
+                )
+            }
             val groupTabs = buildList<Pair<Long?, String>> {
+                val tunnel1Sub = orderedSubs.firstOrNull { protectedSubSpecById[it.id]?.index == 4 }
+                if (tunnel1Sub != null) {
+                    val cnt = servers.count { it.subscriptionId == tunnel1Sub.id }
+                    val tabTitle = "⭐ " + (protectedSubSpecById[tunnel1Sub.id]?.shortTabName ?: tunnel1Sub.name)
+                    add(tunnel1Sub.id to "$tabTitle ($cnt)")
+                }
                 add(null to "همه (${servers.size})")
                 add(-1L to "رایگان / دستی ($manualCount)")
-                subscriptions.forEach { sub ->
+                orderedSubs.filter { it.id != tunnel1Sub?.id }.forEach { sub ->
                     val cnt = servers.count { it.subscriptionId == sub.id }
                     val tabTitle = protectedSubSpecById[sub.id]?.shortTabName ?: sub.name
                     add(sub.id to "$tabTitle ($cnt)")
@@ -1940,7 +1963,25 @@ fun ServerCardItem(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            if (protectedSpec?.index == 4 || server.name.contains("تانل ۱", true)) {
+                Box(
+                    modifier = Modifier
+                        .padding(bottom = 5.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Color(0xFF311056).copy(alpha = 0.85f))
+                        .border(0.8.dp, palette.cyberGlow.copy(alpha = 0.75f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = "📌 پین‌شده اول لیست • سرور اختصاصی تانل ۱ MoeinVenom",
+                        color = palette.cyberGlow,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Black
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),

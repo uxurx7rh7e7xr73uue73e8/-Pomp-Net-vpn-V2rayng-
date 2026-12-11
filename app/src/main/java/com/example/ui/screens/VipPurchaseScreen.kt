@@ -13,11 +13,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -355,6 +357,107 @@ fun VipPurchaseScreen(
                             fontSize = 12.sp,
                             lineHeight = 19.sp
                         )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(22.dp))
+
+        // CONTACT US SECTION UNDER VIP SCREEN
+        AnimatedVisibility(
+            visible = showContent,
+            enter = fadeIn(tween(500, delayMillis = 180)) + slideInVertically(tween(500, delayMillis = 180)) { 36 }
+        ) {
+            GlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                borderColor = palette.secondaryAccent.copy(alpha = 0.55f),
+                borderWidth = 1.3.dp
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = if (isEn) "Contact Us & Official Channels" else "ارتباط با ما و راه‌های ارتباطی رسمی",
+                        color = palette.textPrimary,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Black,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = if (isEn) "MoeinVenom & PompNet Official Network" else "شبکه رسمی معین ونوم و پمپ‌نت",
+                        color = palette.primaryAccent,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    val contacts = listOf(
+                        Triple("آیدی معین ونوم", "@moeinvenom", "https://t.me/moeinvenom"),
+                        Triple("چنل مجموعه پمپ نت محمد", "@pompnet", "https://t.me/pompnet"),
+                        Triple("آیدی گپ معین ونوم", "@moeinvenomgp", "https://t.me/moeinvenomgp"),
+                        Triple("گپ مجموعه پمپ نت محمد", "@pompnett", "https://t.me/pompnett"),
+                        Triple("آیدی پشتیبانی معین ونوم", "@moeinvenom_sup", "https://t.me/moeinvenom_sup"),
+                        Triple("پشتیبانی تیم پمپ نت محمد", "@NovaTunneli", "https://t.me/NovaTunneli")
+                    )
+
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        contacts.forEach { (label, handle, _) ->
+                            val cleanTag = handle.removePrefix("@")
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .defaultMinSize(minHeight = 50.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(palette.bgCardElevated.copy(alpha = 0.78f))
+                                    .border(1.dp, palette.violetAccent.copy(alpha = 0.42f), RoundedCornerShape(12.dp))
+                                    .clickable { TelegramUtils.openChat(context, handle) }
+                                    .padding(horizontal = 12.dp, vertical = 10.dp)
+                                    .testTag("vip_contact_$cleanTag"),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
+                                    TelegramIcon(size = 20.dp, tint = palette.cyberGlow)
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = label,
+                                        color = palette.textSecondary,
+                                        fontSize = 11.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1
+                                    )
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Text(
+                                        text = handle,
+                                        color = palette.primaryAccent,
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Black,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(RoundedCornerShape(9.dp))
+                                            .background(palette.cyberGlow.copy(alpha = 0.14f))
+                                            .border(1.dp, palette.cyberGlow.copy(alpha = 0.45f), RoundedCornerShape(9.dp)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Filled.Send,
+                                            contentDescription = handle,
+                                            tint = palette.cyberGlow,
+                                            modifier = Modifier.size(15.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

@@ -30,6 +30,15 @@ object ExclusiveSubscriptions {
 
     val SPECS: List<SubSpec> = listOf(
         SubSpec(
+            index = 4,
+            exclusiveName = "سرور اختصاصی تانل ۱ MoeinVenom",
+            shortTabName = "تانل ۱ • MoeinVenom",
+            linkBadgeFa = "تانل ۱ MoeinVenom",
+            linkRoleFa = "تانل ۱ اختصاصی MoeinVenom • پرسرعت و قفل‌شده",
+            maskedUrlDisplay = "🔒 اشتراک اختصاصی تانل ۱ MoeinVenom (مخفی و محافظت‌شده)",
+            url = "https://www.speedur.org:2096/sub/djMsMTg3NjM1NiwxNzk3MDExNjYx.6ZG7t_vnO-y8uQgu9Jx9dBwTYFD69W9A8RfNV4pYZwo"
+        ),
+        SubSpec(
             index = 1,
             exclusiveName = "اختصاصی اپ ۱ • پکیج اصلی (لینک ۱)",
             shortTabName = "لینک ۱ • پکیج اصلی",
@@ -81,14 +90,25 @@ object ExclusiveSubscriptions {
         return out.toString()
     }
 
+    fun displaySortPriority(sub: Subscription?): Int {
+        return when (findSpecForSubscription(sub)?.index) {
+            4 -> 0
+            1 -> 1
+            2 -> 2
+            3 -> 3
+            else -> 4
+        }
+    }
+
     fun findSpecByUrl(url: String?): SubSpec? {
         val clean = url?.trim()?.takeIf { it.isNotEmpty() } ?: return null
         SPECS.firstOrNull { it.url.equals(clean, ignoreCase = true) }?.let { return it }
         val lower = clean.lowercase(Locale.ROOT)
         return when {
-            lower.contains("sorcekade.ir") && lower.contains("ahbvoltnet") -> SPECS[0]
-            lower.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") && lower.contains("/sub/fragment") -> SPECS[2]
-            lower.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") -> SPECS[1]
+            lower.contains("speedur.org") || lower.contains("djmsmtg3mzm1ni") -> SPECS.first { it.index == 4 }
+            lower.contains("sorcekade.ir") && lower.contains("ahbvoltnet") -> SPECS.first { it.index == 1 }
+            lower.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") && lower.contains("/sub/fragment") -> SPECS.first { it.index == 3 }
+            lower.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") -> SPECS.first { it.index == 2 }
             else -> null
         }
     }
@@ -108,6 +128,8 @@ object ExclusiveSubscriptions {
     fun isProtectedUrl(url: String?): Boolean {
         val clean = url?.trim()?.lowercase(Locale.ROOT) ?: return false
         return findSpecByUrl(url) != null ||
+            clean.contains("speedur.org") ||
+            clean.contains("djmsmtg3mzm1ni") ||
             clean.contains("sorcekade.ir") ||
             clean.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") ||
             clean.contains("workers.dev/5c79006e9c1e") ||
@@ -136,7 +158,11 @@ object ExclusiveSubscriptions {
     }
 
     fun isProtectedDisplayName(name: String, subIndex: Int): Boolean {
-        val expectedPrefix = "اختصاصی اپ ${toPersianDigits(subIndex)} • سرور "
+        val expectedPrefix = if (subIndex == 4) {
+            "سرور اختصاصی تانل ۱ MoeinVenom • سرور "
+        } else {
+            "اختصاصی اپ ${toPersianDigits(subIndex)} • سرور "
+        }
         return name.contains(expectedPrefix)
     }
 
@@ -177,7 +203,11 @@ object ExclusiveSubscriptions {
         val subNumFa = toPersianDigits(subIndex)
         return rawServers.mapIndexed { idx, srv ->
             val flag = extractSafeFlagEmoji(srv)
-            val safeName = "$flag اختصاصی اپ $subNumFa • سرور ${toPersianDigits(idx + 1)}"
+            val safeName = if (subIndex == 4) {
+                "$flag سرور اختصاصی تانل ۱ MoeinVenom • سرور ${toPersianDigits(idx + 1)}"
+            } else {
+                "$flag اختصاصی اپ $subNumFa • سرور ${toPersianDigits(idx + 1)}"
+            }
             val safeWsHeaders = if (srv.protocol.equals("CUSTOM", true) && srv.wsHeaders.trim().startsWith("{")) {
                 runCatching {
                     val obj = JSONObject(srv.wsHeaders)

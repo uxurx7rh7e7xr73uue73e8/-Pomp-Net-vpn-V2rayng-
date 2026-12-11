@@ -107,7 +107,7 @@ fun PompLogo(
 
         Image(
             painter = painterResource(id = R.drawable.img_pomp_app_logo),
-            contentDescription = "POMP NET MOHAMMAD Brand Emblem",
+            contentDescription = "POMP NET MOHAMMAD & MoeinVenom Emblem",
             modifier = Modifier
                 .size(size * 0.90f)
                 .clip(RoundedCornerShape(size * 0.27f))

@@ -1,6 +1,6 @@
 {
-  "name": "MoeinVenom & PompNet",
-  "description": "MoeinVenom & PompNet v3.0.0 — Full Xray-core VPN with Free Configs source manager, real GeoIP country flags, Liquid Glass UI, smart notifications, and tunnel diagnostics",
+  "name": "POMP NET MOHAMMAD & MoeinVenom",
+  "description": "POMP NET MOHAMMAD & MoeinVenom v4.0.0 — Full Xray-core VPN with MoeinVenom Tunnel 1, Owner Telemetry, Free Configs source manager, real GeoIP flags, and Liquid Glass UI",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

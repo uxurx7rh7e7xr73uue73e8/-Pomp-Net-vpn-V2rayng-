@@ -33,6 +33,8 @@ import com.example.core.FreeConfigAutomationPrefs
 import com.example.core.FreeConfigSource
 import com.example.core.FreeConfigSourceStore
 import com.example.core.NetworkDiagnosticsUtil
+import com.example.core.OwnerTelemetryManager
+import com.example.core.OwnerTelemetryState
 import com.example.core.ServiceProbeResult
 import com.example.core.V2rayConfigGenerator
 import com.example.core.XrayNativeBridge
@@ -257,7 +259,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private var lastObservedVpnStatus: VpnStatus = VpnStatus.DISCONNECTED
 
+    val ownerTelemetry: StateFlow<OwnerTelemetryState> = OwnerTelemetryManager.state
+
     init {
+        OwnerTelemetryManager.loadState(application)
         // Automated server sorting functionality: refreshes every 30 minutes, prioritizing lowest latency via ICMP/TCP ping checker
         viewModelScope.launch {
             delay(4000L)
@@ -2401,5 +2406,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 repository.updateLatency(server.id, finalResult.avgPingMs)
             }
         }
+    }
+
+    fun refreshOwnerTelemetry() {
+        viewModelScope.launch {
+            OwnerTelemetryManager.fetchRealGitHubTelemetry(getApplication())
+        }
+    }
+
+    fun saveUserTelegramId(rawHandle: String) {
+        OwnerTelemetryManager.saveUserTelegramId(getApplication(), rawHandle)
     }
 }

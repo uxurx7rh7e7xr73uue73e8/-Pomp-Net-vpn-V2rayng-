@@ -679,9 +679,9 @@ const server = http.createServer(async (req, res) => {
       });
       res.end(JSON.stringify({
         available: true,
-        version: '3.0.0',
-        versionCode: 3,
-        brand: 'POMP NET MOHAMMAD • MoeinVenom',
+        version: '4.0.0',
+        versionCode: 4,
+        brand: 'POMP NET MOHAMMAD & MoeinVenom',
         filename: primary.filename,
         bytes: primary.bytes,
         megabytes: primary.megabytes,

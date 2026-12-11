@@ -397,12 +397,12 @@ fun SplashScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "POMP NET MOHAMMAD",
+                text = "POMP NET MOHAMMAD & MoeinVenom",
                 color = palette.textPrimary,
                 fontFamily = PompFonts.displayCyber,
-                fontSize = 18.5.sp,
+                fontSize = 15.5.sp,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 1.sp,
+                letterSpacing = 0.5.sp,
                 textAlign = TextAlign.Center
             )
 
