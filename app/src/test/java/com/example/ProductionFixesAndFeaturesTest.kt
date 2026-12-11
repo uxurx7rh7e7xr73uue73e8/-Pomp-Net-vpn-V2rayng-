@@ -833,6 +833,9 @@ class ProductionFixesAndFeaturesTest {
 
         composeRule.onNodeWithTag("owner_unlocked_dashboard").assertIsDisplayed()
         composeRule.onNodeWithTag("owner_unlocked_dashboard")
+            .performScrollToNode(hasTestTag("owner_user_search_input"))
+        composeRule.onNodeWithTag("owner_user_search_input").assertIsDisplayed()
+        composeRule.onNodeWithTag("owner_unlocked_dashboard")
             .performScrollToNode(hasTestTag("owner_saved_telegram_display"))
         composeRule.onNodeWithTag("owner_saved_telegram_display").assertIsDisplayed()
         composeRule.onNodeWithTag("owner_unlocked_dashboard")

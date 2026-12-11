@@ -20,12 +20,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.core.ExitIpInfo
+import com.example.core.GitHubReleaseTelemetry
+import com.example.core.LocalDeviceTelemetry
+import com.example.core.OwnerTelemetryState
+import com.example.core.RegisteredUserDevice
 import com.example.core.VpnRoutingSettings
 import com.example.data.model.ServerConfig
 import com.example.data.model.Subscription
@@ -43,6 +50,7 @@ import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.i18n.stringsForLanguage
 import com.example.ui.screens.ConfigsScreen
 import com.example.ui.screens.MainScreen
+import com.example.ui.screens.OwnerStatsScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.StatsScreen
 import com.example.ui.screens.SubscriptionScreen
@@ -74,6 +82,19 @@ class AppShowcaseScreenshotsTest {
 
     private val sampleServers = listOf(
         ServerConfig(
+            id = 10L,
+            name = "🇩🇪 سرور اختصاصی تانل ۱ MoeinVenom",
+            protocol = "VLESS",
+            server = "tunnel1.moeinvenom.private",
+            port = 443,
+            transport = "tcp",
+            tlsSettings = "reality",
+            flow = "xtls-rprx-vision",
+            subscriptionId = 4L,
+            lastLatency = 88L,
+            isSelected = true
+        ),
+        ServerConfig(
             id = 1L,
             name = "🇩🇪 آلمان • VLESS Reality VIP",
             protocol = "VLESS",
@@ -83,8 +104,7 @@ class AppShowcaseScreenshotsTest {
             tlsSettings = "reality",
             flow = "xtls-rprx-vision",
             subscriptionId = 1L,
-            lastLatency = 94L,
-            isSelected = true
+            lastLatency = 94L
         ),
         ServerConfig(
             id = 2L,
@@ -145,6 +165,14 @@ class AppShowcaseScreenshotsTest {
 
     private val sampleSubscriptions = listOf(
         Subscription(
+            id = 4L,
+            name = "سرور اختصاصی تانل ۱ MoeinVenom",
+            url = "https://www.speedur.org:2096/sub/djMsMTg3NjM1NiwxNzk3MDExNjYx.6ZG7t_vnO-y8uQgu9Jx9dBwTYFD69W9A8RfNV4pYZwo",
+            lastUpdate = 1765350000000L,
+            autoUpdate = true,
+            serverCount = 18
+        ),
+        Subscription(
             id = 1L,
             name = "اختصاصی اپ ۱ • پکیج اصلی (لینک ۱)",
             url = "https://panel.sorcekade.ir:2096/sub22-ahbvoltnetvpnstan-namehode-sub/djMsMjM4NiwxNzk2ODE3MTA5._naaKC8COn8xmNziLKPDVeomZYGSno2i2uJitMh7Nz8",
@@ -171,6 +199,12 @@ class AppShowcaseScreenshotsTest {
     )
 
     private val sampleUsageMap = mapOf(
+        4L to SubscriptionUsageInfo(
+            uploadBytes = 2_400_000_000L,
+            downloadBytes = 24_600_000_000L,
+            totalBytes = 200_000_000_000L,
+            expireEpochSeconds = 1800000000L
+        ),
         1L to SubscriptionUsageInfo(
             uploadBytes = 1_200_000_000L,
             downloadBytes = 14_800_000_000L,
@@ -477,5 +511,91 @@ class AppShowcaseScreenshotsTest {
             }
         }
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/showcase_vip.png")
+    }
+
+    @Test
+    fun capture_owner_stats() {
+        val nowMs = System.currentTimeMillis()
+        val telemetrySample = OwnerTelemetryState(
+            github = GitHubReleaseTelemetry(
+                totalReleaseDownloads = 1840L,
+                latestTag = "v4.0.0",
+                latestTagDownloads = 920L,
+                stars = 48,
+                forks = 12,
+                watchers = 19,
+                openIssues = 1,
+                releasesCount = 4
+            ),
+            local = LocalDeviceTelemetry(
+                userTelegramId = "@NovaTunneli",
+                installationId = "POMP-884A",
+                totalUploadBytes = 840_000_000L,
+                totalDownloadBytes = 4_920_000_000L,
+                totalSessionsCount = 29L,
+                totalConnectedSeconds = 18_420L,
+                registeredDevices = listOf(
+                    RegisteredUserDevice(
+                        deviceId = "POMP-884A",
+                        deviceModel = "Samsung Galaxy S24 Ultra",
+                        androidVersion = "Android 15",
+                        telegramHandle = "@moeinvenom",
+                        isOnline = true,
+                        activeConfigName = "سرور اختصاصی تانل ۱ MoeinVenom",
+                        countryIso = "DE",
+                        countryNameFa = "آلمان",
+                        countryFlag = "🇩🇪",
+                        city = "Frankfurt",
+                        isp = "Hetzner Online",
+                        exitIp = "185.217.14.82",
+                        uploadBytes = 840_000_000L,
+                        downloadBytes = 4_920_000_000L,
+                        totalBytes = 5_760_000_000L,
+                        firstInstalledMs = nowMs - 86_400_000L,
+                        lastActiveMs = nowMs,
+                        sessionDurationSecs = 18_420L
+                    ),
+                    RegisteredUserDevice(
+                        deviceId = "POMP-912B",
+                        deviceModel = "Xiaomi 14 Pro",
+                        androidVersion = "Android 14",
+                        telegramHandle = "@pompnet",
+                        isOnline = true,
+                        activeConfigName = "اختصاصی اپ ۱ • پکیج اصلی",
+                        countryIso = "NL",
+                        countryNameFa = "هلند",
+                        countryFlag = "🇳🇱",
+                        city = "Amsterdam",
+                        isp = "DigitalOcean EU",
+                        exitIp = "188.166.92.41",
+                        uploadBytes = 320_000_000L,
+                        downloadBytes = 2_150_000_000L,
+                        totalBytes = 2_470_000_000L,
+                        firstInstalledMs = nowMs - 172_800_000L,
+                        lastActiveMs = nowMs - 15_000L,
+                        sessionDurationSecs = 9_120L
+                    )
+                )
+            )
+        )
+        composeTestRule.setContent {
+            ShowcaseShell(tab = NavTab.OWNER_STATS) {
+                OwnerStatsScreen(
+                    subscriptions = sampleSubscriptions,
+                    usageMap = sampleUsageMap,
+                    allServers = sampleServers,
+                    sessionState = connectedSession,
+                    exitIpInfo = sampleExitIp,
+                    ownerTelemetry = telemetrySample,
+                    onRefreshTelemetry = {},
+                    onSaveUserTelegramId = {},
+                    onBack = {}
+                )
+            }
+        }
+        composeTestRule.onNodeWithTag("owner_pin_input").performTextInput("787439")
+        composeTestRule.onNodeWithTag("owner_unlock_button").performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/showcase_owner_stats.png")
     }
 }

@@ -180,6 +180,26 @@ class WarpiV2FeaturesTest {
         assertTrue(title.contains("POMP NET"))
         assertTrue(shortMsg.contains("98ms"))
         assertTrue(expanded.contains("8 سرور سالم"))
+
+        val allVariants = (0 until 8).map { v ->
+            PeriodicNotificationScheduler.buildCuratedMessage(
+                variant = v,
+                totalCount = 12,
+                healthyCount = 8,
+                bestName = "DE-Fast",
+                bestFlag = "🇩🇪",
+                bestPingText = "98ms",
+                intervalHours = 6,
+                isTest = false
+            )
+        }
+        allVariants.forEach { (t, s, e) ->
+            assertTrue(t.isNotBlank())
+            assertTrue(s.isNotBlank())
+            assertTrue(e.isNotBlank())
+        }
+        assertTrue(allVariants.any { it.third.contains("معین ونوم") || it.first.contains("MoeinVenom") })
+        assertTrue(allVariants.any { it.third.contains("آقا محمد") || it.first.contains("آقا محمد") })
     }
 
     @Test

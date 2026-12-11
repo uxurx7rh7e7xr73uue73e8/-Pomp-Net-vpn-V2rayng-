@@ -43,6 +43,7 @@ import com.example.ui.components.SpeedSample
 import com.example.vpn.ConnectionQualityResult
 import com.example.vpn.ConnectionQualityTester
 import com.example.vpn.LatencyTester
+import com.example.vpn.PeriodicNotificationScheduler
 import com.example.vpn.XrayVpnService
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -258,6 +259,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var consecutiveTimeoutPings = 0
 
     private var lastObservedVpnStatus: VpnStatus = VpnStatus.DISCONNECTED
+
+    @Volatile
+    private var lastAppEntryPingMs: Long = 0L
 
     val ownerTelemetry: StateFlow<OwnerTelemetryState> = OwnerTelemetryManager.state
 
@@ -1651,6 +1655,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         NetworkDiagnosticsUtil.cacheHostCountry(activeSrv.server, info.countryCode)
                     }
                 }
+                OwnerTelemetryManager.recordHeartbeat(
+                    context = getApplication(),
+                    isOnline = connected,
+                    activeConfig = selectedServer.value?.name ?: sessionState.value.activeServerName,
+                    exitIp = info.ip.takeIf { it.isNotBlank() },
+                    countryIso = info.countryCode.takeIf { it.length == 2 },
+                    countryName = info.countryName.takeIf { it.isNotBlank() },
+                    city = info.city.takeIf { it.isNotBlank() },
+                    isp = info.isp.takeIf { it.isNotBlank() }
+                )
             } finally {
                 _isCheckingExitIp.value = false
             }
@@ -1740,16 +1754,73 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun testSelectedServerRealPing(context: Context) {
+    fun onAppEntered(context: Context) {
+        val now = System.currentTimeMillis()
+        if (!shouldTriggerAppEntryPing(lastAppEntryPingMs, now)) return
+        lastAppEntryPingMs = now
+
+        val appCtx = context.applicationContext
+        viewModelScope.launch(Dispatchers.IO) {
+            // Allow first Compose frame to render at full FPS with zero stutter
+            delay(350L)
+
+            val currentStatus = sessionState.value.status
+            val activeSrv = selectedServer.value ?: repository.getSelectedServer()
+            val currentExit = _exitIpInfo.value
+            runCatching {
+                OwnerTelemetryManager.recordHeartbeat(
+                    context = appCtx,
+                    isOnline = currentStatus == VpnStatus.CONNECTED,
+                    activeConfig = activeSrv?.name ?: sessionState.value.activeServerName,
+                    exitIp = currentExit?.ip?.takeIf { it.isNotBlank() },
+                    countryIso = currentExit?.countryCode?.takeIf { it.length == 2 },
+                    countryName = currentExit?.countryName?.takeIf { it.isNotBlank() },
+                    city = currentExit?.city?.takeIf { it.isNotBlank() },
+                    isp = currentExit?.isp?.takeIf { it.isNotBlank() }
+                )
+            }
+
+            runCatching {
+                PeriodicNotificationScheduler.syncAlarmSchedule(appCtx)
+                PeriodicNotificationScheduler.maybePostOnAppEntryIfDue(appCtx)
+            }
+
+            if (activeSrv != null || allServers.value.isNotEmpty()) {
+                testSelectedServerRealPing(appCtx, silent = true)
+            }
+
+            val servers = allServers.value
+            val needsBatchPing = servers.isNotEmpty() &&
+                !_isTestingAll.value &&
+                (servers.none { it.lastLatency > 0L } || (now - _lastAutoSortMs.value) >= 120_000L)
+            if (needsBatchPing) {
+                runCatching {
+                    repository.testAllTcpPings(servers)
+                }
+            }
+
+            if (currentStatus == VpnStatus.CONNECTED && _exitIpInfo.value == null) {
+                checkExitIp()
+            }
+        }
+    }
+
+    internal fun shouldTriggerAppEntryPing(lastRunMs: Long, nowMs: Long): Boolean {
+        return lastRunMs == 0L || (nowMs - lastRunMs) >= 15_000L
+    }
+
+    fun testSelectedServerRealPing(context: Context, silent: Boolean = false) {
         if (_isTestingSelectedPing.value) return
         viewModelScope.launch {
             val server = selectedServer.value ?: repository.getSelectedServer() ?: allServers.value.firstOrNull()
             if (server == null) {
-                showToastSafe(
-                    context,
-                    if (_appLanguage.value == AppLanguage.EN) "No server selected for ping test" else "هیچ سروری برای تست پینگ انتخاب نشده است",
-                    Toast.LENGTH_SHORT
-                )
+                if (!silent) {
+                    showToastSafe(
+                        context,
+                        if (_appLanguage.value == AppLanguage.EN) "No server selected for ping test" else "هیچ سروری برای تست پینگ انتخاب نشده است",
+                        Toast.LENGTH_SHORT
+                    )
+                }
                 return@launch
             }
 
@@ -1775,26 +1846,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (normalized > 0L) {
                     XrayVpnService.updateLivePingInState(server.id, normalized)
                     appendPingHistory(normalized)
-                    showToastSafe(
-                        context,
-                        if (_appLanguage.value == AppLanguage.EN) {
-                            "Real Ping (${server.name}): ${normalized}ms ⚡"
-                        } else {
-                            "پینگ واقعی (${server.name}): ${normalized}ms ⚡"
-                        },
-                        Toast.LENGTH_SHORT
-                    )
+                    if (!silent) {
+                        showToastSafe(
+                            context,
+                            if (_appLanguage.value == AppLanguage.EN) {
+                                "Real Ping (${server.name}): ${normalized}ms ⚡"
+                            } else {
+                                "پینگ واقعی (${server.name}): ${normalized}ms ⚡"
+                            },
+                            Toast.LENGTH_SHORT
+                        )
+                    }
                 } else {
                     appendPingHistory(0L)
-                    showToastSafe(
-                        context,
-                        if (_appLanguage.value == AppLanguage.EN) {
-                            "Timeout testing ${server.name}"
-                        } else {
-                            "تایم‌اوت واقعی (${server.name}) — عدم پاسخ سرور"
-                        },
-                        Toast.LENGTH_SHORT
-                    )
+                    if (!silent) {
+                        showToastSafe(
+                            context,
+                            if (_appLanguage.value == AppLanguage.EN) {
+                                "Timeout testing ${server.name}"
+                            } else {
+                                "تایم‌اوت واقعی (${server.name}) — عدم پاسخ سرور"
+                            },
+                            Toast.LENGTH_SHORT
+                        )
+                    }
                 }
             } catch (ce: CancellationException) {
                 throw ce

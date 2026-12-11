@@ -200,12 +200,12 @@ private fun NavStandardTabButton(
 ) {
     val palette = PompColors.current
     val iconScale by animateFloatAsState(
-        targetValue = if (isSelected) 1.08f else 0.96f,
+        targetValue = if (isSelected) 1.06f else 0.96f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
         label = "scale_${item.testTag}"
     )
     val tintColor by animateColorAsState(
-        targetValue = if (isSelected) palette.cyberGlow else palette.textSecondary,
+        targetValue = if (isSelected) palette.textPrimary else palette.textSecondary,
         animationSpec = tween(180),
         label = "tint_${item.testTag}"
     )
@@ -221,13 +221,13 @@ private fun NavStandardTabButton(
             .then(
                 if (isSelected) {
                     Modifier
-                        .background(palette.secondaryAccent.copy(alpha = 0.28f))
-                        .border(1.1.dp, palette.cyberGlow.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                        .background(palette.textSecondary.copy(alpha = 0.14f))
+                        .border(1.dp, palette.textSecondary.copy(alpha = 0.36f), RoundedCornerShape(12.dp))
                 } else Modifier
             )
             .clickable(
                 interactionSource = interactionSource,
-                indication = ripple(bounded = true, color = palette.primaryAccent)
+                indication = ripple(bounded = true, color = palette.textSecondary)
             ) { onTabSelected(item.tab) }
             .padding(horizontal = 1.dp)
             .testTag(item.testTag)
@@ -244,7 +244,7 @@ private fun NavStandardTabButton(
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = item.displayLabel,
-            color = if (isSelected) palette.textPrimary else tintColor,
+            color = tintColor,
             fontSize = 6.2.sp,
             letterSpacing = (-0.3).sp,
             fontWeight = if (isSelected) FontWeight.Black else FontWeight.SemiBold,
@@ -267,12 +267,12 @@ private fun NavCenterMTabButton(
 ) {
     val palette = PompColors.current
     val iconScale by animateFloatAsState(
-        targetValue = if (isSelected) 1.08f else 0.96f,
+        targetValue = if (isSelected) 1.06f else 0.96f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
         label = "scale_${item.testTag}"
     )
     val tintColor by animateColorAsState(
-        targetValue = if (isSelected) palette.cyberGlow else palette.textSecondary,
+        targetValue = if (isSelected) palette.textPrimary else palette.textSecondary,
         animationSpec = tween(180),
         label = "tint_${item.testTag}"
     )
@@ -289,13 +289,13 @@ private fun NavCenterMTabButton(
             .then(
                 if (isSelected) {
                     Modifier
-                        .background(palette.secondaryAccent.copy(alpha = 0.28f))
-                        .border(1.1.dp, palette.cyberGlow.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                        .background(palette.textSecondary.copy(alpha = 0.14f))
+                        .border(1.dp, palette.textSecondary.copy(alpha = 0.36f), RoundedCornerShape(12.dp))
                 } else Modifier
             )
             .clickable(
                 interactionSource = interactionSource,
-                indication = ripple(bounded = true, color = palette.primaryAccent)
+                indication = ripple(bounded = true, color = palette.textSecondary)
             ) { onTabSelected(item.tab) }
             .padding(horizontal = 4.dp)
             .testTag(item.testTag)
@@ -313,7 +313,7 @@ private fun NavCenterMTabButton(
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = item.displayLabel,
-            color = if (isSelected) palette.textPrimary else tintColor,
+            color = tintColor,
             fontSize = 6.2.sp,
             letterSpacing = (-0.3).sp,
             fontWeight = if (isSelected) FontWeight.Black else FontWeight.SemiBold,

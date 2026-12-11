@@ -16,7 +16,7 @@
 <table align="center" style="border-collapse: separate; border-spacing: 12px; margin: 20px auto; background: transparent;">
   <tr>
     <td align="center" style="background: linear-gradient(135deg, rgba(0,245,255,0.25), rgba(0,255,135,0.18)); border: 2px solid #00F5FF; border-radius: 18px; padding: 14px 22px; box-shadow: 0 10px 30px rgba(0,245,255,0.35);">
-      <a href="https://gofile.io/d/bGzLkVAr" target="_blank" style="text-decoration: none;">
+      <a href="https://gofile.io/d/3lgd0QqD" target="_blank" style="text-decoration: none;">
         <img src="https://img.shields.io/badge/⚡_دانلود_توربو_و_مستقیم_نسخه_۴.۰.۰-GoFile_بدون_فیلتر-00F5FF?style=for-the-badge&logo=cloud&logoColor=05030B" alt="GoFile Turbo Download" />
       </a>
     </td>
@@ -77,25 +77,28 @@
 
 <div align="center">
 
-### 🏠 داشبورد اصلی و اتصال فعال
+### 🏠 داشبورد اصلی، نوار پایین یکدست و اتصال فعال
 
-<sub>صفحه اصلی برنامه با دکمه اتصال مرکزی M، سنجش پینگ واقعی درون تونل، تقدیر از سرورهای اختصاصی MoeinVenom و نمودار زنده سرعت دانلود و آپلود.</sub><br><br>
+<sub>صفحه اصلی برنامه با لوگوی جدید، دکمه اتصال مرکزی M، نوار پایین ساده و یکدست همرنگ آمار مالک، سنجش پینگ خودکار به محض ورود به اپ و تقدیر از سرورهای اختصاصی MoeinVenom.</sub><br><br>
 <a href="docs/screenshots/showcase_cockpit.jpg"><img src="docs/screenshots/showcase_cockpit.jpg" alt="🏠 داشبورد اصلی و اتصال فعال" width="340"></a>
 
 </div>
 
 <table>
 <tr>
-<td align="center" width="50%"><strong>🌐 لیست سرورها و فیلتر کشورها</strong><br><sub>مرور سرورها، بخش کانفیگ رایگان، فیلتر پروتکل و پرچم واقعی کشورها با پینگ لحظه‌ای.</sub><br><br><a href="docs/screenshots/showcase_servers.jpg"><img src="docs/screenshots/showcase_servers.jpg" alt="🌐 لیست سرورها و فیلتر کشورها" width="230"></a></td>
-<td align="center" width="50%"><strong>🔒 اشتراک‌های چهارگانه محافظت‌شده</strong><br><sub>مدیریت اشتراک پین‌شده تانل ۱ MoeinVenom + ۳ پکیج اختصاصی پمپ‌نت با نمایش حجم مصرفی و آپدیت خودکار.</sub><br><br><a href="docs/screenshots/showcase_subscriptions.jpg"><img src="docs/screenshots/showcase_subscriptions.jpg" alt="🔒 اشتراک‌های چهارگانه محافظت‌شده" width="230"></a></td>
+<td align="center" width="50%"><strong>🌐 لیست سرورها و پین اول تانل ۱</strong><br><sub>پین شدن سرور اختصاصی تانل ۱ MoeinVenom در صدر لیست سرورها و تب‌ها به همراه فیلتر کشور و پینگ لحظه‌ای.</sub><br><br><a href="docs/screenshots/showcase_servers.jpg"><img src="docs/screenshots/showcase_servers.jpg" alt="🌐 لیست سرورها و فیلتر کشورها" width="230"></a></td>
+<td align="center" width="50%"><strong>👑 آمار مالک و کاربران آنلاین در جهان</strong><br><sub>مشاهده دستگاه‌های نصب‌کرده اپ، کاربران آنلاین/آفلاین در دنیا، آیدی تلگرام، مدل گوشی، شهر/ISP، IP و حجم مصرفی.</sub><br><br><a href="docs/screenshots/showcase_owner_stats.jpg"><img src="docs/screenshots/showcase_owner_stats.jpg" alt="👑 پنل آمار مالک و کاربران آنلاین" width="230"></a></td>
 </tr>
 <tr>
+<td align="center"><strong>🔒 اشتراک‌های چهارگانه محافظت‌شده</strong><br><sub>مدیریت اشتراک پین‌شده تانل ۱ MoeinVenom + ۳ پکیج اختصاصی پمپ‌نت با نمایش حجم مصرفی و آپدیت خودکار.</sub><br><br><a href="docs/screenshots/showcase_subscriptions.jpg"><img src="docs/screenshots/showcase_subscriptions.jpg" alt="🔒 اشتراک‌های چهارگانه محافظت‌شده" width="230"></a></td>
 <td align="center"><strong>📊 آمار زنده، نمودار سرعت و پینگ</strong><br><sub>پایش لحظه‌ای تونل Xray، نوسان‌نگار زنده سرعت دانلود/آپلود و نمودار نوسان تاخیر (Latency).</sub><br><br><a href="docs/screenshots/showcase_stats.jpg"><img src="docs/screenshots/showcase_stats.jpg" alt="📊 آمار زنده، نمودار سرعت و پینگ" width="230"></a></td>
-<td align="center"><strong>🛡️ ابزارهای ضد فیلتر و پروتکل‌ها</strong><br><sub>پشتیبانی کامل از Cloudflare WARP، تونل دولایه WARP-in-WARP، پل Tor و Psiphon و هسته v26.</sub><br><br><a href="docs/screenshots/showcase_protocols.jpg"><img src="docs/screenshots/showcase_protocols.jpg" alt="🛡️ ابزارهای ضد فیلتر و پروتکل‌ها" width="230"></a></td>
 </tr>
 <tr>
-<td align="center"><strong>🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی</strong><br><sub>شخصی‌سازی ظاهر شیشه‌ای، تغییر زبان فارسی/انگلیسی، اندازه دکمه اتصال و انتخاب از ۱۱۸ تم رنگی.</sub><br><br><a href="docs/screenshots/showcase_settings.jpg"><img src="docs/screenshots/showcase_settings.jpg" alt="🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی" width="230"></a></td>
-<td align="center"><strong>💎 بخش کانفیگ‌های اختصاصی VIP</strong><br><sub>بخش اختصاصی سفارش کانفیگ تک‌کاربره پرسرعت مخصوص گیمینگ، ترید و استریم بدون قطعی.</sub><br><br><a href="docs/screenshots/showcase_vip.jpg"><img src="docs/screenshots/showcase_vip.jpg" alt="💎 بخش کانفیگ‌های اختصاصی VIP" width="230"></a></td>
+<td align="center"><strong>🛡️ ابزارهای ضد فیلتر و پروتکل‌ها</strong><br><sub>پشتیبانی کامل از Cloudflare WARP، تونل دولایه WARP-in-WARP، پل Tor و Psiphon و هسته v26.</sub><br><br><a href="docs/screenshots/showcase_protocols.jpg"><img src="docs/screenshots/showcase_protocols.jpg" alt="🛡️ ابزارهای ضد فیلتر و پروتکل‌ها" width="230"></a></td>
+<td align="center"><strong>🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی</strong><br><sub>شخصی‌سازی ظاهر شیشه‌ای، تغییر زبان فارسی/انگلیسی، اعلان‌های ویژه دوره‌ای و انتخاب از ۱۱۸ تم رنگی.</sub><br><br><a href="docs/screenshots/showcase_settings.jpg"><img src="docs/screenshots/showcase_settings.jpg" alt="🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی" width="230"></a></td>
+</tr>
+<tr>
+<td align="center" colspan="2"><strong>💎 بخش کانفیگ‌های اختصاصی VIP و ارتباط مستقیم</strong><br><sub>بخش اختصاصی سفارش کانفیگ تک‌کاربره پرسرعت گیمینگ و ترید + ارتباط مستقیم با چنل، گپ و پشتیبانی معین ونوم و پمپ‌نت.</sub><br><br><a href="docs/screenshots/showcase_vip.jpg"><img src="docs/screenshots/showcase_vip.jpg" alt="💎 بخش کانفیگ‌های اختصاصی VIP" width="230"></a></td>
 </tr>
 </table>
 
@@ -115,33 +118,34 @@
 * **Cloudflare WARP & Warp-in-Warp**: اتصال به شبکه انحصاری کلودفلر و عبور دادن کانفیگ از داخل تانل امن کلودفلر جهت حفظ پایداری دائمی.
 * **تکنیک Fragment پیشرفته**: خرد کردن پکت‌های TLS و SNI در لایه انتقال به‌منظور جلوگیری از شناسایی و مسدودسازی توسط سیستم فیلترینگ.
 
-### ۳. سیستم اندازه‌گیری پینگ واقعی درون تونل (Real Delay Test)
-* برخلاف برنامه‌های معمولی که فقط پینگ ساختگی و ظاهری نشان می‌دهند، **POMP NET MOHAMMAD & MoeinVenom** زمان رفت و برگشت پکت‌ها (RTT) را **مستقیماً از داخل تانل فعال شبکه** و از طریق پروتکل‌های امن DoH (`1.1.1.1` و `8.8.8.8`) محاسبه می‌کند.
+### ۳. سیستم اندازه‌گیری پینگ خودکار هنگام ورود و درون تونل (Auto-Ping + Real Delay)
+* **تست پینگ خودکار به محض ورود یا بازگشت به اپ**: بدون نیاز به هیچ کلیک اضافه، هنگام ورود به اپلیکیشن پینگ سرور انتخاب‌شده و لیست سرورها به‌صورت روان در پس‌زمینه سنجیده می‌شود تا همیشه کم‌پینگ‌ترین مسیر را ببینید (بدون باگ و لگ).
+* برخلاف برنامه‌های معمولی که فقط پینگ ساختگی نشان می‌دهند، **POMP NET MOHAMMAD & MoeinVenom** زمان رفت و برگشت پکت‌ها (RTT) را **مستقیماً از داخل تونل فعال شبکه** و از طریق پروتکل‌های امن DoH (`1.1.1.1` و `8.8.8.8`) محاسبه می‌کند.
 * کادر صورتی بالای کوکپیت اصلی وضعیت زنده تاخیر (Ping) را با رنگ‌های پویا (سبز: زیر ۱۵۰ میلی‌ثانیه، زرد: متوسط، بنفش: اتصال معمولی) نمایش می‌دهد.
 
-### ۴. سیستم تشخیص خودکار کشور و پرچم سرورها (Real GeoIP)
+### ۴. سیستم تشخیص خودکار کشور و اعلان‌های ویژه دوره‌ای گوشی (Smart Notifications + GeoIP)
 * به محض وارد شدن یا به‌روزرسانی کانفیگ‌ها، سیستم اختصاصی GeoIP موقعیت جغرافیایی و آی‌پی خروجی سرور را شناسایی کرده و پرچم رسمی کشور (🇩🇪 آلمان، 🇫🇷 فرانسه، 🇵🇱 لهستان، 🇫🇮 فنلاند، 🇺🇸 آمریکا، 🇳🇱 هلند، 🇬🇧 انگلستان و...) را به همراه نام فارسی نمایش می‌دهد.
-* برای جلوگیری از هرگونه هنگ یا کندی رابط کاربری، نتایج در کش امن محلی برنامه ذخیره می‌شوند.
+* **اعلان‌های ویژه دوره‌ای روی صفحه اعلان گوشی**: هر چند دقیقه یک‌بار اعلان‌های اختصاصی با پیام‌های ویژه درباره مجموعه **معین ونوم (MoeinVenom)**، مهندسی **آقا محمد**، سرورهای اختصاصی تانل ۱ و وضعیت بهترین پینگ لحظه‌ای به همراه دکمه اتصال سریع ارسال می‌شوند.
 
-### ۵. اشتراک‌های چهارگانه اختصاصی پمپ‌نت و MoeinVenom (Pinned & Locked)
-برنامه به‌صورت پیش‌فرض مجهز به ۴ پکیج اشتراک محافظت‌شده و قفل‌شده است و در صفحه کانفیگ‌ها و اشتراک‌ها با ترتیب ثابت پین شده‌اند:
+### ۵. اشتراک‌های چهارگانه اختصاصی پمپ‌نت و MoeinVenom (پین‌شده اول و قفل)
+برنامه به‌صورت پیش‌فرض مجهز به ۴ پکیج اشتراک محافظت‌شده و قفل‌شده است و **سرور اختصاصی تانل ۱ MoeinVenom** در صدر لیست سرورها، اشتراک‌ها و تب‌های فیلتر پین شده است:
 * **💎 اشتراک تانل ۱ MoeinVenom (پین اول • قفل و محافظت‌شده)**: سرورهای اختصاصی اهدایی و قدرتمند تیم **MoeinVenom** که به‌صورت پیش‌فرض پین شده، قفل است و به‌صورت زنده از سرور به‌روزرسانی می‌شود.
 * **لینک اشتراک ۱ (پکیج اصلی • مستقیم و Reality)**: سرورهای پرسرعت با پروتکل‌های VLESS Reality و Shadowsocks برای بیشترین سرعت دانلود و پینگ گیمینگ.
 * **لینک اشتراک ۲ (پکیج کلودفلر خام • Raw)**: سرورهای مقاوم در برابر اختلالات اینترنت بین‌الملل.
 * **لینک اشتراک ۳ (پکیج فرگمنت پیشرفته • Anti-DPI)**: کانفیگ‌های خردکننده پکت با فرمت اختصاصی JSON برای گذر از سخت‌ترین محدودیت‌ها.
 * **حفاظت کامل از دامنه‌ها**: جهت امنیت و پایداری سرورها، آدرس دامنه‌ها و لینک‌های اصلی مخفی و قفل شده‌اند تا توسط افراد ناشناس شناسایی یا مسدود نشوند.
 
-### ۶. پنل واقعی آمار اختصاصی مالک (Owner Telemetry — محافظت‌شده با PIN)
-* در منوی پایین کنار تب **اشتراک‌ها**، بخش اختصاصی **آمار مالک** قرار دارد که با رمز اختصاصی مالک قفل شده است.
-* نمایش **داده‌های ۱۰۰٪ واقعی** بدون هیچ آمار ساختگی: تعداد واقعی دانلودهای هر نسخه از GitHub Releases API، تعداد ستاره‌ها و فورک‌های مخزن، ترافیک واقعی مصرفی Xray در سطح دستگاه و به تفکیک هر کشور، سهمیه پنل (`Subscription-Userinfo`)، تعداد سرورهای سالم/پینگ و آیدی تلگرام ثبت‌شده مالک/کاربر.
+### ۶. پنل واقعی آمار اختصاصی مالک و پایش کاربران جهان (Owner Telemetry — با PIN)
+* در نوار پایین یکدست و شیشه‌ای کنار تب **اشتراک‌ها**، بخش اختصاصی **آمار مالک** قرار دارد که با رمز اختصاصی مالک قفل شده است.
+* نمایش **داده‌های ۱۰۰٪ واقعی**: دستگاه‌های نصب‌شده و **کاربران آنلاین/آفلاین در جهان** به همراه **آیدی تلگرام، مدل گوشی و اندروید، کشور/شهر/ISP و IP، کانفیگ فعال و میزان گیگابایت مصرفی** + جستجو و فیلتر آنلاین/آفلاین + تعداد دانلودهای GitHub Releases، ستاره‌ها/فورک‌ها و مصرف هر کشور.
 
 ### ۷. امنیت، قفل برنامه و حریم خصوصی ۱۰۰٪ محلی
 * **پایگاه داده داخلی Room**: تمام کانفیگ‌ها، لاگ‌ها و سوابق شما صرفاً روی حافظه خصوصی خود گوشی ذخیره می‌شوند و هیچ دیتایی به هیچ سرور خارجی فرستاده نمی‌شود.
 * **سیستم قفل بیومتریک و پین‌کد**: مجهز به قفل رمزنگاری‌شده (`SHA-256` با کلید تصادفی Salt) به همراه پشتیبانی از سنسور اثرانگشت و اسکن چهره گوشی.
 * **پاک‌سازی دامنه‌ها و آی‌پی‌ها**: در تمام بخش‌های نمایشی، آدرس‌های حساس سرور به صورت ماسک‌شده (`***.domain.ir`) نشان داده می‌شوند.
 
-### ۸. رابط کاربری شیشه‌ای Apple Liquid Glass با ۱۱۸ تم
-* طراحی مدرن Material Design 3 با پس‌زمینه کریستالی، دکمه مرکزی نئونی درخشان با قابلیت تنظیم اندازه (0.85x تا 1.24x).
+### ۸. رابط کاربری یکدست Apple Liquid Glass با ۱۱۸ تم
+* نوار پایین یکدست و ساده همرنگ پنل آمار مالک در تمامی دکمه‌ها، پس‌زمینه کریستالی و دکمه مرکزی نئونی درخشان با قابلیت تنظیم اندازه (0.85x تا 1.24x).
 * مجهز به **۱۱۸ تم رنگی اختصاصی** (دارک متالیک، بلک OLED، نئون سایبرپانک، زمردی، یاقوتی، آمتیست و تم‌های گرادینت خاص).
 * فونت زیبای **وزیرمتن (Vazirmatn)** و چیدمان استاندارد و چشم‌نواز راست‌به‌چپ (RTL).
 * تلمتری و اکولایزر لحظه‌ای سرعت دانلود، سرعت آپلود و حجم ترافیک مصرفی.
@@ -156,10 +160,10 @@
 
 | نوع بسته نصبی | مشخصات و معماری پردازنده | لینک دریافت مستقیم |
 | :--- | :--- | :---: |
-| 🌍 **نسخه همه‌کاره (All-Android)** | دارای هر ۴ پردازنده (`32-bit + 64-bit`) • اندروید ۷ تا ۱۶ • بدون لگ | [📥 دانلود مستقیم از GoFile](https://gofile.io/d/bGzLkVAr) |
-| ⚡ **نسخه سبک (arm64-v8a)** | مخصوص گوشی‌های مدرن ۶۴ بیتی • سبک‌تر و فوق‌سریع | [📥 دانلود مستقیم از گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-arm64.apk) |
-| 📱 **نسخه ۳۲ بیتی (armeabi-v7a)** | مخصوص گوشی‌های قدیمی‌تر اندروید با رم کمتر | [📥 دانلود از گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-armv7.apk) |
-| 🌐 **سایت رسمی گیت‌هاب** | پرتال وب اختصاصی با استایل دارک شیشه‌ای | [🪐 ورود به GitHub Pages](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/) |
+| 🌍 **نسخه همه‌کاره (All-Android)** | دارای هر ۴ پردازنده (`32-bit + 64-bit`) • اندروید ۷ تا ۱۶ • بدون لگ | [📥 GoFile همه‌کاره](https://gofile.io/d/3lgd0QqD) • [🐙 گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk) |
+| ⚡ **نسخه سبک (arm64-v8a)** | مخصوص گوشی‌های مدرن ۶۴ بیتی • سبک‌تر و فوق‌سریع | [📥 GoFile آرم۶۴](https://gofile.io/d/8JvcVWo1) • [🐙 گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-arm64.apk) |
+| 📱 **نسخه ۳۲ بیتی (armeabi-v7a)** | مخصوص گوشی‌های قدیمی‌تر اندروید با رم کمتر | [📥 GoFile آرم۷](https://gofile.io/d/JM6G418g) • [🐙 گیت‌هاب](https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-armv7.apk) |
+| 🌐 **سایت رسمی گیت‌هاب** | پرتال وب اختصاصی با استایل دارک شیشه‌ای و تمام لینک‌ها | [🪐 ورود به GitHub Pages](https://uxurx7rh7e7xr73uue73e8.github.io/-Pomp-Net-vpn-V2rayng-/) |
 
 ---
 

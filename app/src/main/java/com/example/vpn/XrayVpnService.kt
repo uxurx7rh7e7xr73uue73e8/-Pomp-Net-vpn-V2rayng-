@@ -937,6 +937,16 @@ open class XrayVpnService : VpnService() {
             activeServerName = null,
             stats = VpnStats()
         )
+        com.example.core.OwnerTelemetryManager.recordHeartbeat(
+            context = applicationContext,
+            isOnline = false,
+            activeConfig = null,
+            exitIp = null,
+            countryIso = null,
+            countryName = null,
+            city = null,
+            isp = null
+        )
 
         if (!userInitiated && currentStatus == VpnStatus.CONNECTED && !priorServerName.isNullOrBlank()) {
             if (autoReconnectOnDrop && reconnectAttempts < 2 &&
