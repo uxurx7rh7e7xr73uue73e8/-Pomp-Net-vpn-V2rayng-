@@ -751,7 +751,7 @@ open class XrayVpnService : VpnService() {
     private fun establishVirtualTun(server: ServerConfig, settings: VpnRoutingSettings): ParcelFileDescriptor? {
         val effectiveMtu = settings.vpnMtu.coerceIn(1200, 9000)
         val builder = Builder()
-            .setSession("POMP NET MOHAMMAD & MoeinVenom - ${server.name}")
+            .setSession("MoeinVenom & Pompnet - ${server.name}")
             .setMtu(effectiveMtu)
             .addAddress(TUN_IPV4, 30)
             .addRoute("0.0.0.0", 0)
@@ -1033,9 +1033,9 @@ open class XrayVpnService : VpnService() {
         val serverTitleName = state.activeServerName ?: stats.activeServerName
         val title = if (connectedState && serverTitleName.isNotBlank()) {
             val formatted = NetworkDiagnosticsUtil.formatServerNameWithFlag(serverTitleName, stats.activeAddress)
-            "POMP NET • $formatted"
+            "MoeinVenom & Pompnet • $formatted"
         } else {
-            "POMP NET MOHAMMAD & MoeinVenom"
+            "MoeinVenom & Pompnet"
         }
 
         val builder = NotificationCompat.Builder(this, PompApplication.VPN_NOTIFICATION_CHANNEL_ID)

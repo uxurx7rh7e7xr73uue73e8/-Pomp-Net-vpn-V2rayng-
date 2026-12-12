@@ -177,7 +177,7 @@ class WarpiV2FeaturesTest {
             intervalHours = 6,
             isTest = false
         )
-        assertTrue(title.contains("POMP NET"))
+        assertTrue(title.contains("MoeinVenom & Pompnet"))
         assertTrue(shortMsg.contains("98ms"))
         assertTrue(expanded.contains("8 سرور سالم"))
 

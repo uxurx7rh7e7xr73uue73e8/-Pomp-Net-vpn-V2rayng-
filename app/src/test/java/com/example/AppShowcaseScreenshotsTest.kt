@@ -95,6 +95,18 @@ class AppShowcaseScreenshotsTest {
             isSelected = true
         ),
         ServerConfig(
+            id = 11L,
+            name = "🇩🇪 آلمان • پمپ نت محمد اختصاصی VIP",
+            protocol = "VLESS",
+            server = "mohammad.pompnet.private",
+            port = 443,
+            transport = "tcp",
+            tlsSettings = "reality",
+            flow = "xtls-rprx-vision",
+            subscriptionId = 5L,
+            lastLatency = 91L
+        ),
+        ServerConfig(
             id = 1L,
             name = "🇩🇪 آلمان • VLESS Reality VIP",
             protocol = "VLESS",
@@ -173,6 +185,14 @@ class AppShowcaseScreenshotsTest {
             serverCount = 18
         ),
         Subscription(
+            id = 5L,
+            name = "پمپ نت محمد",
+            url = "https://mohammadpompnetpanel.paroond.ir:9443/sub/djMsNTAsMTc5NzA3Mjc0MA.Bwx50rM2AbOCagaXVf3-LGnK6bEjyxodMZquS7d4t9g",
+            lastUpdate = 1765350000000L,
+            autoUpdate = true,
+            serverCount = 15
+        ),
+        Subscription(
             id = 1L,
             name = "اختصاصی اپ ۱ • پکیج اصلی (لینک ۱)",
             url = "https://panel.sorcekade.ir:2096/sub22-ahbvoltnetvpnstan-namehode-sub/djMsMjM4NiwxNzk2ODE3MTA5._naaKC8COn8xmNziLKPDVeomZYGSno2i2uJitMh7Nz8",
@@ -203,6 +223,12 @@ class AppShowcaseScreenshotsTest {
             uploadBytes = 2_400_000_000L,
             downloadBytes = 24_600_000_000L,
             totalBytes = 200_000_000_000L,
+            expireEpochSeconds = 1800000000L
+        ),
+        5L to SubscriptionUsageInfo(
+            uploadBytes = 1_800_000_000L,
+            downloadBytes = 18_400_000_000L,
+            totalBytes = 150_000_000_000L,
             expireEpochSeconds = 1800000000L
         ),
         1L to SubscriptionUsageInfo(
@@ -328,7 +354,7 @@ class AppShowcaseScreenshotsTest {
                                             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                                             Column {
                                                 Text(
-                                                    text = "POMP NET MOHAMMAD & MoeinVenom",
+                                                    text = "MoeinVenom & Pompnet",
                                                     color = palette.textPrimary,
                                                     fontFamily = PompFonts.displayCyber,
                                                     fontSize = 10.sp,

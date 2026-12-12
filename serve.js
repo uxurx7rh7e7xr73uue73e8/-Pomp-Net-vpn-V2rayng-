@@ -681,7 +681,7 @@ const server = http.createServer(async (req, res) => {
         available: true,
         version: '4.0.0',
         versionCode: 4,
-        brand: 'POMP NET MOHAMMAD & MoeinVenom',
+        brand: 'MoeinVenom & Pompnet',
         filename: primary.filename,
         bytes: primary.bytes,
         megabytes: primary.megabytes,
@@ -891,5 +891,5 @@ server.keepAliveTimeout = 65000;
 server.headersTimeout = 66000;
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Mohammad V2RayNG Web Distribution Server running at http://0.0.0.0:${PORT}`);
+  console.log(`MoeinVenom & Pompnet Web Distribution Server running at http://0.0.0.0:${PORT}`);
 });

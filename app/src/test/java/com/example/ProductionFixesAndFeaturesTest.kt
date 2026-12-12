@@ -669,7 +669,7 @@ class ProductionFixesAndFeaturesTest {
     }
 
     @Test
-    fun `repository seeds all 4 exclusive subscriptions with Tunnel 1 MoeinVenom pinned first and locked`() = runBlocking {
+    fun `repository seeds all 5 exclusive subscriptions with Tunnel 1 MoeinVenom 1st and پمپ نت محمد 2nd locked`() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val db = AppDatabase.getDatabase(context)
         val repo = VpnRepository(db.serverDao(), db.subscriptionDao(), context)
@@ -678,32 +678,50 @@ class ProductionFixesAndFeaturesTest {
 
         val subs = db.subscriptionDao().getAllSubscriptions().first()
             .sortedBy { com.example.core.ExclusiveSubscriptions.displaySortPriority(it) }
-        assertEquals(4, subs.size)
-        assertEquals("سرور اختصاصی تانل ۱ MoeinVenom", subs.first().name)
+        assertEquals(5, subs.size)
+        assertEquals("سرور اختصاصی تانل ۱ MoeinVenom", subs[0].name)
+        assertEquals("پمپ نت محمد", subs[1].name)
+        assertTrue(subs[1].autoUpdate)
         subs.forEach { sub ->
             assertTrue(com.example.core.ExclusiveSubscriptions.isProtectedSubscription(sub))
-            assertTrue(sub.name.startsWith("اختصاصی اپ") || sub.name.contains("تانل ۱ MoeinVenom"))
+            assertTrue(
+                sub.name.startsWith("اختصاصی اپ") ||
+                    sub.name.contains("تانل ۱ MoeinVenom") ||
+                    sub.name == "پمپ نت محمد"
+            )
             assertFalse(
                 "Protected sub name must not contain external domain",
-                sub.name.contains("sorcekade", true) || sub.name.contains("workers.dev", true) || sub.name.contains("speedur", true)
+                sub.name.contains("sorcekade", true) ||
+                    sub.name.contains("workers.dev", true) ||
+                    sub.name.contains("speedur", true) ||
+                    sub.name.contains("paroond", true)
             )
         }
 
         val servers = db.serverDao().getAllServersSnapshot()
-        assertTrue("Exclusive subs should seed at least 43 fallback servers", servers.size >= 43)
+        assertTrue("Exclusive subs should seed at least 50 fallback servers", servers.size >= 50)
         servers.forEach { srv ->
-            assertTrue(srv.name.contains("اختصاصی اپ") || srv.name.contains("تانل ۱ MoeinVenom"))
+            assertTrue(
+                srv.name.contains("اختصاصی اپ") ||
+                    srv.name.contains("تانل ۱ MoeinVenom") ||
+                    srv.name.contains("پمپ نت محمد")
+            )
             assertFalse(
                 "Sanitized name must not leak domains",
-                srv.name.contains("abol", true) || srv.name.contains("workers.dev", true) || srv.name.contains("speedur", true)
+                srv.name.contains("abol", true) ||
+                    srv.name.contains("workers.dev", true) ||
+                    srv.name.contains("speedur", true) ||
+                    srv.name.contains("paroond", true)
             )
         }
 
-        // Verify delete, edit, duplicate are blocked on protected items including Tunnel 1
-        val tunnel1Sub = subs.first()
+        // Verify delete, edit, duplicate are blocked on protected items including Tunnel 1 & پمپ نت محمد
+        val tunnel1Sub = subs[0]
+        val pompMohammadSub = subs[1]
         val firstServer = servers.first()
         repo.deleteSubscription(tunnel1Sub, deleteServers = true)
-        assertEquals(4, db.subscriptionDao().getAllSubscriptions().first().size)
+        repo.deleteSubscription(pompMohammadSub, deleteServers = true)
+        assertEquals(5, db.subscriptionDao().getAllSubscriptions().first().size)
 
         val beforeMutationCount = servers.size
         repo.deleteServer(firstServer)
@@ -784,10 +802,18 @@ class ProductionFixesAndFeaturesTest {
         assertEquals("🇫🇷 سرور اختصاصی تانل ۱ MoeinVenom • سرور ۱", sanitizedTunnel[0].name)
         assertTrue(com.example.core.ExclusiveSubscriptions.isProtectedDisplayName(sanitizedTunnel[0].name, 4))
 
+        val sanitizedPompMohammad = com.example.core.ExclusiveSubscriptions.sanitizeProtectedServers(
+            5,
+            listOf(plainVlessWs)
+        )
+        assertEquals("🇫🇷 پمپ نت محمد • سرور ۱", sanitizedPompMohammad[0].name)
+        assertTrue(com.example.core.ExclusiveSubscriptions.isProtectedDisplayName(sanitizedPompMohammad[0].name, 5))
+
         assertEquals("تانل ۱ MoeinVenom", com.example.core.ExclusiveSubscriptions.SPECS[0].linkBadgeFa)
-        assertEquals("لینک اشتراک ۱", com.example.core.ExclusiveSubscriptions.SPECS[1].linkBadgeFa)
-        assertEquals("لینک اشتراک ۲", com.example.core.ExclusiveSubscriptions.SPECS[2].linkBadgeFa)
-        assertEquals("لینک اشتراک ۳", com.example.core.ExclusiveSubscriptions.SPECS[3].linkBadgeFa)
+        assertEquals("پمپ نت محمد", com.example.core.ExclusiveSubscriptions.SPECS[1].linkBadgeFa)
+        assertEquals("لینک اشتراک ۱", com.example.core.ExclusiveSubscriptions.SPECS[2].linkBadgeFa)
+        assertEquals("لینک اشتراک ۲", com.example.core.ExclusiveSubscriptions.SPECS[3].linkBadgeFa)
+        assertEquals("لینک اشتراک ۳", com.example.core.ExclusiveSubscriptions.SPECS[4].linkBadgeFa)
     }
 
     @Test

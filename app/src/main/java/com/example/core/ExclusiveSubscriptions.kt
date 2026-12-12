@@ -39,6 +39,15 @@ object ExclusiveSubscriptions {
             url = "https://www.speedur.org:2096/sub/djMsMTg3NjM1NiwxNzk3MDExNjYx.6ZG7t_vnO-y8uQgu9Jx9dBwTYFD69W9A8RfNV4pYZwo"
         ),
         SubSpec(
+            index = 5,
+            exclusiveName = "پمپ نت محمد",
+            shortTabName = "پمپ نت محمد",
+            linkBadgeFa = "پمپ نت محمد",
+            linkRoleFa = "اشتراک اختصاصی پمپ نت محمد • قفل و خودکار",
+            maskedUrlDisplay = "🔒 اشتراک اختصاصی پمپ نت محمد (مخفی و محافظت‌شده)",
+            url = "https://mohammadpompnetpanel.paroond.ir:9443/sub/djMsNTAsMTc5NzA3Mjc0MA.Bwx50rM2AbOCagaXVf3-LGnK6bEjyxodMZquS7d4t9g"
+        ),
+        SubSpec(
             index = 1,
             exclusiveName = "اختصاصی اپ ۱ • پکیج اصلی (لینک ۱)",
             shortTabName = "لینک ۱ • پکیج اصلی",
@@ -93,10 +102,11 @@ object ExclusiveSubscriptions {
     fun displaySortPriority(sub: Subscription?): Int {
         return when (findSpecForSubscription(sub)?.index) {
             4 -> 0
-            1 -> 1
-            2 -> 2
-            3 -> 3
-            else -> 4
+            5 -> 1
+            1 -> 2
+            2 -> 3
+            3 -> 4
+            else -> 5
         }
     }
 
@@ -106,6 +116,7 @@ object ExclusiveSubscriptions {
         val lower = clean.lowercase(Locale.ROOT)
         return when {
             lower.contains("speedur.org") || lower.contains("djmsmtg3mzm1ni") -> SPECS.first { it.index == 4 }
+            lower.contains("mohammadpompnetpanel.paroond.ir") || lower.contains("djmsntaxnzk3mdcynzq") -> SPECS.first { it.index == 5 }
             lower.contains("sorcekade.ir") && lower.contains("ahbvoltnet") -> SPECS.first { it.index == 1 }
             lower.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") && lower.contains("/sub/fragment") -> SPECS.first { it.index == 3 }
             lower.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") -> SPECS.first { it.index == 2 }
@@ -130,6 +141,8 @@ object ExclusiveSubscriptions {
         return findSpecByUrl(url) != null ||
             clean.contains("speedur.org") ||
             clean.contains("djmsmtg3mzm1ni") ||
+            clean.contains("mohammadpompnetpanel.paroond.ir") ||
+            clean.contains("djmsntaxnzk3mdcynzq") ||
             clean.contains("sorcekade.ir") ||
             clean.contains("mohammadamir.mohammadimohammad9990-7d50.workers.dev") ||
             clean.contains("workers.dev/5c79006e9c1e") ||
@@ -158,10 +171,10 @@ object ExclusiveSubscriptions {
     }
 
     fun isProtectedDisplayName(name: String, subIndex: Int): Boolean {
-        val expectedPrefix = if (subIndex == 4) {
-            "سرور اختصاصی تانل ۱ MoeinVenom • سرور "
-        } else {
-            "اختصاصی اپ ${toPersianDigits(subIndex)} • سرور "
+        val expectedPrefix = when (subIndex) {
+            4 -> "سرور اختصاصی تانل ۱ MoeinVenom • سرور "
+            5 -> "پمپ نت محمد • سرور "
+            else -> "اختصاصی اپ ${toPersianDigits(subIndex)} • سرور "
         }
         return name.contains(expectedPrefix)
     }
@@ -171,6 +184,7 @@ object ExclusiveSubscriptions {
             1 -> "exclusive_sub1_fallback"
             2 -> "exclusive_sub2_fallback"
             3 -> "exclusive_sub3_fallback"
+            5 -> "exclusive_sub5_fallback"
             else -> return null
         }
         return runCatching {
@@ -203,10 +217,10 @@ object ExclusiveSubscriptions {
         val subNumFa = toPersianDigits(subIndex)
         return rawServers.mapIndexed { idx, srv ->
             val flag = extractSafeFlagEmoji(srv)
-            val safeName = if (subIndex == 4) {
-                "$flag سرور اختصاصی تانل ۱ MoeinVenom • سرور ${toPersianDigits(idx + 1)}"
-            } else {
-                "$flag اختصاصی اپ $subNumFa • سرور ${toPersianDigits(idx + 1)}"
+            val safeName = when (subIndex) {
+                4 -> "$flag سرور اختصاصی تانل ۱ MoeinVenom • سرور ${toPersianDigits(idx + 1)}"
+                5 -> "$flag پمپ نت محمد • سرور ${toPersianDigits(idx + 1)}"
+                else -> "$flag اختصاصی اپ $subNumFa • سرور ${toPersianDigits(idx + 1)}"
             }
             val safeWsHeaders = if (srv.protocol.equals("CUSTOM", true) && srv.wsHeaders.trim().startsWith("{")) {
                 runCatching {

@@ -397,7 +397,7 @@ fun SplashScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "POMP NET MOHAMMAD & MoeinVenom",
+                text = "MoeinVenom & Pompnet",
                 color = palette.textPrimary,
                 fontFamily = PompFonts.displayCyber,
                 fontSize = 15.5.sp,

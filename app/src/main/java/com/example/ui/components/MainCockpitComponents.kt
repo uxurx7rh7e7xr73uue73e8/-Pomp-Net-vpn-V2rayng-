@@ -572,7 +572,8 @@ fun FlankedSpeedTelemetryRow(
             shape = RoundedCornerShape(15.dp),
             borderColor = palette.primaryAccent,
             borderWidth = 1.3.dp,
-            frostAlpha = 0.97f
+            frostAlpha = 0.97f,
+            animatedShimmer = false
         ) {
             Column(
                 modifier = Modifier
@@ -642,7 +643,8 @@ fun FlankedSpeedTelemetryRow(
             shape = RoundedCornerShape(16.dp),
             borderColor = palette.secondaryAccent,
             borderWidth = 1.4.dp,
-            frostAlpha = 0.98f
+            frostAlpha = 0.97f,
+            animatedShimmer = false
         ) {
             Column(
                 modifier = Modifier
@@ -743,7 +745,8 @@ fun FlankedSpeedTelemetryRow(
             shape = RoundedCornerShape(15.dp),
             borderColor = palette.violetAccent,
             borderWidth = 1.3.dp,
-            frostAlpha = 0.97f
+            frostAlpha = 0.97f,
+            animatedShimmer = false
         ) {
             Column(
                 modifier = Modifier
@@ -1801,7 +1804,8 @@ private fun EqualizerMetricCard(
         shape = RoundedCornerShape(14.dp),
         borderColor = accent.copy(alpha = 0.72f),
         borderWidth = 1.1.dp,
-        frostAlpha = 0.97f
+        frostAlpha = 0.97f,
+        animatedShimmer = false
     ) {
         Column(
             modifier = Modifier
@@ -2294,17 +2298,17 @@ fun DynamicVpnStatusBadge(
         Brush.horizontalGradient(
             colors = listOf(
                 statusAccent.copy(alpha = if (palette.isLight) 0.16f else 0.24f),
-                palette.bgCardElevated.copy(alpha = 0.96f),
+                palette.bgCardElevated.copy(alpha = 0.94f),
                 statusSecondaryAccent.copy(alpha = if (palette.isLight) 0.14f else 0.20f)
             )
         )
     }
-    val badgeBorderBrush = remember(statusAccent, statusSecondaryAccent) {
+    val badgeBorderBrush = remember(statusAccent, statusSecondaryAccent, palette) {
         Brush.horizontalGradient(
             colors = listOf(
                 statusAccent.copy(alpha = 0.92f),
-                Color.White.copy(alpha = 0.45f),
-                statusSecondaryAccent.copy(alpha = 0.72f),
+                palette.violetAccent.copy(alpha = 0.65f),
+                statusSecondaryAccent.copy(alpha = 0.78f),
                 statusAccent.copy(alpha = 0.92f)
             )
         )
@@ -2451,8 +2455,8 @@ fun AutoSortStatusChip(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .background(palette.bgCardElevated.copy(alpha = 0.94f))
-            .border(1.dp, palette.secondaryAccent.copy(alpha = 0.55f), RoundedCornerShape(12.dp))
+            .background(palette.bgCard.copy(alpha = 0.96f))
+            .border(1.dp, palette.secondaryAccent.copy(alpha = 0.65f), RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 6.dp)
             .testTag("auto_sort_status_chip")
     ) {

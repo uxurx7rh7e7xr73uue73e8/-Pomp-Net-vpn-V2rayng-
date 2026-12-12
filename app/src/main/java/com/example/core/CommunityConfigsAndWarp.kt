@@ -684,7 +684,7 @@ object CommunityConfigsAndWarp {
                                             if (src.isTelegramChannel)
                                                 "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36"
                                             else
-                                                "v2rayNG/1.10.0 (POMP NET MOHAMMAD & MoeinVenom)"
+                                                "v2rayNG/1.10.0 (MoeinVenom & Pompnet)"
                                         )
                                         .build()
                                     val attemptResult = client.newCall(req).execute().use { resp ->

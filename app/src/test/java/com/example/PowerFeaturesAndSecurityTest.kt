@@ -299,7 +299,7 @@ class PowerFeaturesAndSecurityTest {
         }
 
         composeTestRule.onNodeWithTag("pomp_splash_screen").assertIsDisplayed()
-        composeTestRule.onNodeWithText("POMP NET MOHAMMAD & MoeinVenom").assertIsDisplayed()
+        composeTestRule.onNodeWithText("MoeinVenom & Pompnet").assertIsDisplayed()
         composeTestRule.onNodeWithText("PM").assertIsDisplayed()
         runCatching { composeTestRule.onNodeWithText("معرفی خالق برنامه : آقا محمد").performScrollTo() }
         composeTestRule.onNodeWithText("معرفی خالق برنامه : آقا محمد").assertIsDisplayed()

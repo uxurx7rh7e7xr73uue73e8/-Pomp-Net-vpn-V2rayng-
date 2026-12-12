@@ -59,12 +59,14 @@ fun GlassCard(
         null
     }
 
-    // High-density matte slate backing (minimal see-through glass haze)
+    // Classic heavy matte cosmic dark glass when frostAlpha >= 0.85f; crisp obsidian crystal tint only when caller explicitly requests < 0.85f
     val containerColor = remember(palette, isLight, frostAlpha) {
         if (isLight) {
-            palette.glassSurfaceTint.copy(alpha = (frostAlpha + 0.02f).coerceIn(0.94f, 0.99f))
-        } else {
+            palette.glassSurfaceTint.copy(alpha = frostAlpha.coerceIn(0.84f, 0.99f))
+        } else if (frostAlpha >= 0.85f) {
             palette.bgCard.copy(alpha = frostAlpha.coerceIn(0.92f, 0.98f))
+        } else {
+            palette.bgDark.copy(alpha = frostAlpha.coerceIn(0.18f, 0.82f))
         }
     }
 
@@ -88,21 +90,28 @@ fun GlassCard(
         }
     }
 
-    val matteSurfaceBrush = remember(palette, isLight) {
+    val matteSurfaceBrush = remember(palette, isLight, frostAlpha) {
         if (isLight) {
             Brush.verticalGradient(
                 colors = listOf(
-                    Color.White.copy(alpha = 0.97f),
-                    palette.glassFrostOverlay.copy(alpha = 0.65f),
-                    palette.bgCardElevated.copy(alpha = 0.78f)
+                    Color.White.copy(alpha = 0.96f),
+                    palette.glassFrostOverlay.copy(alpha = (0.34f * frostAlpha).coerceIn(0.16f, 0.55f)),
+                    palette.bgCardElevated.copy(alpha = 0.84f)
+                )
+            )
+        } else if (frostAlpha >= 0.85f) {
+            Brush.verticalGradient(
+                colors = listOf(
+                    palette.bgCardElevated.copy(alpha = 0.90f),
+                    palette.bgCard.copy(alpha = frostAlpha.coerceIn(0.94f, 0.98f)),
+                    palette.bgDark.copy(alpha = 0.98f)
                 )
             )
         } else {
             Brush.verticalGradient(
                 colors = listOf(
-                    palette.bgCardElevated.copy(alpha = 0.90f),
-                    palette.bgCard.copy(alpha = 0.97f),
-                    palette.bgDark.copy(alpha = 0.98f)
+                    palette.bgCard.copy(alpha = (frostAlpha * 0.85f).coerceIn(0.16f, 0.65f)),
+                    palette.bgDark.copy(alpha = (frostAlpha * 0.95f).coerceIn(0.22f, 0.78f))
                 )
             )
         }

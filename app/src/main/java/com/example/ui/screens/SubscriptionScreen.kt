@@ -802,8 +802,9 @@ fun SubscriptionCardItem(
     }
     val linkAccent = when (protectedSpec?.index) {
         4 -> Color(0xFFF59E0B)
+        5 -> palette.violetAccent
         1 -> palette.cyberGlow
-        2 -> palette.violetAccent
+        2 -> Color(0xFFA855F7)
         3 -> palette.accentSuccess
         else -> palette.primaryAccent
     }
@@ -842,9 +843,13 @@ fun SubscriptionCardItem(
                     ) {
                         if (protectedSpec != null) {
                             Text(
-                                text = if (protectedSpec.index == 4) "T1" else ExclusiveSubscriptions.toPersianDigits(protectedSpec.index),
+                                text = when (protectedSpec.index) {
+                                    4 -> "T1"
+                                    5 -> "PM"
+                                    else -> ExclusiveSubscriptions.toPersianDigits(protectedSpec.index)
+                                },
                                 color = linkAccent,
-                                fontSize = if (protectedSpec.index == 4) 13.sp else 16.sp,
+                                fontSize = if (protectedSpec.index == 4 || protectedSpec.index == 5) 13.sp else 16.sp,
                                 fontWeight = FontWeight.Black
                             )
                         } else {

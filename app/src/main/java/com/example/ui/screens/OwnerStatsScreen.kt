@@ -408,7 +408,7 @@ fun OwnerStatsScreen(
                             }
                             Column {
                                 Text(
-                                    text = "POMP NET MOHAMMAD & MoeinVenom",
+                                    text = "MoeinVenom & Pompnet",
                                     color = palette.textPrimary,
                                     fontSize = 12.5.sp,
                                     fontWeight = FontWeight.Black,

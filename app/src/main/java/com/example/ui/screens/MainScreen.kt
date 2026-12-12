@@ -421,7 +421,8 @@ fun MainScreen(
                 shape = RoundedCornerShape(14.dp),
                 borderColor = palette.secondaryAccent.copy(alpha = 0.72f),
                 borderWidth = 1.1.dp,
-                frostAlpha = 0.97f
+                frostAlpha = 0.97f,
+                animatedShimmer = false
             ) {
                 Row(
                     modifier = Modifier
@@ -1214,7 +1215,7 @@ private fun TopHeroCrestStage(
         // Clean Cosmic Purple & Neon Blue Crystal Dragon Artwork (zero baked-in UI / fake status bar)
         Image(
             painter = painterResource(id = R.drawable.img_pomp_purple_backdrop),
-            contentDescription = "POMP NET MOHAMMAD Crystal Dragon Crest",
+            contentDescription = "MoeinVenom & Pompnet Crystal Dragon Crest",
             contentScale = ContentScale.Crop,
             alignment = Alignment.Center,
             modifier = Modifier
@@ -1270,16 +1271,8 @@ private fun TopHeroCrestStage(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(
-                                    Brush.verticalGradient(
-                                        listOf(Color.White.copy(alpha = 0.14f), palette.bgCard.copy(alpha = 0.94f))
-                                    )
-                                )
-                                .border(
-                                    1.3.dp,
-                                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.50f), palette.violetAccent)),
-                                    CircleShape
-                                )
+                                .background(palette.bgCard.copy(alpha = 0.94f))
+                                .border(1.3.dp, palette.violetAccent.copy(alpha = 0.85f), CircleShape)
                                 .clickable { onOpenThemePicker() }
                                 .testTag("theme_quick_button")
                         ) {
@@ -1289,16 +1282,8 @@ private fun TopHeroCrestStage(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(
-                                    Brush.verticalGradient(
-                                        listOf(Color.White.copy(alpha = 0.12f), palette.bgCard.copy(alpha = 0.94f))
-                                    )
-                                )
-                                .border(
-                                    1.1.dp,
-                                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.42f), palette.secondaryAccent.copy(alpha = 0.85f))),
-                                    RoundedCornerShape(10.dp)
-                                )
+                                .background(palette.bgCard.copy(alpha = 0.94f))
+                                .border(1.1.dp, palette.secondaryAccent.copy(alpha = 0.85f), RoundedCornerShape(10.dp))
                                 .clickable { onToggleLanguage() }
                                 .padding(horizontal = 8.dp, vertical = 5.dp)
                                 .testTag("language_toggle_button")
@@ -1323,14 +1308,10 @@ private fun TopHeroCrestStage(
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                         modifier = Modifier
                             .clip(RoundedCornerShape(16.dp))
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(Color.White.copy(alpha = 0.12f), palette.bgCard.copy(alpha = 0.95f))
-                                )
-                            )
+                            .background(palette.bgCard.copy(alpha = 0.95f))
                             .border(
                                 1.2.dp,
-                                Brush.horizontalGradient(listOf(engineAccent, Color.White.copy(alpha = 0.42f), engineAccent)),
+                                Brush.horizontalGradient(listOf(engineAccent, palette.secondaryAccent, engineAccent)),
                                 RoundedCornerShape(16.dp)
                             )
                             .clickable { onOpenLogs() }
@@ -1345,13 +1326,13 @@ private fun TopHeroCrestStage(
                         )
                         Text(
                             text = when {
-                                isConnected && pingMs > 0L -> if (isEn) "POMP NET CORE • ${activeProtocol ?: "TUN"} • ${pingMs}ms" else "هسته اپ پمپ‌نت • ${activeProtocol ?: "TUN"} • ${pingMs}ms"
-                                isConnected -> if (isEn) "POMP NET CORE • ${activeProtocol ?: "LIVE"}" else "هسته اپ پمپ‌نت • متصل (${activeProtocol ?: "LIVE"})"
-                                isConnecting -> if (isEn) "POMP NET v${com.example.BuildConfig.VERSION_NAME} • CONNECTING…" else "پمپ‌نت v${com.example.BuildConfig.VERSION_NAME} • اتصال واقعی…"
-                                else -> if (isEn) "POMP NET v${com.example.BuildConfig.VERSION_NAME} • REAL CORE" else "پمپ‌نت نسخه ${com.example.BuildConfig.VERSION_NAME} • آماده"
+                                isConnected && pingMs > 0L -> if (isEn) "MOEINVENOM & POMPNET • ${activeProtocol ?: "TUN"} • ${pingMs}ms" else "هسته پمپ‌نت • ${activeProtocol ?: "TUN"} • ${pingMs}ms"
+                                isConnected -> if (isEn) "MOEINVENOM & POMPNET • ${activeProtocol ?: "LIVE"}" else "هسته پمپ‌نت • متصل (${activeProtocol ?: "LIVE"})"
+                                isConnecting -> if (isEn) "MOEINVENOM & POMPNET v${com.example.BuildConfig.VERSION_NAME} • …" else "MoeinVenom & Pompnet • در حال اتصال…"
+                                else -> if (isEn) "MOEINVENOM & POMPNET v${com.example.BuildConfig.VERSION_NAME}" else "MoeinVenom & Pompnet • v${com.example.BuildConfig.VERSION_NAME}"
                             },
                             color = palette.textPrimary,
-                            fontSize = 8.4.sp,
+                            fontSize = 8.0.sp,
                             fontWeight = FontWeight.Black,
                             maxLines = 1
                         )
@@ -1371,16 +1352,8 @@ private fun TopHeroCrestStage(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(
-                                    Brush.verticalGradient(
-                                        listOf(Color.White.copy(alpha = 0.14f), palette.bgCard.copy(alpha = 0.94f))
-                                    )
-                                )
-                                .border(
-                                    1.3.dp,
-                                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.50f), palette.secondaryAccent)),
-                                    CircleShape
-                                )
+                                .background(palette.bgCard.copy(alpha = 0.94f))
+                                .border(1.3.dp, palette.secondaryAccent.copy(alpha = 0.85f), CircleShape)
                                 .clickable { onNavigateToSettings() }
                                 .testTag("main_settings_corner_button")
                         ) {
@@ -1397,7 +1370,7 @@ private fun TopHeroCrestStage(
                         .align(Alignment.BottomStart)
                         .padding(start = 7.dp, bottom = 6.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(palette.bgCard.copy(alpha = 0.96f))
+                        .background(palette.bgCard.copy(alpha = 0.92f))
                         .border(1.1.dp, palette.secondaryAccent.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
                         .padding(horizontal = 4.dp, vertical = 5.dp)
                 ) {
@@ -1408,15 +1381,15 @@ private fun TopHeroCrestStage(
                     HeroRailIcon(Icons.AutoMirrored.Filled.Send, "Telegram", palette.primaryGlow, onOpenTelegram)
                 }
 
-                // Right Beveled Crest Card ("Mohammad V2Ray ✓", opaque obsidian so crisp & clickable for About)
+                // Right Beveled Crest Card ("Mohammad V2Ray ✓")
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(end = 9.dp, bottom = 14.dp)
                         .clip(RoundedCornerShape(14.dp))
-                        .background(palette.bgCard)
-                        .border(1.4.dp, palette.violetAccent, RoundedCornerShape(14.dp))
+                        .background(palette.bgCard.copy(alpha = 0.92f))
+                        .border(1.4.dp, palette.violetAccent.copy(alpha = 0.85f), RoundedCornerShape(14.dp))
                         .clickable { onOpenAbout() }
                         .padding(horizontal = 11.dp, vertical = 7.dp)
                 ) {
@@ -1523,7 +1496,8 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
         shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp, topStart = 8.dp, topEnd = 8.dp),
         borderColor = Color.Transparent,
         borderWidth = 0.dp,
-        frostAlpha = 0.98f
+        frostAlpha = 0.28f,
+        animatedShimmer = true
     ) {
         Box(
             modifier = Modifier
@@ -1532,10 +1506,10 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
                 .background(
                     Brush.horizontalGradient(
                         colors = listOf(
-                            palette.deepAccent.copy(alpha = 0.34f),
-                            palette.bgCard,
-                            palette.secondaryAccent.copy(alpha = 0.22f),
-                            palette.bgCard
+                            palette.deepAccent.copy(alpha = 0.26f),
+                            palette.bgCard.copy(alpha = 0.34f),
+                            palette.secondaryAccent.copy(alpha = 0.18f),
+                            palette.bgCard.copy(alpha = 0.34f)
                         )
                     )
                 )
@@ -1687,8 +1661,8 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
                                 .background(
                                     Brush.horizontalGradient(
                                         listOf(
-                                            Color(0xFF1A1033),
-                                            Color(0xFF28174D)
+                                            Color(0xFF1A1033).copy(alpha = 0.56f),
+                                            Color(0xFF28174D).copy(alpha = 0.56f)
                                         )
                                     )
                                 )
@@ -1736,8 +1710,8 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
                             .background(
                                 Brush.horizontalGradient(
                                     listOf(
-                                        Color(0xFF311056).copy(alpha = 0.90f),
-                                        Color(0xFF064E3B).copy(alpha = 0.78f)
+                                        Color(0xFF311056).copy(alpha = 0.48f),
+                                        Color(0xFF064E3B).copy(alpha = 0.42f)
                                     )
                                 )
                             )
@@ -1770,7 +1744,7 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
 
                 Spacer(modifier = Modifier.width(6.dp))
 
-                // Kinetic Holographic Royal "POMP CORE" Crest Seal
+                // Kinetic Holographic Royal "POMP CORE" Crest Seal (Original Cosmic Colors + Glass)
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
@@ -1782,7 +1756,7 @@ private fun TopAnimatedSignatureGlassBanner(isEn: Boolean) {
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .background(palette.bgDark.copy(alpha = 0.82f))
+                            .background(palette.bgDark.copy(alpha = 0.48f))
                             .padding(horizontal = 9.dp, vertical = 5.dp)
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {

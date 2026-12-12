@@ -111,7 +111,7 @@ class VpnRepository(
                         if (parsed.isNotEmpty()) {
                             val sanitized = ExclusiveSubscriptions.sanitizeProtectedServers(spec.index, parsed)
                             serverDao.insertServers(sanitized)
-                            subscriptionDao.updateStats(subId, System.currentTimeMillis(), sanitized.size)
+                            subscriptionDao.updateStats(subId, sub?.lastUpdate ?: 0L, sanitized.size)
                         }
                     } else {
                         repoScope.launch {
@@ -445,7 +445,7 @@ class VpnRepository(
         try {
             val request = Request.Builder()
                 .url(sub.url)
-                .header("User-Agent", "v2rayNG/1.10.0 (POMP NET MOHAMMAD & MoeinVenom)")
+                .header("User-Agent", "v2rayNG/1.10.0 (MoeinVenom & Pompnet)")
                 .build()
 
             httpClient.newCall(request).execute().use { response ->

@@ -107,15 +107,15 @@ fun AnimatedPompNavBar(
 
     val barBrush = remember(palette, isLight) {
         if (isLight) {
-            Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.98f), palette.bgCardElevated.copy(alpha = 0.96f)))
+            Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.96f), palette.bgCardElevated.copy(alpha = 0.94f)))
         } else {
-            Brush.verticalGradient(listOf(palette.bgCard.copy(alpha = 0.98f), palette.bgDarkSurface.copy(alpha = 0.99f), palette.bgDark))
+            Brush.verticalGradient(listOf(palette.bgCard.copy(alpha = 0.96f), palette.bgDarkSurface.copy(alpha = 0.98f), palette.bgDark))
         }
     }
 
     val barBorderBrush = remember(palette) {
         Brush.horizontalGradient(
-            listOf(palette.borderSubtle.copy(alpha = 0.85f), palette.borderSubtle.copy(alpha = 0.65f))
+            listOf(palette.secondaryAccent.copy(alpha = 0.85f), palette.borderSubtle, palette.primaryAccent.copy(alpha = 0.75f))
         )
     }
 
@@ -205,7 +205,7 @@ private fun NavStandardTabButton(
         label = "scale_${item.testTag}"
     )
     val tintColor by animateColorAsState(
-        targetValue = if (isSelected) palette.textPrimary else palette.textSecondary,
+        targetValue = if (isSelected) palette.cyberGlow else palette.textSecondary,
         animationSpec = tween(180),
         label = "tint_${item.testTag}"
     )
@@ -221,13 +221,13 @@ private fun NavStandardTabButton(
             .then(
                 if (isSelected) {
                     Modifier
-                        .background(palette.textSecondary.copy(alpha = 0.14f))
-                        .border(1.dp, palette.textSecondary.copy(alpha = 0.36f), RoundedCornerShape(12.dp))
+                        .background(palette.secondaryAccent.copy(alpha = 0.22f))
+                        .border(1.dp, palette.primaryAccent.copy(alpha = 0.65f), RoundedCornerShape(12.dp))
                 } else Modifier
             )
             .clickable(
                 interactionSource = interactionSource,
-                indication = ripple(bounded = true, color = palette.textSecondary)
+                indication = ripple(bounded = true, color = palette.secondaryAccent)
             ) { onTabSelected(item.tab) }
             .padding(horizontal = 1.dp)
             .testTag(item.testTag)
@@ -272,7 +272,7 @@ private fun NavCenterMTabButton(
         label = "scale_${item.testTag}"
     )
     val tintColor by animateColorAsState(
-        targetValue = if (isSelected) palette.textPrimary else palette.textSecondary,
+        targetValue = if (isSelected) palette.cyberGlow else palette.textSecondary,
         animationSpec = tween(180),
         label = "tint_${item.testTag}"
     )
@@ -289,13 +289,13 @@ private fun NavCenterMTabButton(
             .then(
                 if (isSelected) {
                     Modifier
-                        .background(palette.textSecondary.copy(alpha = 0.14f))
-                        .border(1.dp, palette.textSecondary.copy(alpha = 0.36f), RoundedCornerShape(12.dp))
+                        .background(palette.secondaryAccent.copy(alpha = 0.22f))
+                        .border(1.dp, palette.primaryAccent.copy(alpha = 0.65f), RoundedCornerShape(12.dp))
                 } else Modifier
             )
             .clickable(
                 interactionSource = interactionSource,
-                indication = ripple(bounded = true, color = palette.textSecondary)
+                indication = ripple(bounded = true, color = palette.secondaryAccent)
             ) { onTabSelected(item.tab) }
             .padding(horizontal = 4.dp)
             .testTag(item.testTag)

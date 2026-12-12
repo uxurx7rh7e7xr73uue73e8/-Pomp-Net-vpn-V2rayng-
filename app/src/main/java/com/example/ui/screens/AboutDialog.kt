@@ -65,7 +65,7 @@ fun AboutDialog(onDismiss: () -> Unit) {
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "POMP NET MOHAMMAD & MoeinVenom",
+                    text = "MoeinVenom & Pompnet",
                     color = palette.textPrimary,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Black,
@@ -98,7 +98,7 @@ fun AboutDialog(onDismiss: () -> Unit) {
                         .padding(horizontal = 14.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = "🚀 ساخت و توسعه توسط تیم POMP NET MOHAMMAD • با سپاس ویژه از معین ونوم (سرورهای اختصاصی اپ متعلق به MoeinVenom است 💎)",
+                        text = "🚀 ساخت و توسعه توسط تیم پمپ‌نت (آقا محمد) • با سپاس ویژه از معین ونوم (سرورهای اختصاصی اپ متعلق به MoeinVenom است 💎)",
                         color = palette.textPrimary,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,

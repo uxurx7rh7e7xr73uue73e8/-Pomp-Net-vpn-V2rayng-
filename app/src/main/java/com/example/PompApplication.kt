@@ -90,7 +90,7 @@ class PompApplication : Application() {
         val pingText = if (bestPingMs > 0L) " • کمترین پینگ: ${bestPingMs}ms" else ""
         val notification = androidx.core.app.NotificationCompat.Builder(this, FREE_CONFIGS_NOTIFICATION_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_vpn_notification)
-            .setContentTitle("POMP NET MOHAMMAD & MoeinVenom • سرورهای جدید")
+            .setContentTitle("MoeinVenom & Pompnet • سرورهای جدید")
             .setContentText("$healthyCount سرور سالم و تست‌شده دریافت شد$pingText")
             .setStyle(
                 androidx.core.app.NotificationCompat.BigTextStyle()

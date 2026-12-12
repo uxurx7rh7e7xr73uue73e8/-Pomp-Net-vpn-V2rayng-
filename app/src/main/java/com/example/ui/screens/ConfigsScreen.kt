@@ -308,12 +308,16 @@ fun ConfigsScreen(
                 it.name.contains("تانل ۱", ignoreCase = true) ||
                 it.name.contains("Tunnel 1", ignoreCase = true)
         }
-        val remainingServers = sorted.filterNot {
-            protectedSubSpecById[it.subscriptionId]?.index == 4 ||
-                it.name.contains("تانل ۱", ignoreCase = true) ||
-                it.name.contains("Tunnel 1", ignoreCase = true)
+        val tunnel1IdSet = tunnel1Servers.map { it.id }.toSet()
+        val pompNetMohammadServers = sorted.filter {
+            it.id !in tunnel1IdSet && (
+                protectedSubSpecById[it.subscriptionId]?.index == 5 ||
+                    it.name.contains("پمپ نت محمد")
+                )
         }
-        tunnel1Servers + remainingServers
+        val pinnedIdSet = tunnel1IdSet + pompNetMohammadServers.map { it.id }
+        val remainingServers = sorted.filterNot { it.id in pinnedIdSet }
+        tunnel1Servers + pompNetMohammadServers + remainingServers
     }
 
     val detectedCountries = remember(servers, geoVersion) {
@@ -707,7 +711,7 @@ fun ConfigsScreen(
                                             android.util.Base64.NO_WRAP
                                         )
                                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                        clipboard.setPrimaryClip(ClipData.newPlainText("POMP NET Base64 Backup", b64))
+                                        clipboard.setPrimaryClip(ClipData.newPlainText("MoeinVenom & Pompnet Base64 Backup", b64))
                                         Toast.makeText(
                                             context,
                                             "پشتیبان Base64 (${exportable.size} کانفیگ) کپی شد ✓",
@@ -922,14 +926,20 @@ fun ConfigsScreen(
             }
             val groupTabs = buildList<Pair<Long?, String>> {
                 val tunnel1Sub = orderedSubs.firstOrNull { protectedSubSpecById[it.id]?.index == 4 }
+                val pompNetMohammadSub = orderedSubs.firstOrNull { protectedSubSpecById[it.id]?.index == 5 }
                 if (tunnel1Sub != null) {
                     val cnt = servers.count { it.subscriptionId == tunnel1Sub.id }
                     val tabTitle = "⭐ " + (protectedSubSpecById[tunnel1Sub.id]?.shortTabName ?: tunnel1Sub.name)
                     add(tunnel1Sub.id to "$tabTitle ($cnt)")
                 }
+                if (pompNetMohammadSub != null) {
+                    val cnt = servers.count { it.subscriptionId == pompNetMohammadSub.id }
+                    val tabTitle = "⭐ " + (protectedSubSpecById[pompNetMohammadSub.id]?.shortTabName ?: pompNetMohammadSub.name)
+                    add(pompNetMohammadSub.id to "$tabTitle ($cnt)")
+                }
                 add(null to "همه (${servers.size})")
                 add(-1L to "رایگان / دستی ($manualCount)")
-                orderedSubs.filter { it.id != tunnel1Sub?.id }.forEach { sub ->
+                orderedSubs.filter { it.id != tunnel1Sub?.id && it.id != pompNetMohammadSub?.id }.forEach { sub ->
                     val cnt = servers.count { it.subscriptionId == sub.id }
                     val tabTitle = protectedSubSpecById[sub.id]?.shortTabName ?: sub.name
                     add(sub.id to "$tabTitle ($cnt)")
@@ -1979,6 +1989,22 @@ fun ServerCardItem(
                         fontWeight = FontWeight.Black
                     )
                 }
+            } else if (protectedSpec?.index == 5 || server.name.contains("پمپ نت محمد")) {
+                Box(
+                    modifier = Modifier
+                        .padding(bottom = 5.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(Color(0xFF231146).copy(alpha = 0.90f))
+                        .border(0.8.dp, palette.violetAccent.copy(alpha = 0.78f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
+                ) {
+                    Text(
+                        text = "📌 پین‌شده دوم لیست • پمپ نت محمد (قفل و خودکار)",
+                        color = palette.violetAccent,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Black
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(6.dp))
@@ -2116,6 +2142,7 @@ fun ServerCardItem(
                             1 -> palette.cyberGlow
                             2 -> palette.violetAccent
                             3 -> palette.accentSuccess
+                            5 -> palette.violetAccent
                             else -> palette.cyberGlow
                         }
                         Row(

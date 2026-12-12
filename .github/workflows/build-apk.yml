@@ -142,10 +142,10 @@ jobs:
         run: |
           TAG="v4.0.${{ github.run_number }}"
           NOTES=$(cat <<'EOF'
-          ### 🚀 POMP NET MOHAMMAD & MoeinVenom v4.0.0 — Automated GitHub Release
+          ### 🚀 MoeinVenom & Pompnet v4.0.0 — Automated GitHub Release
           کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد • با تشکر از سرورهای اختصاصی **MoeinVenom**
 
-          - **ویژگی‌های نسخه ۴.۰.۰ (Build 4 Final):** نوار پایین یکدست همرنگ آمار مالک، **سرور اختصاصی تانل ۱ MoeinVenom** پین اول و قفل، **پنل آمار مالک با پایش کاربران در جهان و آیدی تلگرام**، **تست پینگ خودکار به محض ورود به اپ**، **اعلان‌های ویژه دوره‌ای از معین ونوم و آقا محمد** و لوگوی جدید **POMP NET MOHAMMAD & MoeinVenom**
+          - **ویژگی‌های نسخه ۴.۰.۰ (Build 4 Final):** نام رسمی جدید **MoeinVenom & Pompnet**، بازگشت کادرها و نوار پایین به **رنگ‌های تیره کلاسیک و مات قبلی** بدون سفیدشدگی (همراه با بنر شیشه‌ای شفاف اژدها)، **سرور اختصاصی تانل ۱ MoeinVenom** پین اول و قفل، **اشتراک اختصاصی «پمپ نت محمد» پین دوم و قفل با آپدیت خودکار**، **پنل آمار مالک با پایش کاربران در جهان** و **تست پینگ خودکار به محض ورود به اپ**
           - **`Mohammad-V2RayNG-All-Android.apk`** — نسخه همه‌کاره تمام گوشی‌ها (`armeabi-v7a` + `arm64-v8a` + `x86` + `x86_64`، امضای سه‌گانه v1+v2+v3 برای اندروید ۷ تا ۱۶)
           - **`Mohammad-V2RayNG-arm64.apk`** — ARM64-v8a (سبک و بهینه برای گوشی‌های جدید)
           - **`Mohammad-V2RayNG-armv7.apk`** — ARMv7 (مخصوص گوشی‌های ۳۲ بیتی)
@@ -160,7 +160,7 @@ jobs:
             AAB_ARG="release-assets/Mohammad-V2RayNG.aab"
           fi
           gh release create "$TAG" \
-            --title "POMP NET MOHAMMAD & MoeinVenom $TAG" \
+            --title "MoeinVenom & Pompnet $TAG" \
             --notes "$NOTES" \
             --latest \
             release-assets/Mohammad-V2RayNG-All-Android.apk \
@@ -201,7 +201,7 @@ jobs:
           cp -r /tmp/gh-site/* .
           touch .nojekyll
           git add -A
-          git commit -m "Deploy POMP NET MOHAMMAD & MoeinVenom v4.0.0 website to GitHub Pages [skip ci]" || true
+          git commit -m "Deploy MoeinVenom & Pompnet v4.0.0 website to GitHub Pages [skip ci]" || true
           git branch -M gh-pages
           git push -u origin gh-pages --force
 

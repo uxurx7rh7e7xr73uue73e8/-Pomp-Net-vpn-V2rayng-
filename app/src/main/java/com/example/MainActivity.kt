@@ -308,7 +308,7 @@ fun PompNetApp(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Column {
                                         Text(
-                                            text = "POMP NET MOHAMMAD & MoeinVenom",
+                                            text = "MoeinVenom & Pompnet",
                                             color = palette.textPrimary,
                                             fontFamily = PompFonts.displayCyber,
                                             fontSize = 10.sp,
