@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoeinVenom &amp; Pompnet v4.0.0 | دانلود رسمی و وب‌سایت اختصاصی گیت‌هاب</title>
+  <link rel="icon" type="image/png" href="./pomp-app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="./logo-web.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+  <style>
+    :root {
+      --obsidian: #05030B;
+      --glass-bg: rgba(12, 9, 28, 0.78);
+      --glass-border: rgba(182, 148, 255, 0.28);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
+      --neon-purple: #A855F7;
+      --neon-cyan: #22D3EE;
+      --neon-pink: #F472B6;
+      --neon-emerald: #34D399;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(168, 85, 247, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(244, 114, 182, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(5, 3, 11, 0.84) 0%, rgba(9, 6, 24, 0.72) 50%, rgba(5, 3, 11, 0.94) 100%),
+        url('./backdrop-web.jpg') center/cover fixed no-repeat #05030B;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px 42px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .glow-orb-1 {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(34, 211, 238, 0.14) 55%, transparent 74%);
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(85px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.18) 0%, rgba(168, 85, 247, 0.14) 60%, transparent 75%);
+      bottom: -100px;
+      right: 8%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #cyber-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      width: 100%;
+      background: linear-gradient(165deg, rgba(13, 10, 30, 0.88) 0%, rgba(7, 5, 18, 0.94) 100%);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.4px solid rgba(168, 85, 247, 0.42);
+      border-radius: 32px;
+      padding: 24px 20px;
+      box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.92),
+        0 0 48px rgba(168, 85, 247, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+
+    /* Executive Liquid Glass Signature Banner (Serene, Static & High-Craft — Zero Dizzy Scrolling) */
+    .top-dev-banner {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background:
+        linear-gradient(125deg, rgba(18, 12, 44, 0.88) 0%, rgba(10, 7, 26, 0.82) 55%, rgba(28, 12, 58, 0.78) 100%),
+        url('./banner-web.jpg') center/cover no-repeat;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.4px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(168, 85, 247, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .top-dev-banner .title {
+      position: relative;
+      z-index: 1;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .top-dev-banner .title-main {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: -0.1px;
+    }
+
+    .top-dev-banner .title-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+
+    .moein-badge {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.30), rgba(34, 211, 238, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      padding: 7px 13px;
+      border-radius: 15px;
+    }
+
+    .moein-badge .brand-sign {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, #FFFFFF, #67E8F9, #E9D5FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .moein-badge .ver-pill {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #34D399;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sticky Liquid Glass Navigation */
+    .animated-web-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(11, 7, 28, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68);
+    }
+
+    .animated-web-nav a {
+      flex: 1;
+      text-decoration: none;
+      color: #CBD5E1;
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 8px 4px;
+      border-radius: 12px;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .animated-web-nav a:hover,
+    .animated-web-nav a.active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #6366F1, #A855F7, #06B6D4);
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.40);
+    }
+
+    .animated-web-nav a.vip-pill {
+      color: #67E8F9;
+      border: 1px solid rgba(168, 85, 247, 0.50);
+    }
+
+    .animated-web-nav a.vip-pill:hover,
+    .animated-web-nav a.vip-pill.active {
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    /* Hero Crest */
+    .hero-crest-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .version-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(34, 211, 238, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6EE7B7;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(52, 211, 153, 0.16);
+    }
+
+    .logo-box {
+      width: 118px;
+      height: 118px;
+      margin: 0 auto 14px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #120C30, #05030C);
+      border: 1.8px solid rgba(168, 85, 247, 0.75);
+      box-shadow: 0 0 38px rgba(168, 85, 247, 0.42), 0 0 24px rgba(34, 211, 238, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6px;
+    }
+
+    .logo-ring {
+      position: absolute;
+      inset: -7px;
+      border-radius: 35px;
+      border: 1.6px dashed rgba(34, 211, 238, 0.55);
+      animation: spinRing 20s linear infinite;
+    }
+
+    @keyframes spinRing {
+      100% { transform: rotate(360deg); }
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #FFFFFF, #67E8F9, #C084FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      font-weight: 700;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .subtitle strong {
+      color: #67E8F9;
+    }
+
+    /* Quick v2 Highlight Pills */
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .q-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+    }
+
+    .q-pill.accent {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(168, 85, 247, 0.52);
+      color: #E9D5FF;
+    }
+
+    .q-pill.cyan {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: #A5F3FC;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: rgba(14, 11, 32, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.3px solid rgba(168, 85, 247, 0.34);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: right;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      scroll-margin-top: 72px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .card-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #67E8F9;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      white-space: nowrap;
+    }
+
+    /* Info Box */
+    .info-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: right;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #94A3B8;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .info-value {
+      color: #FFFFFF;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    /* v2 vs v1 Upgrade Table */
+    .v2-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .v2-box {
+      border-radius: 15px;
+      padding: 11px 12px;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .v2-box.old {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.20);
+      color: #94A3B8;
+    }
+
+    .v2-box.new {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.50);
+      color: #F1F5F9;
+    }
+
+    /* Buttons */
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #22D3EE 0%, #6366F1 50%, #A855F7 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 900;
+      padding: 15px 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(99, 102, 241, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(168, 85, 247, 0.50);
+    }
+
+    .download-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .sub-download-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .sub-btn:hover {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(34, 211, 238, 0.65);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 11px;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+
+    .feature-cell {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    /* Donation & VIP */
+    .donation-card {
+      background: linear-gradient(135deg, rgba(44, 15, 84, 0.84), rgba(14, 7, 32, 0.88));
+      border: 1.4px solid rgba(217, 70, 239, 0.55);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: right;
+      box-shadow: 0 10px 28px rgba(217, 70, 239, 0.18);
+    }
+
+    .card-number-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .card-digits {
+      direction: ltr;
+      font-size: 15px;
+      font-weight: 900;
+      color: #67E8F9;
+      letter-spacing: 1.2px;
+    }
+
+    .copy-card-btn {
+      background: linear-gradient(135deg, #22D3EE, #38BDF8);
+      color: #030712;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-item[open] {
+      background: rgba(168, 85, 247, 0.10);
+      border-color: rgba(168, 85, 247, 0.62);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #F1F5F9;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary .faq-chevron {
+      color: #67E8F9;
+      font-size: 13px;
+      font-weight: 900;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 10px 14px 12px;
+      font-size: 11.2px;
+      line-height: 1.85;
+      color: #CBD5E1;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .faq-answer strong {
+      color: #67E8F9;
+    }
+
+    /* Social & Support */
+    .social-section-title {
+      font-size: 12.5px;
+      color: #94A3B8;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: right;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .social-btn.gap {
+      background: rgba(34, 211, 238, 0.10);
+      border: 1px solid rgba(34, 211, 238, 0.38);
+      color: #67E8F9;
+    }
+
+    .social-btn.channel {
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      color: #E9D5FF;
+    }
+
+    .support-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.16), rgba(34, 211, 238, 0.16));
+      border: 1.4px solid rgba(52, 211, 153, 0.68);
+      border-radius: 16px;
+      padding: 13px 16px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 12.5px;
+      margin-bottom: 18px;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.8;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #22D3EE, #A855F7);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 460px) {
+      .features-grid, .v2-compare-grid, .sub-download-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-dev-banner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .top-dev-banner .title {
+        text-align: center;
+      }
+    }
+
+    /* Clean consolidated controls, crisp white legibility & asymmetric App Showcase */
+    .social-btn,.support-btn,.download-btn,.sub-btn,.copy-card-btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 12px;border-radius:15px;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13.5px!important;font-weight:900!important;line-height:1.75!important;letter-spacing:0!important;text-align:center;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.65);overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.32);transition:transform .16s ease,filter .16s ease}
+    .social-btn:hover,.support-btn:hover,.download-btn:hover,.sub-btn:hover{filter:brightness(1.08)}
+    .social-btn:active,.sub-btn:active,.download-btn:active{transform:scale(.98)}
+    .download-btn{min-height:58px;font-size:14.5px!important}
+    .copy-card-btn{min-height:42px;padding:8px 14px;background:linear-gradient(135deg,#0284C7,#2563EB)!important;border-color:#7DD3FC!important}
+    .sub-download-grid .sub-btn:nth-child(4n+1){background:linear-gradient(135deg,#065F46,#059669)!important;border-color:#6EE7B7!important}
+    .sub-download-grid .sub-btn:nth-child(4n+2){background:linear-gradient(135deg,#1E40AF,#2563EB)!important;border-color:#93C5FD!important}
+    .sub-download-grid .sub-btn:nth-child(4n+3){background:linear-gradient(135deg,#9A3412,#EA580C)!important;border-color:#FDBA74!important}
+    .sub-download-grid .sub-btn:nth-child(4n){background:linear-gradient(135deg,#701A75,#C026D3)!important;border-color:#F0ABFC!important}
+    .glass-card#sec-download a[id*="gofile"],.glass-card#sec-download a[href*="gofile.io"]{background:linear-gradient(135deg,#9A3412,#EA580C)!important;border-color:#FDBA74!important}
+    .glass-card#sec-download a[id*="github"],.glass-card#sec-download a[href*="github.com"]{background:linear-gradient(135deg,#065F46,#16A34A)!important;border-color:#86EFAC!important}
+    .glass-card#sec-download a[id*="direct"],.glass-card#sec-download a[id*="universal"]{background:linear-gradient(135deg,#1E3A8A,#2563EB)!important;border-color:#93C5FD!important}
+    .glass-card#sec-download #zip-apk-btn{background:linear-gradient(135deg,#701A75,#A21CAF)!important;border-color:#F0ABFC!important}
+    .glass-card#sec-download a#owner-gh-banner{background:linear-gradient(135deg,#064E3B,#059669)!important;border-color:#6EE7B7!important}
+    .community-panel{margin:18px 0;padding:16px;border:1px solid rgba(168,85,247,.42);border-radius:22px;background:linear-gradient(150deg,rgba(27,13,57,.92),rgba(7,7,19,.96));box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .community-heading{display:flex;flex-direction:column;gap:4px;margin:4px 0 12px;text-align:right}
+    .community-heading span{font-size:15px;font-weight:900;color:#fff}
+    .community-heading small{font-size:11px;color:#C4B5FD;font-weight:700}
+    .social-section-title{font-size:12px;color:#E9D5FF;font-weight:900;margin:15px 0 8px;text-align:right}
+    .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:8px}
+    .social-btn.telegram-group{background:linear-gradient(135deg,#075985,#0284C7)!important}
+    .social-btn.telegram-channel{background:linear-gradient(135deg,#4C1D95,#7C3AED)!important}
+    .social-btn.instagram{background:linear-gradient(135deg,#9D174D,#C026D3,#6D28D9)!important}
+    .social-btn.youtube{background:linear-gradient(135deg,#991B1B,#DC2626)!important}
+    .social-btn.whatsapp{background:linear-gradient(135deg,#14532D,#16A34A)!important}
+    .social-btn.support-social{background:linear-gradient(135deg,#92400E,#D97706)!important}
+    .features-grid{gap:10px;font-size:12.5px;line-height:1.85}
+    .feature-cell{padding:11px;color:#F8FAFC;border-color:rgba(196,181,253,.28)}
+    .feature-showcase-head{position:relative;display:flex;flex-direction:column;gap:4px;margin:24px 0 14px;padding:16px 18px;border:1px solid rgba(168,85,247,.38);border-radius:20px;background:radial-gradient(ellipse at 8% 0%,rgba(124,58,237,.24),transparent 58%),linear-gradient(135deg,#17102a,#090711 72%);box-shadow:0 12px 30px rgba(0,0,0,.28);text-align:right;overflow:hidden}
+    .feature-showcase-head span{font-size:17px;font-weight:900;color:#fff}
+    .feature-showcase-head small{font-size:11.5px;color:#C4B5FD;font-weight:700;line-height:1.85}
+    .feature-showcase-head:after{content:"MOEINVENOM & POMPNET • ANDROID APP SHOWCASE";display:block;margin-top:6px;color:#A78BFA;font-size:9px;font-weight:900;letter-spacing:1.8px;direction:ltr;text-align:right}
+    .feature-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin:14px 0 10px}
+    .feature-shot{position:relative;display:flex;flex-direction:column;min-width:0;padding:8px;border-radius:20px;background:linear-gradient(155deg,rgba(34,20,61,.96),rgba(7,7,17,.98) 72%);border:1px solid rgba(167,139,250,.36);box-shadow:0 9px 24px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.06);text-decoration:none;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+    .feature-shot:hover{transform:translateY(-4px);border-color:rgba(196,181,253,.88);box-shadow:0 16px 34px rgba(91,33,182,.28)}
+    .feature-shot img{display:block;width:100%;height:auto;max-height:430px;aspect-ratio:9/16;object-fit:contain;object-position:center top;border-radius:13px;background:#05040b}
+    .feature-shot span{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:84px;padding:11px 7px 6px;text-align:right;line-height:1.75}
+    .feature-shot span strong{font-size:12.5px;font-weight:900;color:#fff}
+    .feature-shot span small{font-size:10.5px;font-weight:600;color:#D8CCF5;line-height:1.75}
+    .feature-shot:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:16px;padding:14px;border-radius:24px;background:radial-gradient(ellipse at 15% 50%,rgba(124,58,237,.22),transparent 58%),linear-gradient(120deg,#17102b,#080711 70%);border-color:rgba(192,132,252,.6)}
+    .feature-shot:first-child img{max-height:540px;width:auto;max-width:100%;justify-self:center;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+    .feature-shot:first-child span{padding:20px;min-height:130px}
+    .feature-shot:first-child span strong{font-size:18.5px;color:#fff}
+    .feature-shot:first-child span small{font-size:12.5px;max-width:340px}
+    .feature-shot:first-child span:after{content:"تصاویر واقعی از محیط اندروید اپ";display:inline-flex;margin-top:8px;padding:6px 12px;border:1px solid rgba(167,139,250,.45);border-radius:99px;color:#E9D5FF;font-size:10px;font-weight:800;background:rgba(124,58,237,.18)}
+    @media(max-width:760px){.feature-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.feature-shot{padding:7px;border-radius:16px}.feature-shot:first-child{gap:10px;padding:10px}.feature-shot:first-child span{padding:12px}.feature-shot:first-child span strong{font-size:16.5px}}
+    @media(max-width:480px){.feature-gallery{grid-template-columns:1fr;gap:13px}.feature-shot{max-width:390px;width:100%;margin-inline:auto}.feature-shot:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feature-shot:first-child img{max-height:360px}.feature-shot:first-child span{padding:8px}.feature-shot:first-child span strong{font-size:14.5px}.feature-shot:first-child span small{font-size:10.5px}.community-panel{padding:13px}}
+</style>
+</head>
+<body>
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+  <canvas id="cyber-canvas"></canvas>
+
+  <div class="container">
+    <!-- 1. Serene Liquid Glass Executive Signature -->
+    <div class="top-dev-banner">
+      <div class="title">
+        <span class="title-main">کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد</span>
+        <span class="title-sub">نسخه ۴.۰.۰ نهایی • سرورهای اختصاصی این اپ متعلق به معین ونوم (MoeinVenom) است 💎 با تشکر ویژه</span>
+      </div>
+      <div class="moein-badge">
+        <span class="brand-sign">POMP NET &amp; MoeinVenom</span>
+        <span class="ver-pill">RELEASE v4.0.0</span>
+      </div>
+    </div>
+
+    <!-- Sticky Liquid Glass Menu -->
+    <nav class="animated-web-nav" aria-label="منوی سریع">
+      <a href="#sec-download" class="active" onclick="activateNavPill(this)">📥 دانلود نسخه ۴</a>
+      <a href="#sec-v2-changelog" onclick="activateNavPill(this)">🚀 تغییرات v4</a>
+      <a href="#sec-features" onclick="activateNavPill(this)">⚙️ امکانات</a>
+      <a href="#sec-faq" onclick="activateNavPill(this)">❓ راهنما</a>
+      <a href="#sec-vip" class="vip-pill" onclick="activateNavPill(this)">💎 ارتباط و VIP</a>
+    </nav>
+
+    <!-- 2. Hero Crest -->
+    <div class="hero-crest-wrap">
+      <div class="version-ribbon">
+        <span>✨ جایگزین رسمی نسخه ۳</span>
+        <span>•</span>
+        <span>نسخه ۴.۰.۰ (Build 4) منتشر شد</span>
+      </div>
+      <div class="logo-box">
+        <div class="logo-ring"></div>
+        <img src="./logo-web.jpg" alt="MoeinVenom & Pompnet Custom Crest" class="logo-img" fetchpriority="high" decoding="async" />
+      </div>
+      <h1>MoeinVenom &amp; Pompnet</h1>
+      <div class="subtitle">
+        طراحی تیره کلاسیک و کریستالی • مجهز به <strong>تانل ۱ MoeinVenom</strong> (پین اول)، <strong>پمپ نت محمد</strong> (پین دوم)، پنل آمار مالک و هسته Xray-core v26
+      </div>
+      <div class="quick-pills">
+        <span class="q-pill accent">v4.0.0 نهایی</span>
+        <span class="q-pill cyan">تانل ۱ MoeinVenom (پین ۱)</span>
+        <span class="q-pill">پمپ نت محمد (پین ۲)</span>
+        <span class="q-pill accent">کادرهای تیره کلاسیک</span>
+      </div>
+    </div>
+
+    <!-- 3. v4.0.0 Technical Summary Card -->
+    <div class="info-box">
+      <div class="info-item">
+        <span class="info-label">نام رسمی اپلیکیشن:</span>
+        <span class="info-value" style="color:#34D399;">MoeinVenom &amp; Pompnet • v4.0.0 (Build 4 نهایی)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">هسته واقعی تونل:</span>
+        <span class="info-value" style="color:#67E8F9;">libgojni.so (Xray-core v26) + libhev-socks5-tunnel.so</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">اشتراک‌های پنج‌گانه قفل:</span>
+        <span class="info-value" style="color:#FBBF24;">تانل ۱ MoeinVenom (پین اول) + پمپ نت محمد (پین دوم و خودکار) + ۳ اشتراک محافظت‌شده</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">آمار زنده و تله‌متری مالک:</span>
+        <span class="info-value" style="color:#F472B6;">پایش کاربران نصب‌کرده و آنلاین در جهان، آیدی تلگرام، مدل گوشی، کشور/ISP و آمار GitHub</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">سیستم کانفیگ رایگان:</span>
+        <span class="info-value" style="color:#C084FC;">بخش مستقل POMP NET FREE CONFIG + پل API مجاز HTTPS + Cloudflare WARP و ابزار شبکه</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">پروتکل‌های پشتیبانی‌شده:</span>
+        <span class="info-value">VLESS Reality • WS+TLS • gRPC • Hysteria2 • Trojan • VMess • WARP</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">حجم بسته‌های نسخه ۴.۰.۰:</span>
+        <span class="info-value" id="apk-size-value">نسخه سبک arm64: در حال بررسی روی سرور...</span>
+      </div>
+    </div>
+
+    <!-- 4. Version 3 -> Version 4 Comparison -->
+    <div id="sec-v2-changelog" class="glass-card" style="border-color: rgba(52, 211, 153, 0.42);">
+      <div class="card-head">
+        <span class="card-title">🚀 تفاوت‌های بزرگ نسخه ۴.۰.۰ با نسخه ۳</span>
+        <span class="card-badge" style="background:rgba(52,211,153,0.16); color:#6EE7B7; border-color:rgba(52,211,153,0.45);">v3 ➔ v4.0.0</span>
+      </div>
+      <div class="v2-compare-grid">
+        <div class="v2-box old">
+          <strong style="color:#CBD5E1; display:block; margin-bottom:4px;">نسخه ۳ (قبلی):</strong>
+          • ۳ اشتراک محافظت‌شده بدون تانل ۱ MoeinVenom<br>
+          • بدون پنل اختصاصی آمار واقعی مالک در منوی پایین<br>
+          • بدون بخش کامل ارتباط با ما در صفحه VIP<br>
+          • برند و لوگوی قدیمی‌تر در هدر و اسپلش
+        </div>
+        <div class="v2-box new">
+          <strong style="color:#6EE7B7; display:block; margin-bottom:4px;">نسخه ۴.۰.۰ (آپدیت کامل و بدون باگ):</strong>
+          • نام رسمی جدید <strong>MoeinVenom &amp; Pompnet</strong> + بازگشت کادرها و نوار پایین به <strong>رنگ‌های تیره کلاسیک و مات</strong> (همراه با بنر شیشه‌ای شفاف اژدها)<br>
+          • پین اول و قفل <strong>سرور اختصاصی تانل ۱ MoeinVenom</strong> + پین دوم و قفل <strong>اشتراک پمپ نت محمد (آپدیت خودکار)</strong> در صدر لیست اشتراک‌ها و کانفیگ‌ها<br>
+          • <strong>پنل آمار مالک با پایش کاربران در جهان</strong> (نصب، آنلاین/آفلاین، آیدی تلگرام، مدل گوشی، کشور و مصرف)<br>
+          • <strong>پینگ خودکار به محض ورود به اپ</strong> + <strong>اعلان‌های ویژه دوره‌ای</strong> از معین ونوم، آقا محمد و سرورها
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. DOWNLOAD SECTION (v4.0.0 + Live GoFile Mirrors) -->
+    <div id="sec-download" class="glass-card" style="border-color: rgba(34, 211, 238, 0.55); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(34, 211, 238, 0.16);">
+      <div class="card-head">
+        <span class="card-title">📥 دانلود نسخه ۴.۰.۰ (MoeinVenom &amp; Pompnet)</span>
+        <span id="apk-ready-badge" class="card-badge">نسخه ۴.۰.۰ آماده</span>
+      </div>
+
+      <div id="iframe-warning" style="display:none; background:rgba(217,70,239,0.14); border:1.4px solid #D946EF; border-radius:14px; padding:11px 13px; margin-bottom:12px; text-align:right; font-size:11.5px; line-height:1.7;">
+        <strong style="color:#F5D0FE;">⚠️ در پیش‌نمایش داخلی باز شده است:</strong><br>
+        برای دانلود بدون خطای <code>.apk.html</code>، صفحه را در مرورگر مستقل Chrome باز کنید:
+        <a id="open-chrome-intent-btn" href="./" target="_blank" rel="noopener" onclick="return openInChromeBrowser(event)" style="display:block; margin-top:8px; text-align:center; background:#D946EF; color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; text-decoration:none;">🌐 باز کردن مستقیم در Chrome</a>
+      </div>
+
+      <div id="local-sha-box" style="font-size:10px; color:#94A3B8; direction:ltr; text-align:left; background:rgba(0,0,0,0.40); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:9px 11px; margin-bottom:12px; word-break:break-all;">
+        SHA-256 (v4.0.0): 2f4d1abd5a328db694f5574f7b99be739fc7b802511d719b2a09f27f283f1333 • بروزرسانی کامل نسخه جدید
+      </div>
+
+      <!-- NEW: Dedicated All-Phones Compatibility APK (Low & High Android, 32-bit & 64-bit) -->
+      <div style="background:linear-gradient(135deg, rgba(244,114,182,0.16), rgba(168,85,247,0.18), rgba(34,211,238,0.12)); border:1.6px solid rgba(244,114,182,0.65); border-radius:18px; padding:13px 14px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
+          <span style="font-size:13px; font-weight:900; color:#FFFFFF;">🌍 فایل همه‌کاره تمام گوشی‌ها (اندروید پایین تا بالا)</span>
+          <span style="background:rgba(244,114,182,0.22); color:#FBCFE8; border:1px solid rgba(244,114,182,0.55); border-radius:999px; padding:3px 9px; font-size:10px; font-weight:900; white-space:nowrap;">Android 7 تا 16</span>
+        </div>
+        <div style="font-size:11px; color:#E2E8F0; line-height:1.75; margin-bottom:10px;">
+          اگر گوشی شما قدیمی‌تر/۳۲ بیتی است یا فایل معمولی نصب نشد، این فایل یکپارچه دارای <strong>هر ۴ پردازنده (32-bit + 64-bit)</strong>، امضای سه‌گانه <strong>v1+v2+v3</strong> و بهینه‌سازی حافظه است تا روی همه گوشی‌ها بدون خطا بالا بیاید:
+        </div>
+        <button type="button" id="all-android-btn" onclick="downloadInstantCdn('all')" class="download-btn" style="background:linear-gradient(135deg, #DB2777 0%, #7C3AED 55%, #0284C7 100%); margin-bottom:8px;">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 14l-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/></svg>
+          <span id="all-android-btn-text">🌍 دانلود نسخه همه‌کاره تمام گوشی‌ها (CDN فوری)</span>
+        </button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="gofile-all-btn" href="https://gofile.io/d/NQS0fO3X" target="_blank" rel="noopener" onclick="return openGofileMirror('all', this, event)" class="sub-btn" style="flex:1; min-width:130px;">
+            <span>🌐 GoFile همه‌کاره</span>
+          </a>
+          <a id="direct-all-link" href="/Mohammad-V2RayNG-All-Android.apk" download="Mohammad-V2RayNG-All-Android.apk" class="sub-btn" style="flex:1; min-width:130px;">
+            <span>📥 لینک مستقیم APK همه‌کاره</span>
+          </a>
+          <a id="github-all-btn" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk" target="_blank" rel="noopener" onclick="return openOwnerGithubApk('all', this, event)" class="sub-btn" style="flex:1; min-width:130px;">
+            <span>🐙 همه‌کاره مستقیم گیت‌هاب</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Method 1: Instant Public CDN -->
+      <button type="button" id="instant-direct-btn" onclick="downloadInstantCdn('arm64')" class="download-btn" style="background:linear-gradient(135deg, #059669 0%, #0284C7 55%, #2563EB 100%);">
+        <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span id="instant-btn-text">🚀 دانلود فوری نسخه ۴.۰.۰ (CDN مستقیم — بدون .apk.html)</span>
+      </button>
+
+      <!-- Method 2: GoFile Direct Mirror -->
+      <a id="gofile-arm64-btn" href="https://gofile.io/d/nGu916uG" target="_blank" rel="noopener" onclick="return openGofileMirror('arm64', this, event)" class="download-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        <span id="gofile-btn-text">🌐 دانلود نسخه ۴.۰.۰ از سرور GoFile (آرم۶۴ بهینه)</span>
+      </a>
+
+      <!-- Method 3: 10-Channel Turbo In-Browser Download -->
+      <button type="button" id="main-apk-btn" onclick="handleDirectOrTurbo('arm64', '/Mohammad-V2RayNG-arm64.apk', 'Mohammad-V2RayNG-arm64.apk')" class="download-btn" style="background:linear-gradient(135deg, #4F46E5 0%, #9333EA 100%);">
+        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+        <span id="download-btn-text">⚡ دانلود توربو ۱۰ کاناله داخل مرورگر (arm64 v4.0.0)</span>
+      </button>
+
+      <!-- Official GitHub Direct Release Banner -->
+      <a id="owner-gh-banner" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest" target="_blank" rel="noopener" class="sub-btn" style="width:100%; margin-bottom:8px; justify-content:space-between; padding:12px 14px;">
+        <span>🐙 صفحه رسمی Releases گیت‌هاب شما (همه APKها + AAB)</span>
+        <span style="direction:ltr; font-family:monospace; font-size:11px; color:#FFFFFF;">releases/latest ↗</span>
+      </a>
+
+      <!-- Official GoFile Direct Package Banner -->
+      <a href="https://gofile.io/d/NQS0fO3X" target="_blank" rel="noopener" class="sub-btn" style="width:100%; margin-bottom:10px; justify-content:space-between; padding:12px 14px;">
+        <span>🗂️ لینک مستقیم GoFile نسخه جدید ۴.۰.۰ (همه‌کاره)</span>
+        <span style="direction:ltr; font-family:monospace; font-size:11px; color:#FFFFFF;">gofile.io/d/NQS0fO3X ↗</span>
+      </a>
+
+      <!-- Fast Direct Links & ZIP -->
+      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <a id="direct-apk-link" href="/Mohammad-V2RayNG-arm64.apk" download="Mohammad-V2RayNG-arm64.apk" class="sub-btn" style="flex:1; min-width:120px;">
+          <span>📥 لینک مستقیم arm64</span>
+        </a>
+        <a id="direct-universal-link" href="/Mohammad-V2RayNG.apk" download="Mohammad-V2RayNG.apk" class="sub-btn" style="flex:1; min-width:120px;">
+          <span>🌍 لینک یونیورسال</span>
+        </a>
+        <button type="button" id="zip-apk-btn" onclick="handleZipDownload()" class="sub-btn" style="flex:1; min-width:120px;">
+          <span id="zip-btn-text">🗜️ بسته ZIP توربو</span>
+        </button>
+      </div>
+
+      <div id="progress-wrap" style="display:none; background:rgba(255,255,255,0.06); border:1px solid rgba(34,211,238,0.45); border-radius:14px; padding:10px 14px; margin-bottom:12px; text-align:right;">
+        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#67E8F9; margin-bottom:6px;">
+          <span id="progress-label">در حال آماده‌سازی دانلود مستقیم نسخه ۴.۰.۰...</span>
+          <span id="progress-percent">۰%</span>
+        </div>
+        <div style="width:100%; height:8px; background:rgba(255,255,255,0.12); border-radius:99px; overflow:hidden;">
+          <div id="progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg,#22D3EE,#A855F7); transition:width 0.12s ease;"></div>
+        </div>
+        <a id="instant-fallback-link" href="#" target="_blank" rel="noopener" style="display:none; margin-top:10px; text-align:center; background:linear-gradient(135deg,#047857,#0E7490); color:#FFFFFF; padding:10px 12px; border-radius:10px; font-size:12px; font-weight:900; text-decoration:none;">⬇️ اگر دانلود خودکار باز نشد، اینجا کلیک کنید</a>
+      </div>
+
+      <div class="sub-download-grid" style="margin-bottom:10px;">
+        <button type="button" id="armv7-btn" onclick="downloadInstantCdn('armv7')" class="sub-btn">
+          <span>📱 نسخه ۳۲ بیتی (armv7 آنی)</span>
+        </button>
+        <button type="button" id="universal-btn" onclick="downloadInstantCdn('universal')" class="sub-btn">
+          <span>🌍 نسخه یونیورسال (CDN آنی)</span>
+        </button>
+        <a id="github-arm64-btn" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-arm64.apk" target="_blank" rel="noopener" onclick="return openOwnerGithubApk('arm64', this, event)" class="sub-btn">
+          <span>🐙 دانلود مستقیم arm64 گیت‌هاب</span>
+        </a>
+        <a id="github-armv7-btn" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-armv7.apk" target="_blank" rel="noopener" onclick="return openOwnerGithubApk('armv7', this, event)" class="sub-btn">
+          <span>🐙 دانلود مستقیم ۳۲ بیتی گیت‌هاب</span>
+        </a>
+        <a id="gofile-universal-btn" href="https://gofile.io/d/EYkVnGH3" target="_blank" rel="noopener" onclick="return openGofileMirror('universal', this, event)" class="sub-btn">
+          <span>🌐 GoFile یونیورسال v4.0.0</span>
+        </a>
+        <a id="gofile-armv7-btn" href="https://gofile.io/d/rSc3vqLC" target="_blank" rel="noopener" onclick="return openGofileMirror('armv7', this, event)" class="sub-btn">
+          <span>🌐 GoFile نسخه ۳۲ بیتی</span>
+        </a>
+        <a id="direct-armv7-link" href="/Mohammad-V2RayNG-armv7.apk" download="Mohammad-V2RayNG-armv7.apk" class="sub-btn">
+          <span>📥 لینک مستقیم ۳۲ بیتی</span>
+        </a>
+        <a id="github-aab-btn" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG.aab" target="_blank" rel="noopener" onclick="return openOwnerGithubApk('aab', this, event)" class="sub-btn">
+          <span>📦 بسته Google Play (.aab) گیت‌هاب</span>
+        </a>
+        <a href="./" onclick="return openInChromeBrowser(event)" class="sub-btn" style="background:linear-gradient(135deg,#334155,#1E293B)!important;border-color:#94A3B8!important;">
+          <span>🌐 باز کردن در Chrome گوشی</span>
+        </a>
+        <button type="button" onclick="copyDirectCdnLink('all')" class="sub-btn" style="background:linear-gradient(135deg,#0E7490,#0369A1)!important;border-color:#7DD3FC!important;">
+          <span>📋 کپی لینک مستقیم (ADM / 1DM)</span>
+        </button>
+        <button type="button" onclick="shareOrCopySite()" class="sub-btn" style="grid-column:1/-1;background:linear-gradient(135deg,#5B21B6,#7C3AED)!important;border-color:#C4B5FD!important;">
+          <span>📤 اشتراک‌گذاری سایت رسمی با دوستان</span>
+        </button>
+      </div>
+
+      <div id="auth-fix-banner" style="display:none; background:rgba(244,63,94,0.12); border:1.4px solid #FB7185; border-radius:14px; padding:12px 14px; margin-bottom:10px; font-size:11px; line-height:1.8; color:#FFE4E6;">
+        <strong style="color:#FDA4AF;">🛡️ راهنمای جلوگیری از خطای .apk.html:</strong><br>
+        صفحه را با مرورگر اصلی <strong>Chrome</strong> باز کرده و از دکمه <strong>«دانلود فوری CDN»</strong> یا <strong>«GoFile»</strong> یا <strong>«بسته ZIP»</strong> استفاده کنید:
+        <button type="button" onclick="openSharedInChrome()" style="margin-top:8px; width:100%; background:#22D3EE; color:#020617; border:none; border-radius:10px; padding:9px 12px; font-weight:900; font-size:11px; cursor:pointer;">🌐 باز کردن در تب جدید Chrome</button>
+      </div>
+    </div>
+
+    <!-- 6. Complete v4.0.0 Features Matrix -->
+    <div id="sec-features" class="glass-card">
+      <div class="card-head">
+        <span class="card-title">⚙️ تمام قابلیت‌های واقعی نسخه ۴.۰.۰ (بدون باگ و لگ)</span>
+        <span class="card-badge">۱۰۰٪ واقعی</span>
+      </div>
+      <div class="features-grid">
+        <div class="feature-cell">✅ <strong>سرور اختصاصی تانل ۱ MoeinVenom</strong> (پین اول لیست سرورها، اشتراک‌ها و تب‌ها)</div>
+        <div class="feature-cell">✅ <strong>اشتراک اختصاصی «پمپ نت محمد»</strong> (پین دوم بلافاصله بعد از معین ونوم + قفل و آپدیت خودکار)</div>
+        <div class="feature-cell">✅ <strong>آمار زنده کاربران در جهان</strong> در پنل مالک (نصب، آنلاین/آفلاین، آیدی تلگرام، مدل گوشی و گیگابایت)</div>
+        <div class="feature-cell">✅ <strong>تست پینگ خودکار به محض ورود به اپ</strong> + کادر صورتی تست پینگ واقعی درون تونل</div>
+        <div class="feature-cell">✅ <strong>اعلان‌های ویژه دوره‌ای روی گوشی</strong> (تقدیر از معین ونوم، آقا محمد و گزارش وضعیت سرورها)</div>
+        <div class="feature-cell">✅ <strong>کادرهای تیره کلاسیک و نوار پایین مات</strong> (بدون سفیدشدگی + بنر شفاف اژدها)</div>
+        <div class="feature-cell">✅ بخش کامل <strong>FREE CONFIGS</strong> و <strong>مهسا v19</strong> با دریافت خودکار سرورهای سالم</div>
+        <div class="feature-cell">✅ <strong>پرچم واقعی کشور هر کانفیگ</strong> (تشخیص IP/GeoIP خودکار + پرچم دقیق)</div>
+        <div class="feature-cell">✅ <strong>بخش ارتباط با ما در VIP</strong> شامل آیدی‌ها، گپ‌ها و پشتیبانی معین ونوم و پمپ‌نت</div>
+        <div class="feature-cell">✅ <strong>چیدمان ۲ ستونه سرورها</strong> + مرتب‌سازی خودکار بر اساس پینگ واقعی</div>
+        <div class="feature-cell">✅ <strong>Per-App Proxy</strong> برای انتخاب دقیق برنامه‌های مجاز عبور از VPN</div>
+        <div class="feature-cell">✅ <strong>اشتراک VPN با کامپیوتر (LAN)</strong> روی پورت HTTP و SOCKS</div>
+        <div class="feature-cell">✅ <strong>۱۱۸ تم رنگی + نام جدید</strong> MoeinVenom &amp; Pompnet</div>
+      </div>
+      <div class="feature-showcase-head"><span>📱 تصاویر واقعی نسخه جدید MoeinVenom &amp; Pompnet v4.0.0</span><small>تصاویر تازه ثبت‌شده از نسخه نهایی اپ (کادرهای تیره کلاسیک، تانل ۱ پین اول، پمپ نت محمد پین دوم)</small></div>
+      <div class="feature-gallery">
+        <a class="feature-shot" href="./screenshots/showcase_cockpit.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_cockpit.jpg" alt="🏠 داشبورد اصلی و اتصال فعال" loading="lazy" decoding="async"><span><strong>🏠 داشبورد اصلی و اتصال فعال</strong><small>نمای تیره کلاسیک و مات بدون سفیدشدگی با بنر کریستالی شفاف اژدها، دکمه M و پینگ خودکار هنگام ورود.</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_servers.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_servers.jpg" alt="🌐 لیست سرورها و پین اول و دوم" loading="lazy" decoding="async"><span><strong>🌐 لیست سرورها و پین اول و دوم</strong><small>تانل ۱ MoeinVenom در رتبه #1 و اشتراک «پمپ نت محمد» در رتبه #2 با تب اختصاصی، قفل و پینگ لحظه‌ای.</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_owner_stats.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_owner_stats.jpg" alt="👑 پنل آمار مالک و کاربران آنلاین جهان" loading="lazy" decoding="async"><span><strong>👑 پنل آمار مالک و کاربران جهان</strong><small>پایش زنده دستگاه‌های نصب‌شده، وضعیت آنلاین/آفلاین در دنیا، آیدی تلگرام، کشور، ISP، جستجو و فیلتر کاربران.</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_subscriptions.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_subscriptions.jpg" alt="🔒 اشتراک‌های پنج‌گانه قفل و خودکار" loading="lazy" decoding="async"><span><strong>🔒 اشتراک‌های پنج‌گانه قفل و خودکار</strong><small>تانل ۱ MoeinVenom (پین اول) + «پمپ نت محمد» (پین دوم و آپدیت خودکار) + ۳ پکیج اختصاصی پمپ‌نت.</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_stats.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_stats.jpg" alt="📊 آمار زنده، نمودار سرعت و پینگ" loading="lazy" decoding="async"><span><strong>📊 آمار زنده، نمودار سرعت و پینگ</strong><small>پایش لحظه‌ای تونل Xray، نوسان‌نگار زنده سرعت و نمودار نوسان تاخیر (Latency).</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_protocols.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_protocols.jpg" alt="🛡️ ابزارهای ضد فیلتر و پروتکل‌ها" loading="lazy" decoding="async"><span><strong>🛡️ ابزارهای ضد فیلتر و پروتکل‌ها</strong><small>ابزارهای Cloudflare WARP، تونل دولایه WARP-in-WARP، پل Tor / Psiphon و هسته Xray v26.</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_settings.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_settings.jpg" alt="🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی" loading="lazy" decoding="async"><span><strong>🎨 تنظیمات پیشرفته و ۱۱۸ تم رنگی</strong><small>تنظیم ظاهر شیشه‌ای، زبان فارسی/انگلیسی، اعلان‌های دوره‌ای، اندازه دکمه اتصال و ۱۱۸ تم رنگی.</small></span></a>
+        <a class="feature-shot" href="./screenshots/showcase_vip.jpg" target="_blank" rel="noopener"><img src="./screenshots/showcase_vip.jpg" alt="💎 بخش کانفیگ‌های اختصاصی VIP" loading="lazy" decoding="async"><span><strong>💎 بخش کانفیگ‌های اختصاصی VIP</strong><small>بخش اختصاصی سفارش کانفیگ تک‌کاربره پرسرعت و بخش ارتباط مستقیم با معین ونوم و پمپ‌نت.</small></span></a>
+      </div>
+
+    </div>
+
+    <!-- 7. Device Compatibility Card -->
+    <div id="sec-compat" class="glass-card" style="border-color: rgba(34, 211, 238, 0.38);">
+      <div class="card-head">
+        <span class="card-title">📱 سازگار با تمام گوشی‌های اندروید (Android 7 تا 16)</span>
+        <span class="card-badge" style="color:#6EE7B7; border-color:rgba(52,211,153,0.45); background:rgba(52,211,153,0.14);">همه پردازنده‌ها</span>
+      </div>
+      <div style="font-size:11.5px; color:#CBD5E1; line-height:1.8; margin-bottom:10px;">
+        نسخه ۴.۰.۰ با امضای یکپارچه و هسته کامل <strong>Xray-core</strong> برای تمام گوشی‌ها بهینه شده است:
+      </div>
+      <div class="features-grid" style="margin-bottom:10px;">
+        <div class="feature-cell">📱 سامسونگ (Galaxy One UI)</div>
+        <div class="feature-cell">📱 شیائومی، پوکو و ردمی</div>
+        <div class="feature-cell">📱 هوآوی، آنر و ویوو</div>
+        <div class="feature-cell">📱 پیکسل، نوکیا، وان‌پلاس، اوپو</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:10px; font-weight:800;">
+        <span style="background:rgba(34,211,238,0.14); color:#67E8F9; padding:4px 9px; border-radius:8px;">arm64-v8a (۶۴ بیتی مدرن)</span>
+        <span style="background:rgba(168,85,247,0.18); color:#E9D5FF; padding:4px 9px; border-radius:8px;">armeabi-v7a (۳۲ بیتی قدیمی)</span>
+        <span style="background:rgba(52,211,153,0.14); color:#6EE7B7; padding:4px 9px; border-radius:8px;">Universal (کل معماری‌ها + تبلت)</span>
+      </div>
+    </div>
+
+    <!-- 8. FAQ Section -->
+    <div id="sec-faq" class="glass-card">
+      <div class="card-head">
+        <span class="card-title">❓ سوالات متداول و راهنمای سریع نسخه ۴.۰.۰</span>
+        <span class="card-badge">پاسخ دقیق</span>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>🏳️ چطور پرچم کشور هر کانفیگ در نسخه ۴.۰.۰ نمایش داده می‌شود؟</span>
+            <span class="faq-chevron">⌄</span>
+          </summary>
+          <div class="faq-answer">
+            نسخه ۴.۰.۰ به موتور هوشمند <strong>DNS + GeoIP</strong> مجهز است؛ حتی اگر کانفیگ شما اسم کشور نداشته باشد، اپ بدون مسدود کردن صفحه در پس‌زمینه لوکیشن واقعی سرور را شناسایی کرده و پرچم و نام کشور واقعی (مثل 🇺🇸 آمریکا، 🇩🇪 آلمان، 🇳🇱 هلند) را نمایش می‌دهد.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>💗 کادر صورتی بالای صفحه در هنگام روشن بودن VPN چطور تست پینگ می‌گیرد؟</span>
+            <span class="faq-chevron">⌄</span>
+          </summary>
+          <div class="faq-answer">
+            کافیست پس از اتصال VPN روی کادر صورتی وضعیت در صفحه اصلی ضربه بزنید تا تست واقعی <strong>SOCKS5 / HTTP Proxy</strong> از داخل همان تونل فعال اجرا شود و تاخیر واقعی اتصال اینترنت شما نمایش داده شود.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>🔔 چطور اعلان‌های زنده و هشدارهای ساعتی گوشی را فعال کنیم؟</span>
+            <span class="faq-chevron">⌄</span>
+          </summary>
+          <div class="faq-answer">
+            در تب <strong>تنظیمات ➔ مجوزهای اندروید و اجرا در پس‌زمینه</strong> دسترسی اعلان (POST_NOTIFICATIONS) و معافیت باتری را تایید کنید و بازه اعلان دوره‌ای (۱ تا ۲۴ ساعت) را انتخاب کنید. همچنین هنگام اتصال، اعلان زنده سرعت و تعویض سریع سرور روی گوشی نمایش داده می‌شود.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>📦 اگر روی گوشی خطای .apk.html داد چکار کنیم؟</span>
+            <span class="faq-chevron">⌄</span>
+          </summary>
+          <div class="faq-answer">
+            مرورگر داخلی تلگرام گاهی فایل APK را به HTML تغییر نام می‌دهد. حتماً لینک سایت را در <strong>Google Chrome</strong> باز کنید و از دکمه <strong>«دانلود فوری CDN»</strong> یا لینک رسمی <strong>GoFile</strong> استفاده نمایید.
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- 9. Owner GitHub Repository Direct Releases -->
+    <div class="glass-card" style="border-color: rgba(52, 211, 153, 0.48);">
+      <div class="card-head">
+        <span class="card-title" style="font-size:12.5px; color:#6EE7B7;">🐙 دانلود مستقیم از گیت‌هاب رسمی شما (PompNet GitHub Releases)</span>
+        <span id="gh-version-badge" class="card-badge" style="background:rgba(52,211,153,0.16); color:#6EE7B7; border-color:rgba(52,211,153,0.45);">در حال بررسی...</span>
+      </div>
+      <div style="margin-bottom:8px;">
+        <select id="gh-abi-select" onchange="updateGithubApkLink()" style="width:100%; background:#080518; color:#fff; border:1px solid rgba(34,211,238,0.42); border-radius:11px; padding:9px 10px; font-size:12px; font-weight:700;">
+          <option value="all">All-Android (همه‌کاره تمام گوشی‌ها — Android 7 تا 16)</option>
+          <option value="arm64">arm64-v8a (سبک و سریع برای گوشی‌های مدرن)</option>
+          <option value="universal">universal (فول پکیج یونیورسال)</option>
+          <option value="armv7">armeabi-v7a (گوشی‌های قدیمی‌تر ۳۲ بیتی)</option>
+          <option value="aab">Google Play Bundle (.aab — برای انتشار در Play Console)</option>
+        </select>
+      </div>
+      <div id="gh-sha-info" style="font-size:10px; color:#94A3B8; direction:ltr; text-align:left; margin-bottom:10px; word-break:break-all;">
+        Repo: uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng- (GitHub Releases Direct APK)
+      </div>
+      <a id="gh-direct-apk-link" href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-/releases/latest/download/Mohammad-V2RayNG-All-Android.apk" target="_blank" rel="noopener" onclick="return openOwnerGithubApk(document.getElementById('gh-abi-select').value, this, event)" class="download-btn" style="margin-bottom:8px; background:linear-gradient(135deg,#10B981 0%,#06B6D4 100%);">
+        <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+        <span id="gh-btn-label">دانلود مستقیم APK از GitHub شما</span>
+      </a>
+      <a href="https://github.com/uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-" target="_blank" rel="noopener" class="sub-btn" style="width:100%; border-color:rgba(168,85,247,0.45); color:#E9D5FF;">
+        <span>🔗 مشاهده سورس‌کد و Releases در گیت‌هاب شما</span>
+      </a>
+    </div>
+
+    <!-- 10. Donation Card -->
+    <div class="donation-card">
+      <div class="card-head" style="margin-bottom:6px;">
+        <span class="card-title">💖 حمایت از پروژه MoeinVenom &amp; Pompnet</span>
+        <span style="font-size:11px; color:#6EE7B7; font-weight:800;">حمایت مالی</span>
+      </div>
+      <p style="font-size:11px; color:#CBD5E1; line-height:1.6;">
+        برای ارتقای سرورهای پرسرعت، جلوگیری از قطعی و توسعه مداوم نسخه‌های آینده از تیم ما حمایت کنید.
+      </p>
+      <div class="card-number-box">
+        <div style="text-align:right;">
+          <div style="font-size:10px; color:#94A3B8;">شماره کارت بانکی (آقای محمدی):</div>
+          <div class="card-digits">6280 - 2313 - 1160 - 5819</div>
+        </div>
+        <button class="copy-card-btn" onclick="copyCardNumber()">کپی کارت</button>
+      </div>
+    </div>
+
+    <!-- 11. VIP Custom Config Purchase -->
+    <div id="sec-vip" class="glass-card" style="border-color: rgba(34, 211, 238, 0.55); background:linear-gradient(135deg, rgba(16,8,38,0.90), rgba(45,10,72,0.86));">
+      <div class="card-head">
+        <span class="card-title">💎 خرید کانفیگ اختصاصی و ارتباط مستقیم</span>
+        <span class="card-badge">VIP • اختصاصی</span>
+      </div>
+      <p style="font-size:11px; color:#CBD5E1; line-height:1.7; margin-bottom:12px;">
+        برای دریافت کانفیگ اختصاصی تک‌کاربره بدون قطعی با پینگ پایین (گیم، ترید و استریم) به آیدی تلگرام پشتیبانی پیام دهید:
+      </p>
+      <a href="https://t.me/NovaTunneli" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg, #0891B2, #7C3AED); color:#FFFFFF; text-shadow:0 1px 2px rgba(0,0,0,0.45); border:1px solid rgba(103,232,249,0.45); text-decoration:none; border-radius:14px; padding:13px 16px; font-weight:900; font-size:13.5px; margin-bottom:8px;">
+        <span>🛒 سفارش کانفیگ اختصاصی پمپ‌نت</span>
+        <span style="direction:ltr; font-family:monospace; font-size:13px; color:#FFFFFF;">@NovaTunneli ➔</span>
+      </a>
+      <a href="https://t.me/moeinvenom_sup" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg, #D97706, #9333EA); color:#FFFFFF; text-shadow:0 1px 2px rgba(0,0,0,0.45); border:1px solid rgba(251,191,36,0.45); text-decoration:none; border-radius:14px; padding:13px 16px; font-weight:900; font-size:13.5px; margin-bottom:8px;">
+        <span>🛡️ پشتیبانی اختصاصی معین ونوم</span>
+        <span style="direction:ltr; font-family:monospace; font-size:13px; color:#FFFFFF;">@moeinvenom_sup ➔</span>
+      </a>
+      <button type="button" onclick="copyTelegramId()" class="sub-btn" style="width:100%;">
+        <span>📋 کپی آیدی سفارش (@NovaTunneli)</span>
+      </button>
+    </div>
+
+    <!-- Official Telegram, Instagram, YouTube and WhatsApp communities -->
+    <section class="community-panel" aria-label="راه‌های ارتباطی رسمی MoeinVenom & Pompnet">
+      <div class="community-heading"><span>🌐 ارتباط با ما (MoeinVenom &amp; Pompnet)</span><small>چنل‌ها، گپ‌ها و پشتیبانی‌های رسمی تلگرام</small></div>
+      <div class="social-section-title">📢 چنل‌های رسمی تلگرام</div>
+      <div class="social-grid">
+        <a href="https://t.me/moeinvenom" target="_blank" rel="noopener noreferrer" class="social-btn telegram-channel"><span>📢 آیدی معین ونوم (@moeinvenom)</span></a>
+        <a href="https://t.me/pompnet" target="_blank" rel="noopener noreferrer" class="social-btn telegram-channel"><span>📣 چنل پمپ‌نت محمد (@pompnet)</span></a>
+      </div>
+      <div class="social-section-title">💬 گپ‌های رسمی تلگرام</div>
+      <div class="social-grid">
+        <a href="https://t.me/moeinvenomgp" target="_blank" rel="noopener noreferrer" class="social-btn telegram-group"><span>💬 گپ معین ونوم (@moeinvenomgp)</span></a>
+        <a href="https://t.me/pompnett" target="_blank" rel="noopener noreferrer" class="social-btn telegram-group"><span>👥 گپ پمپ‌نت محمد (@pompnett)</span></a>
+      </div>
+      <div class="social-section-title">🛡️ پشتیبانی‌های مستقیم تلگرام</div>
+      <div class="social-grid">
+        <a href="https://t.me/moeinvenom_sup" target="_blank" rel="noopener noreferrer" class="social-btn support-social"><span>🛡️ پشتیبانی معین ونوم (@moeinvenom_sup)</span></a>
+        <a href="https://t.me/NovaTunneli" target="_blank" rel="noopener noreferrer" class="social-btn support-social"><span>🛡️ پشتیبانی تیم پمپ‌نت (@NovaTunneli)</span></a>
+      </div>
+      <div class="social-section-title">📸 شبکه‌های اجتماعی و واتساپ</div>
+      <div class="social-grid">
+        <a href="https://www.instagram.com/mohammad_panel_pomp_net/" target="_blank" rel="noopener noreferrer" class="social-btn instagram"><span>📸 اینستاگرام Pomp Net</span></a>
+        <a href="https://www.youtube.com/@pompnetmohammad_m" target="_blank" rel="noopener noreferrer" class="social-btn youtube"><span>▶️ یوتیوب Pomp Net</span></a>
+        <a href="https://chat.whatsapp.com/Fj15hGxZPjc4mvMdE3Fkbn" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" style="grid-column:1/-1;"><span>🟢 ورود به گروه واتساپ رسمی</span></a>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <a href="https://t.me/NovaTunneli" target="_blank" class="support-btn">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:20px;">🛡️</span>
+        <div style="text-align:right;">
+          <div style="font-size:13px; font-weight:900;">پشتیبانی فنی و سفارش اشتراک VIP</div>
+          <div style="font-size:11px; color:#6EE7B7;">ارتباط مستقیم با ادمین (@NovaTunneli و @moeinvenom_sup)</div>
+        </div>
+      </div>
+      <span style="direction:ltr; font-weight:900; color:#6EE7B7;">ارسال پیام ➔</span>
+    </a>
+
+    <div class="footer-text">
+      <strong style="color:#E9D5FF;">MoeinVenom &amp; Pompnet • v4.0.0</strong><br>
+      کدنویسی شده توسط تیم پمپ‌نت • برنامه‌نویسی شده توسط آقا محمد<br>
+      <span style="color:#FBBF24; font-weight:800;">💎 با تشکر از MoeinVenom • سرورهای اختصاصی این اپ متعلق به معین ونوم است</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">پیام</div>
+
+  <script>
+    // Gentle Starfield Canvas (Low CPU, Zero Lag)
+    const canvas = document.getElementById('cyber-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const count = 18;
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.6 + 0.8,
+        color: Math.random() > 0.5 ? 'rgba(34, 211, 238, 0.42)' : 'rgba(168, 85, 247, 0.42)'
+      });
+    }
+
+    function animate() {
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < count; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          for (let j = i + 1; j < count; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 100) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(168, 85, 247, ${0.10 * (1 - dist / 100)})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function activateNavPill(el) {
+      document.querySelectorAll('.animated-web-nav a').forEach(a => a.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function copyCardNumber() {
+      navigator.clipboard.writeText("6280231311605819").then(() => {
+        showToast("شماره کارت آقای محمدی کپی شد ✓");
+      }).catch(() => {
+        showToast("شماره کارت: 6280231311605819");
+      });
+    }
+
+    function copyDownloadUrl() {
+      const url = window.location.origin + "/";
+      navigator.clipboard.writeText(url).then(() => {
+        showToast("آدرس صفحه دانلود نسخه ۴.۰.۰ کپی شد ✓");
+      }).catch(() => {
+        showToast(url);
+      });
+    }
+
+    function shareOrCopySite() {
+      const url = window.location.origin + "/";
+      if (navigator.share) {
+        navigator.share({
+          title: 'MoeinVenom & Pompnet v4.0.0',
+          text: 'دانلود نسخه ۴.۰.۰ اپلیکیشن MoeinVenom & Pompnet با سرورهای اختصاصی MoeinVenom، پمپ نت محمد و هسته واقعی Xray-core',
+          url: url
+        }).catch(() => copyDownloadUrl());
+      } else {
+        copyDownloadUrl();
+      }
+    }
+
+    function openInChromeBrowser(e) {
+      if (e) e.preventDefault();
+      const target = window.location.href;
+      const isAndroid = /android/i.test(navigator.userAgent || '');
+      if (isAndroid) {
+        const cleanHostPath = target.replace(/^https?:\/\//, '');
+        window.location.href = `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
+        setTimeout(() => { window.open(target, '_blank', 'noopener'); }, 700);
+      } else {
+        window.open(target, '_blank', 'noopener');
+      }
+      return false;
+    }
+
+    function copyTelegramId() {
+      navigator.clipboard.writeText("@NovaTunneli").then(() => {
+        showToast("آیدی @NovaTunneli کپی شد ✓");
+      }).catch(() => {
+        showToast("آیدی سفارش: @NovaTunneli");
+      });
+    }
+
+    const OWNER_GH_REPO = 'uxurx7rh7e7xr73uue73e8/-Pomp-Net-vpn-V2rayng-';
+    const GOFILE_FALLBACK_URL = 'https://gofile.io/d/NQS0fO3X';
+    const STATIC_GOFILE_URLS = {
+      all: 'https://gofile.io/d/NQS0fO3X',
+      universal: 'https://gofile.io/d/EYkVnGH3',
+      arm64: 'https://gofile.io/d/nGu916uG',
+      armv7: 'https://gofile.io/d/rSc3vqLC'
+    };
+    const IS_STATIC_GH_SITE = /github\.io$/i.test(window.location.hostname || '');
+    const OWNER_GH_FILE_MAP = {
+      all: 'Mohammad-V2RayNG-All-Android.apk',
+      arm64: 'Mohammad-V2RayNG-arm64.apk',
+      universal: 'Mohammad-V2RayNG.apk',
+      armv7: 'Mohammad-V2RayNG-armv7.apk',
+      aab: 'Mohammad-V2RayNG.aab'
+    };
+
+    let ownerGhRelease = null;
+    let ownerGhAssets = {};
+    let ownerGhReady = false;
+    let localApkMeta = null;
+
+    function buildOwnerGhFallbackUrl(variant = 'all') {
+      const file = OWNER_GH_FILE_MAP[variant] || OWNER_GH_FILE_MAP.all;
+      return `https://github.com/${OWNER_GH_REPO}/releases/latest/download/${file}`;
+    }
+
+    function openOwnerGithubApk(variant = 'all', anchorEl = null, ev = null) {
+      if (ownerGhReady && ownerGhAssets[variant] && ownerGhAssets[variant].url) {
+        const directUrl = ownerGhAssets[variant].url;
+        if (anchorEl) anchorEl.href = directUrl;
+        showToast('شروع دانلود مستقیم فایل از گیت‌هاب شما...');
+        return true;
+      }
+      if (ev) ev.preventDefault();
+      if (ownerGhReady) {
+        window.open(buildOwnerGhFallbackUrl(variant), '_blank', 'noopener');
+        return false;
+      }
+      showToast('هنوز Release گیت‌هاب ساخته نشده؛ انتقال به فایل مستقیم GoFile...');
+      window.open(GOFILE_FALLBACK_URL, '_blank', 'noopener');
+      return false;
+    }
+
+    function applyOwnerGithubLinksToStaticSite() {
+      const ghUrlFor = (v) => (ownerGhAssets[v] && ownerGhAssets[v].url) || (ownerGhReady ? buildOwnerGhFallbackUrl(v) : GOFILE_FALLBACK_URL);
+      const mapAnchors = [
+        ['direct-all-link', 'all'],
+        ['github-all-btn', 'all'],
+        ['github-arm64-btn', 'arm64'],
+        ['github-armv7-btn', 'armv7'],
+        ['github-aab-btn', 'aab'],
+        ['direct-apk-link', 'arm64'],
+        ['direct-universal-link', 'universal'],
+        ['direct-armv7-link', 'armv7']
+      ];
+      mapAnchors.forEach(([id, variant]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.href = ghUrlFor(variant);
+          el.target = '_blank';
+          el.rel = 'noopener';
+        }
+      });
+    }
+
+    function updateGithubApkLink() {
+      const sel = document.getElementById('gh-abi-select');
+      const link = document.getElementById('gh-direct-apk-link');
+      const shaEl = document.getElementById('gh-sha-info');
+      const btnLabel = document.getElementById('gh-btn-label');
+      if (!sel || !link) return;
+
+      const variant = sel.value || 'all';
+      const asset = ownerGhAssets[variant];
+      if (ownerGhReady && asset && asset.url) {
+        link.href = asset.url;
+        const mb = asset.size ? (asset.size / (1024 * 1024)).toFixed(1) + ' MB' : 'APK';
+        btnLabel.innerText = `دانلود مستقیم ${ownerGhRelease.tag_name || 'v4.0.0'} از GitHub (${mb})`;
+        shaEl.innerText = `Direct Asset: ${OWNER_GH_REPO} • ${asset.name} (${mb})`;
+        return;
+      }
+      link.href = ownerGhReady ? buildOwnerGhFallbackUrl(variant) : GOFILE_FALLBACK_URL;
+      btnLabel.innerText = ownerGhReady
+        ? 'دانلود مستقیم APK از GitHub شما'
+        : 'دانلود مستقیم نسخه ۴.۰.۰ (در انتظار اولین Build گیت‌هاب • لینک GoFile فعال)';
+    }
+
+    function handleDirectOrTurbo(variant, localPath, localName) {
+      if (IS_STATIC_GH_SITE || !localApkMeta) {
+        downloadInstantCdn(variant);
+      } else {
+        downloadChunkedBinary(localPath, localName, 'application/vnd.android.package-archive');
+      }
+    }
+
+    function handleZipDownload() {
+      if (IS_STATIC_GH_SITE || !localApkMeta) {
+        downloadInstantCdn('all');
+      } else {
+        downloadChunkedBinary('/Mohammad-V2RayNG-arm64.zip', 'Mohammad-V2RayNG-arm64.zip', 'application/zip');
+      }
+    }
+
+    (function initApkStatus() {
+      try {
+        if (window.self !== window.top) {
+          document.getElementById('iframe-warning').style.display = 'block';
+        }
+      } catch (e) {
+        document.getElementById('iframe-warning').style.display = 'block';
+      }
+
+      if (!IS_STATIC_GH_SITE) {
+        fetch('/api/apk-status?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
+          .then(r => {
+            const ct = (r.headers.get('content-type') || '').toLowerCase();
+            return (r.ok && ct.includes('application/json')) ? r.json() : null;
+          })
+          .then(data => {
+            if (data && data.available) {
+              localApkMeta = data;
+              const verLabel = data.version || '4.0.0';
+              const arm64 = data.variants && data.variants.arm64;
+              const allAndroid = data.variants && data.variants.all;
+              const armv7 = data.variants && data.variants.armv7;
+              const univ = data.variants && data.variants.universal;
+              const arm64Mb = arm64 ? arm64.megabytes : data.megabytes;
+              const allMb = allAndroid ? allAndroid.megabytes : (univ ? univ.megabytes : data.megabytes);
+
+              document.getElementById('apk-size-value').innerText =
+                `v${verLabel} • همه‌کاره (همه گوشی‌ها): ${allMb} MB • سبک arm64: ${arm64Mb} MB`;
+              const allBtnText = document.getElementById('all-android-btn-text');
+              if (allBtnText) {
+                allBtnText.innerText = `🌍 دانلود نسخه همه‌کاره تمام گوشی‌ها (${allMb} MB • اندروید ۷ تا ۱۶)`;
+              }
+              document.getElementById('instant-btn-text').innerText =
+                `🚀 دانلود فوری نسخه ${verLabel} (CDN مستقیم • ${arm64Mb} MB)`;
+              document.getElementById('download-btn-text').innerText =
+                `⚡ دانلود توربو ۱۰ کاناله v${verLabel} (${arm64Mb} MB)`;
+              document.getElementById('zip-btn-text').innerText =
+                `🗜️ بسته ZIP توربو (${arm64Mb} MB)`;
+              if (armv7) {
+                document.getElementById('armv7-btn').innerHTML = `<span>📱 نسخه ۳۲ بیتی v${verLabel} (${armv7.megabytes} MB)</span>`;
+              }
+              if (univ) {
+                document.getElementById('universal-btn').innerHTML = `<span>🌍 نسخه یونیورسال v${verLabel} (${univ.megabytes} MB)</span>`;
+              }
+              document.getElementById('local-sha-box').innerText =
+                `v${verLabel} SHA-256 (All-Phones ${allMb} MB): ${(allAndroid && allAndroid.sha256) || (arm64 && arm64.sha256) || data.sha256 || 'ready'} • بروزرسانی: ${new Date(data.updatedAt).toLocaleString('fa-IR')}`;
+              if (data.directUrls) {
+                window.preloadedCdnUrls = data.directUrls;
+              }
+              if (data.gofileUrls) {
+                window.preloadedGofileUrls = data.gofileUrls;
+                const gfArm64 = document.getElementById('gofile-arm64-btn');
+                const gfAll = document.getElementById('gofile-all-btn');
+                const gfUniv = document.getElementById('gofile-universal-btn');
+                const gfArmv7 = document.getElementById('gofile-armv7-btn');
+                if (gfArm64 && data.gofileUrls.arm64) { gfArm64.href = data.gofileUrls.arm64; gfArm64.target = '_blank'; }
+                if (gfAll && data.gofileUrls.all) { gfAll.href = data.gofileUrls.all; gfAll.target = '_blank'; }
+                if (gfUniv && data.gofileUrls.universal) { gfUniv.href = data.gofileUrls.universal; gfUniv.target = '_blank'; }
+                if (gfArmv7 && data.gofileUrls.armv7) { gfArmv7.href = data.gofileUrls.armv7; gfArmv7.target = '_blank'; }
+              }
+              const badge = document.getElementById('apk-ready-badge');
+              badge.innerText = data.cdnReady ? `⚡ v${verLabel} • CDN + GoFile آماده` : `⚡ v${verLabel} آماده دریافت`;
+            }
+          })
+          .catch(() => {});
+      } else {
+        document.getElementById('apk-ready-badge').innerText = '🐙 میزبانی روی GitHub Pages';
+        document.getElementById('apk-size-value').innerText = 'v4.0.0 • همه‌کاره و سبک از GitHub Releases شما';
+        document.getElementById('local-sha-box').innerText = `GitHub Host: ${OWNER_GH_REPO} • Direct Release APK + GoFile Mirror Ready`;
+        applyOwnerGithubLinksToStaticSite();
+      }
+
+      fetch(`https://api.github.com/repos/${OWNER_GH_REPO}/releases/latest`, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : fetch(`https://api.github.com/repos/${OWNER_GH_REPO}/releases?per_page=1`, { cache: 'no-store' }).then(r2 => r2.ok ? r2.json().then(arr => Array.isArray(arr) ? arr[0] : null) : null))
+        .then(rel => {
+          if (rel && Array.isArray(rel.assets) && rel.assets.length > 0) {
+            ownerGhRelease = rel;
+            ownerGhReady = true;
+            rel.assets.forEach(a => {
+              const name = (a.name || '').toLowerCase();
+              const info = { name: a.name, url: a.browser_download_url, size: a.size };
+              if (name.includes('all-android')) ownerGhAssets.all = info;
+              else if (name.includes('arm64')) ownerGhAssets.arm64 = info;
+              else if (name.includes('armv7')) ownerGhAssets.armv7 = info;
+              else if (name.endsWith('.aab')) ownerGhAssets.aab = info;
+              else if (name.endsWith('.apk')) ownerGhAssets.universal = info;
+            });
+            document.getElementById('gh-version-badge').innerText = `نسخه ${rel.tag_name || 'v4.0.0'} • مستقیم گیت‌هاب`;
+            if (IS_STATIC_GH_SITE) {
+              const allInfo = ownerGhAssets.all || ownerGhAssets.universal;
+              if (allInfo && allInfo.size) {
+                const mb = (allInfo.size / (1024 * 1024)).toFixed(1);
+                document.getElementById('apk-size-value').innerText = `${rel.tag_name} • همه‌کاره مستقیم گیت‌هاب: ${mb} MB`;
+              }
+              applyOwnerGithubLinksToStaticSite();
+            }
+            updateGithubApkLink();
+          } else {
+            document.getElementById('gh-version-badge').innerText = 'آماده انتشار اولیه • GoFile فعال';
+            updateGithubApkLink();
+          }
+        })
+        .catch(() => {
+          document.getElementById('gh-version-badge').innerText = 'GoFile + GitHub آماده';
+          updateGithubApkLink();
+        });
+    })();
+
+    function openSharedInChrome() {
+      const target = window.location.origin.startsWith('http') ? window.location.href : 'https://ais-dev-y5tbattlzmc5t4jeo5b5l7-591879487657.europe-west1.run.app/';
+      const isAndroid = /android/i.test(navigator.userAgent || '');
+      if (isAndroid) {
+        const cleanHostPath = target.replace(/^https?:\/\//, '');
+        window.location.href = `intent://${cleanHostPath}#Intent;scheme=https;package=com.android.chrome;end`;
+        setTimeout(() => { window.open(target, '_blank', 'noopener'); }, 700);
+      } else {
+        window.open(target, '_blank', 'noopener');
+      }
+    }
+
+    function getKnownSizeForPath(filePath) {
+      if (!localApkMeta) return 0;
+      const v = localApkMeta.variants || {};
+      if (filePath.includes('All-Android.apk') && v.all) return v.all.bytes || 0;
+      if (filePath.includes('All-Android.zip') && v.allZip) return v.allZip.bytes || 0;
+      if (filePath.includes('arm64.apk') && v.arm64) return v.arm64.bytes || 0;
+      if (filePath.includes('arm64.zip') && v.arm64Zip) return v.arm64Zip.bytes || 0;
+      if (filePath.includes('armv7.apk') && v.armv7) return v.armv7.bytes || 0;
+      if (filePath.endsWith('Mohammad-V2RayNG.zip') && v.zip) return v.zip.bytes || 0;
+      if (filePath.endsWith('Mohammad-V2RayNG.apk') && v.universal) return v.universal.bytes || 0;
+      return 0;
+    }
+
+    async function fetchRangeWithRetry(url, start, end, signal, retries = 4) {
+      let lastErr = null;
+      for (let attempt = 1; attempt <= retries; attempt++) {
+        if (signal && signal.aborted) throw new Error('ABORTED');
+        try {
+          const res = await fetch(url, {
+            credentials: 'include',
+            cache: 'no-store',
+            signal,
+            headers: { 'Range': `bytes=${start}-${end}` }
+          });
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (ct.includes('text/html') || (res.redirected && res.url.includes('accounts.google'))) {
+            throw new Error('HTML_AUTH_REQUIRED');
+          }
+          if (!res.ok && res.status !== 206) {
+            throw new Error(`HTTP_${res.status}`);
+          }
+          const buf = await res.arrayBuffer();
+          return { buf, status: res.status, totalRangeHeader: res.headers.get('content-range') || '' };
+        } catch (err) {
+          lastErr = err;
+          if (err && (err.message === 'HTML_AUTH_REQUIRED' || err.name === 'AbortError' || err.message === 'ABORTED')) throw err;
+          await new Promise(r => setTimeout(r, 250 * attempt));
+        }
+      }
+      throw lastErr || new Error('Chunk download failed');
+    }
+
+    let isDownloading = false;
+
+    function triggerBlobDownload(blob, saveFileName) {
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = saveFileName;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 90000);
+    }
+
+    async function downloadStreamAuthenticated(filePath, saveFileName, mimeType) {
+      if (isDownloading) return;
+      isDownloading = true;
+      const btn = document.getElementById('main-apk-btn');
+      const zipBtn = document.getElementById('zip-apk-btn');
+      const wrap = document.getElementById('progress-wrap');
+      const label = document.getElementById('progress-label');
+      const percentEl = document.getElementById('progress-percent');
+      const bar = document.getElementById('progress-bar');
+      const authBox = document.getElementById('auth-fix-banner');
+
+      btn.disabled = true;
+      zipBtn.disabled = true;
+      wrap.style.display = 'block';
+      authBox.style.display = 'none';
+      bar.style.width = '0%';
+      percentEl.innerText = '۰%';
+      label.innerText = `در حال دریافت مستقیم ${saveFileName}...`;
+
+      try {
+        const res = await fetch(filePath, { credentials: 'include', cache: 'no-store' });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (ct.includes('text/html') || (res.redirected && res.url.includes('accounts.google'))) {
+          throw new Error('HTML_AUTH_REQUIRED');
+        }
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+
+        const totalSize = parseInt(res.headers.get('content-length') || '0', 10) || (localApkMeta ? localApkMeta.bytes : 0);
+        const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+        let received = 0;
+        const chunks = [];
+        let checkedHeader = false;
+        const startedAt = Date.now();
+
+        if (reader) {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (value && value.length > 0) {
+              if (!checkedHeader) {
+                if (value.length < 2 || value[0] !== 0x50 || value[1] !== 0x4B) {
+                  throw new Error('HTML_AUTH_REQUIRED');
+                }
+                checkedHeader = true;
+              }
+              chunks.push(value);
+              received += value.length;
+              const pct = totalSize > 0 ? Math.min(100, Math.round((received / totalSize) * 100)) : 50;
+              const mbDone = (received / (1024 * 1024)).toFixed(1);
+              const mbTotal = totalSize > 0 ? (totalSize / (1024 * 1024)).toFixed(1) : '?';
+              const elapsedSec = Math.max(0.2, (Date.now() - startedAt) / 1000);
+              const speedMb = (received / (1024 * 1024) / elapsedSec).toFixed(1);
+              bar.style.width = pct + '%';
+              percentEl.innerText = pct + '%';
+              label.innerText = `استریم باینری: ${mbDone} / ${mbTotal} MB (${speedMb} MB/s)`;
+            }
+          }
+        } else {
+          const buf = new Uint8Array(await res.arrayBuffer());
+          if (buf.length < 2 || buf[0] !== 0x50 || buf[1] !== 0x4B) {
+            throw new Error('HTML_AUTH_REQUIRED');
+          }
+          chunks.push(buf);
+        }
+
+        const blob = new Blob(chunks, { type: mimeType });
+        label.innerText = `در حال ذخیره ${saveFileName}...`;
+        triggerBlobDownload(blob, saveFileName);
+        bar.style.width = '100%';
+        percentEl.innerText = '100%';
+        label.innerText = `✅ فایل ${saveFileName} بدون خطای apk.html کامل ذخیره شد!`;
+        showToast(`فایل ${saveFileName} ذخیره شد ✓`);
+      } catch (err) {
+        if (err && err.message === 'HTML_AUTH_REQUIRED') {
+          authBox.style.display = 'block';
+          label.innerText = '⚠️ برای عبور از apk.html صفحه را مستقیم در Chrome لاگین‌شده باز کنید.';
+          showToast('برای جلوگیری از خطای apk.html صفحه را در Chrome مستقل باز کنید');
+        } else {
+          label.innerText = '❌ خطا: ' + (err.message || 'ارتباط قطع شد');
+          showToast('خطا در استریم؛ از دانلود فوری CDN یا ۱۰ کاناله استفاده کنید');
+        }
+      } finally {
+        isDownloading = false;
+        btn.disabled = false;
+        zipBtn.disabled = false;
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      }).catch(() => {});
+    }
+
+    async function fetchDirectCdnInfo(variant) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      try {
+        const res = await fetch(`/api/direct-cdn?variant=${encodeURIComponent(variant)}`, {
+          credentials: 'include',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (ct.includes('text/html') || (res.redirected && res.url.includes('accounts.google'))) {
+          throw new Error('HTML_AUTH_REQUIRED');
+        }
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function openGofileMirror(variant = 'arm64', anchorEl = null, ev = null) {
+      const preloaded = (window.preloadedGofileUrls && window.preloadedGofileUrls[variant]) || STATIC_GOFILE_URLS[variant];
+      if (preloaded && /^https?:\/\//.test(preloaded)) {
+        if (anchorEl) anchorEl.href = preloaded;
+        return true;
+      }
+      if (ev) ev.preventDefault();
+      showToast('در حال آماده‌سازی لینک جدید GoFile برای نسخه ۴.۰.۰...');
+      fetchDirectCdnInfo(variant).then(info => {
+        if (info && info.gofileUrl) {
+          if (!window.preloadedGofileUrls) window.preloadedGofileUrls = {};
+          window.preloadedGofileUrls[variant] = info.gofileUrl;
+          if (anchorEl) {
+            anchorEl.href = info.gofileUrl;
+            anchorEl.target = '_blank';
+          }
+          window.open(info.gofileUrl, '_blank', 'noopener');
+        } else if (info && info.directUrl) {
+          window.open(info.directUrl, '_blank', 'noopener');
+        } else {
+          window.open(STATIC_GOFILE_URLS[variant] || GOFILE_FALLBACK_URL, '_blank', 'noopener');
+        }
+      }).catch(() => {
+        window.open(STATIC_GOFILE_URLS[variant] || GOFILE_FALLBACK_URL, '_blank', 'noopener');
+      });
+      return false;
+    }
+
+    async function copyDirectCdnLink(variant = 'arm64') {
+      const fallbackMap = {
+        all: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('all') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG-All-Android.apk'),
+        arm64: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('arm64') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG-arm64.apk'),
+        universal: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('universal') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG.apk'),
+        armv7: IS_STATIC_GH_SITE ? (ownerGhReady ? buildOwnerGhFallbackUrl('armv7') : GOFILE_FALLBACK_URL) : (window.location.origin + '/Mohammad-V2RayNG-armv7.apk')
+      };
+      if (IS_STATIC_GH_SITE) {
+        const direct = (ownerGhAssets[variant] && ownerGhAssets[variant].url) || fallbackMap[variant] || GOFILE_FALLBACK_URL;
+        navigator.clipboard.writeText(direct).catch(() => {});
+        showToast('لینک مستقیم دانلود از گیت‌هاب شما کپی شد ✓');
+        return;
+      }
+      try {
+        showToast('در حال دریافت لینک مستقیم CDN...');
+        const info = await fetchDirectCdnInfo(variant);
+        const linkToCopy = info.directUrl || info.gofileUrl || fallbackMap[variant] || fallbackMap.arm64;
+        await navigator.clipboard.writeText(linkToCopy);
+        showToast('لینک مستقیم واقعی نسخه ۴.۰.۰ کپی شد ✓');
+        return;
+      } catch (err) {
+        if (err && err.message === 'HTML_AUTH_REQUIRED') {
+          showToast('ابتدا صفحه را در Chrome مستقل باز کنید');
+          openInChromeBrowser();
+          return;
+        }
+      }
+      const fallback = (window.preloadedGofileUrls && window.preloadedGofileUrls[variant]) || fallbackMap[variant] || fallbackMap.arm64;
+      navigator.clipboard.writeText(fallback).catch(() => {});
+      showToast('لینک دانلود مستقیم کپی شد ✓');
+    }
+
+    async function downloadInstantCdn(variant = 'arm64') {
+      if (isDownloading) return;
+      const instantBtn = document.getElementById('instant-direct-btn');
+      const wrap = document.getElementById('progress-wrap');
+      const label = document.getElementById('progress-label');
+      const percentEl = document.getElementById('progress-percent');
+      const bar = document.getElementById('progress-bar');
+      const authBox = document.getElementById('auth-fix-banner');
+      const fallbackLink = document.getElementById('instant-fallback-link');
+
+      const fallbackPaths = {
+        all: ['/Mohammad-V2RayNG-All-Android.apk', 'Mohammad-V2RayNG-All-Android.apk'],
+        arm64: ['/Mohammad-V2RayNG-arm64.apk', 'Mohammad-V2RayNG-arm64.apk'],
+        universal: ['/Mohammad-V2RayNG.apk', 'Mohammad-V2RayNG.apk'],
+        armv7: ['/Mohammad-V2RayNG-armv7.apk', 'Mohammad-V2RayNG-armv7.apk']
+      };
+      const [localPath, localName] = fallbackPaths[variant] || fallbackPaths.arm64;
+
+      const triggerDirectUrl = (directUrl, filename) => {
+        bar.style.width = '100%';
+        percentEl.innerText = 'شروع آنی';
+        label.innerText = `✅ لینک مستقیم واقعی ${filename} (v4.0.0) آماده شد و دانلود آغاز گردید!`;
+        if (fallbackLink) {
+          fallbackLink.href = directUrl;
+          fallbackLink.download = filename;
+          fallbackLink.innerText = `⬇️ دانلود مستقیم ${filename} (کلیک کنید اگر خودکار شروع نشد)`;
+          fallbackLink.style.display = 'block';
+        }
+        showToast(`دانلود مستقیم ${filename} شروع شد 🚀`);
+        const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+        if (inIframe) {
+          window.open(directUrl, '_blank', 'noopener');
+        } else {
+          const a = document.createElement('a');
+          a.href = directUrl;
+          a.download = filename;
+          a.rel = 'noopener';
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+      };
+
+      wrap.style.display = 'block';
+      authBox.style.display = 'none';
+      if (fallbackLink) fallbackLink.style.display = 'none';
+
+      if (IS_STATIC_GH_SITE) {
+        const ghAsset = ownerGhAssets[variant];
+        const targetUrl = (ghAsset && ghAsset.url) || (ownerGhReady ? buildOwnerGhFallbackUrl(variant) : GOFILE_FALLBACK_URL);
+        triggerDirectUrl(targetUrl, (ghAsset && ghAsset.name) || localName);
+        return;
+      }
+
+      const prewarmed = window.preloadedCdnUrls && window.preloadedCdnUrls[variant];
+      if (prewarmed) {
+        triggerDirectUrl(prewarmed, localName);
+        return;
+      }
+
+      bar.style.width = '30%';
+      percentEl.innerText = 'در حال اتصال';
+      label.innerText = '🚀 در حال دریافت لینک مستقیم تاییدشده CDN (ضد .apk.html)...';
+      if (instantBtn) instantBtn.disabled = true;
+
+      try {
+        const info = await fetchDirectCdnInfo(variant);
+        if (info && info.gofileUrl) {
+          const gfBtn = document.getElementById('gofile-arm64-btn');
+          if (variant === 'arm64' && gfBtn) gfBtn.href = info.gofileUrl;
+        }
+        if (info && info.directUrl) {
+          if (!window.preloadedCdnUrls) window.preloadedCdnUrls = {};
+          window.preloadedCdnUrls[variant] = info.directUrl;
+          if (instantBtn) instantBtn.disabled = false;
+          triggerDirectUrl(info.directUrl, info.filename || localName);
+          return;
+        }
+        if (info && info.gofileUrl) {
+          bar.style.width = '100%';
+          percentEl.innerText = 'GoFile';
+          label.innerText = '✅ برای دانلود بدون محدودیت روی دکمه زیر یا دکمه GoFile کلیک کنید:';
+          if (fallbackLink) {
+            fallbackLink.href = info.gofileUrl;
+            fallbackLink.removeAttribute('download');
+            fallbackLink.innerText = '🌐 باز کردن صفحه دانلود مستقیم GoFile';
+            fallbackLink.style.display = 'block';
+          }
+          if (instantBtn) instantBtn.disabled = false;
+          window.open(info.gofileUrl, '_blank', 'noopener');
+          return;
+        }
+        if (instantBtn) instantBtn.disabled = false;
+        await downloadChunkedBinary(localPath, localName, 'application/vnd.android.package-archive');
+      } catch (err) {
+        if (instantBtn) instantBtn.disabled = false;
+        if (err && err.message === 'HTML_AUTH_REQUIRED') {
+          authBox.style.display = 'block';
+          bar.style.width = '0%';
+          percentEl.innerText = 'نیاز به Chrome';
+          label.innerText = '⚠️ صفحه را در Chrome باز کنید یا مستقیم از دکمه GoFile استفاده نمایید.';
+          showToast('می‌توانید مستقیم از دکمه GoFile استفاده کنید ✓');
+        } else {
+          label.innerText = '⚡ انتقال به دانلود توربو ۱۰ کاناله برای دریافت تضمینی...';
+          await downloadChunkedBinary(localPath, localName, 'application/vnd.android.package-archive');
+        }
+      }
+    }
+
+    async function downloadChunkedBinary(filePath, saveFileName, mimeType) {
+      if (isDownloading) return;
+      isDownloading = true;
+      const instantBtn = document.getElementById('instant-direct-btn');
+      const btn = document.getElementById('main-apk-btn');
+      const zipBtn = document.getElementById('zip-apk-btn');
+      const btnText = document.getElementById('download-btn-text');
+      const prevBtnLabel = btnText.innerText;
+      const wrap = document.getElementById('progress-wrap');
+      const label = document.getElementById('progress-label');
+      const percentEl = document.getElementById('progress-percent');
+      const bar = document.getElementById('progress-bar');
+      const authBox = document.getElementById('auth-fix-banner');
+
+      if (instantBtn) instantBtn.disabled = true;
+      btn.disabled = true;
+      zipBtn.disabled = true;
+      btn.style.opacity = '0.82';
+      zipBtn.style.opacity = '0.82';
+      wrap.style.display = 'block';
+      authBox.style.display = 'none';
+      bar.style.width = '2%';
+      percentEl.innerText = '۰%';
+      label.innerText = `⚡ شروع فوری دانلود ۱۰ کاناله (${saveFileName})...`;
+      btnText.innerText = '⚡ در حال دانلود توربو ۱۰ کاناله...';
+
+      const abortController = new AbortController();
+
+      try {
+        const CHUNK_SIZE = 1536 * 1024;
+        const CONCURRENCY = 10;
+        const startedAt = Date.now();
+        let totalSize = getKnownSizeForPath(filePath);
+        let received = 0;
+        let parts = [];
+        let nextIndex = 0;
+
+        const updateUi = () => {
+          const mbDone = (received / (1024 * 1024)).toFixed(1);
+          const mbTotal = totalSize > 0 ? (totalSize / (1024 * 1024)).toFixed(1) : '?';
+          const pct = totalSize > 0 ? Math.min(99, Math.round((received / totalSize) * 100)) : 5;
+          const elapsedSec = Math.max(0.15, (Date.now() - startedAt) / 1000);
+          const speedBytesPerSec = received / elapsedSec;
+          const speedMb = (speedBytesPerSec / (1024 * 1024)).toFixed(1);
+          const etaSec = speedBytesPerSec > 0 && totalSize > received
+            ? Math.max(1, Math.ceil((totalSize - received) / speedBytesPerSec))
+            : 0;
+          bar.style.width = Math.max(2, pct) + '%';
+          percentEl.innerText = pct + '%';
+          label.innerText = etaSec > 0
+            ? `⚡ توربو ۱۰ کاناله: ${mbDone} / ${mbTotal} MB (${speedMb} MB/s • ~${etaSec}ثانیه)`
+            : `⚡ توربو ۱۰ کاناله: ${mbDone} / ${mbTotal} MB (${speedMb} MB/s)`;
+        };
+
+        if (totalSize <= 0) {
+          const first = await fetchRangeWithRetry(filePath, 0, CHUNK_SIZE - 1, abortController.signal, 4);
+          const firstBytes = new Uint8Array(first.buf);
+          if (firstBytes.length < 2 || firstBytes[0] !== 0x50 || firstBytes[1] !== 0x4B) {
+            throw new Error('HTML_AUTH_REQUIRED');
+          }
+          const m = first.totalRangeHeader.match(/\/(\d+)$/);
+          totalSize = (m && m[1]) ? parseInt(m[1], 10) : firstBytes.length;
+          const totalChunks = Math.ceil(totalSize / CHUNK_SIZE);
+          parts = new Array(totalChunks);
+          parts[0] = firstBytes;
+          received = firstBytes.length;
+          nextIndex = 1;
+          updateUi();
+        } else {
+          const totalChunks = Math.ceil(totalSize / CHUNK_SIZE);
+          parts = new Array(totalChunks);
+          nextIndex = 0;
+          updateUi();
+        }
+
+        const totalChunks = parts.length;
+        let authError = null;
+
+        async function worker() {
+          while (!authError) {
+            const idx = nextIndex++;
+            if (idx >= totalChunks) break;
+            const start = idx * CHUNK_SIZE;
+            const end = Math.min(start + CHUNK_SIZE - 1, totalSize - 1);
+            const part = await fetchRangeWithRetry(filePath, start, end, abortController.signal, 4);
+            const bytes = new Uint8Array(part.buf);
+            if (idx === 0 && (bytes.length < 2 || bytes[0] !== 0x50 || bytes[1] !== 0x4B)) {
+              authError = new Error('HTML_AUTH_REQUIRED');
+              abortController.abort();
+              throw authError;
+            }
+            if (bytes.length === 0) {
+              throw new Error(`EMPTY_CHUNK_${idx}`);
+            }
+            parts[idx] = bytes;
+            received += bytes.length;
+            updateUi();
+          }
+        }
+
+        const workerCount = Math.min(CONCURRENCY, Math.max(1, totalChunks - nextIndex));
+        if (workerCount > 0 && nextIndex < totalChunks) {
+          await Promise.all(Array.from({ length: workerCount }, () => worker()));
+        }
+
+        if (received !== totalSize) {
+          throw new Error(`ناقص ماندن بسته (${received} از ${totalSize} بایت)`);
+        }
+
+        const blob = new Blob(parts, { type: mimeType });
+        parts = null;
+
+        label.innerText = `✅ دریافت کامل شد! در حال ذخیره آنی ${saveFileName}...`;
+        triggerBlobDownload(blob, saveFileName);
+
+        const totalSec = Math.max(0.2, (Date.now() - startedAt) / 1000).toFixed(1);
+        bar.style.width = '100%';
+        percentEl.innerText = '100%';
+        label.innerText = `✅ فایل ${saveFileName} در ${totalSec} ثانیه کامل ذخیره شد!`;
+        showToast(`فایل ${saveFileName} با موفقیت ذخیره شد ✓`);
+      } catch (err) {
+        if (err && err.message === 'HTML_AUTH_REQUIRED') {
+          authBox.style.display = 'block';
+          label.innerText = '⚠️ نیاز به باز کردن صفحه در Chrome مستقل با حساب گوگل فعال.';
+          showToast('صفحه باید داخل خود Chrome لاگین‌شده باز شود');
+          openInChromeBrowser();
+        } else {
+          label.innerText = '❌ خطا: ' + (err.message || 'ارتباط قطع شد');
+          showToast('خطا در دانلود؛ از گزینه ZIP یا GoFile استفاده کنید');
+        }
+      } finally {
+        isDownloading = false;
+        if (instantBtn) instantBtn.disabled = false;
+        btn.disabled = false;
+        zipBtn.disabled = false;
+        btn.style.opacity = '1';
+        zipBtn.style.opacity = '1';
+        btnText.innerText = prevBtnLabel;
+      }
+    }
+  </script>
+</body>
+</html>
